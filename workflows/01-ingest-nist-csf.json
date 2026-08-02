@@ -1,13 +1,26 @@
 {
   "name": "01 — Ingest NIST CSF 2.0",
+  "settings": {
+    "executionOrder": "v1"
+  },
   "nodes": [
     {
-      "parameters": {},
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ingest-nist-csf",
+        "responseMode": "lastNode",
+        "options": {}
+      },
       "id": "a1000000-0000-4000-8000-000000000001",
-      "name": "Manual Trigger",
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [-460, 0]
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -640,
+        0
+      ],
+      "webhookId": "b1000000-0000-4000-8000-000000000001",
+      "notes": "A webhook rather than a manual trigger so the run is reproducible from a script."
     },
     {
       "parameters": {
@@ -18,8 +31,11 @@
       "name": "Read PDF",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
-      "position": [-240, 0],
-      "notes": "Mounted read-only from ./docs-prueba. Only this PDF — the other two stay unprocessed to control embedding cost."
+      "position": [
+        -420,
+        0
+      ],
+      "notes": "Mounted read-only. Only this PDF — the other two stay unprocessed to control cost."
     },
     {
       "parameters": {
@@ -30,7 +46,10 @@
       "name": "Extract PDF Text",
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1,
-      "position": [-20, 0]
+      "position": [
+        -200,
+        0
+      ]
     },
     {
       "parameters": {
@@ -43,8 +62,17 @@
       "id": "a1000000-0000-4000-8000-000000000004",
       "name": "Supabase Vector Store",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
-      "typeVersion": 1,
-      "position": [220, 0],
+      "typeVersion": 1.1,
+      "position": [
+        20,
+        0
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "KtfSvpb7VV1O78ym",
+          "name": "Supabase account"
+        }
+      },
       "notes": "Table and query name must match sql/001_documents_and_match.sql."
     },
     {
@@ -55,19 +83,36 @@
       "id": "a1000000-0000-4000-8000-000000000005",
       "name": "Embeddings OpenAI",
       "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
-      "typeVersion": 1,
-      "position": [140, 220],
+      "typeVersion": 1.2,
+      "position": [
+        -60,
+        220
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      },
       "notes": "1536 dimensions — pinned by the documents.embedding column width."
     },
     {
       "parameters": {
-        "dataType": "text",
+        "dataType": "json",
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
         "textSplittingMode": "custom",
         "options": {
           "metadata": {
             "metadataValues": [
-              { "name": "source", "value": "NIST.CSWP.29.pdf" },
-              { "name": "title", "value": "NIST Cybersecurity Framework 2.0" }
+              {
+                "name": "source",
+                "value": "NIST.CSWP.29.pdf"
+              },
+              {
+                "name": "title",
+                "value": "NIST Cybersecurity Framework 2.0"
+              }
             ]
           }
         }
@@ -76,8 +121,11 @@
       "name": "Default Data Loader",
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1,
-      "position": [320, 220],
-      "notes": "Metadata is what makes a citation verifiable later — Block 5 depends on it."
+      "position": [
+        120,
+        220
+      ],
+      "notes": "dataType only accepts json or binary — there is no text mode. Feeding the extracted text through jsonData is what routes the PDF body to the custom splitter; the default (allInputData) hands the loader the whole item and it splits per line, producing ~99-character fragments."
     },
     {
       "parameters": {
@@ -89,35 +137,139 @@
       "name": "Recursive Character Text Splitter",
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
       "typeVersion": 1,
-      "position": [320, 420]
+      "position": [
+        120,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "documents",
+        "returnAll": true,
+        "orderBy": "id.asc",
+        "filters": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "Read Back Rows",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        280,
+        0
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "KtfSvpb7VV1O78ym",
+          "name": "Supabase account"
+        }
+      },
+      "notes": "executeOnce matters: without it this runs once per inserted chunk, and 187 full-table reads with 1536 floats per row is what tripped the task runner.",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Row count is exact here: executeOnce plus returnAll means one full read.\n// max(id) would be wrong after a reset — DELETE does not rewind the bigserial.\nconst rows = $input.all().map((r) => r.json);\nconst lengths = rows.map((r) => (r.content ?? '').length);\nconst first = rows[0] ?? {};\nconst embedding = typeof first.embedding === 'string' ? JSON.parse(first.embedding) : first.embedding;\nreturn [{ json: {\n  rowCount: rows.length,\n  embeddingDimensions: Array.isArray(embedding) ? embedding.length : null,\n  chunkChars: { min: Math.min(...lengths), max: Math.max(...lengths), mean: Math.round(lengths.reduce((a,b)=>a+b,0)/lengths.length), total: lengths.reduce((a,b)=>a+b,0) },\n  sampleChunk: (first.content ?? '').slice(0, 600),\n  sampleMetadata: first.metadata ?? null,\n} }];"
+      },
+      "id": "a1000000-0000-4000-8000-000000000009",
+      "name": "Summarise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "notes": "No executeOnce here: it would clamp the node to the first item and report a row count of 1."
     }
   ],
   "connections": {
-    "Manual Trigger": {
-      "main": [[{ "node": "Read PDF", "type": "main", "index": 0 }]]
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Read PDF": {
-      "main": [[{ "node": "Extract PDF Text", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Extract PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Extract PDF Text": {
-      "main": [[{ "node": "Supabase Vector Store", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Read Back Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Back Rows": {
+      "main": [
+        [
+          {
+            "node": "Summarise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Embeddings OpenAI": {
       "ai_embedding": [
-        [{ "node": "Supabase Vector Store", "type": "ai_embedding", "index": 0 }]
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
       ]
     },
     "Default Data Loader": {
       "ai_document": [
-        [{ "node": "Supabase Vector Store", "type": "ai_document", "index": 0 }]
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
       ]
     },
     "Recursive Character Text Splitter": {
       "ai_textSplitter": [
-        [{ "node": "Default Data Loader", "type": "ai_textSplitter", "index": 0 }]
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
       ]
     }
-  },
-  "settings": { "executionOrder": "v1" },
-  "pinData": {}
+  }
 }

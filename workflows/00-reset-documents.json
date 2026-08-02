@@ -1,0 +1,43 @@
+{
+  "name": "00 — Reset documents table",
+  "settings": { "executionOrder": "v1" },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reset-documents",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-400, 0],
+      "webhookId": "b0000000-0000-4000-8000-000000000001"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "documents",
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [{ "keyName": "id", "condition": "gte", "keyValue": "1" }]
+        }
+      },
+      "id": "a0000000-0000-4000-8000-000000000002",
+      "name": "Delete All Rows",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [-180, 0],
+      "credentials": {
+        "supabaseApi": { "id": "KtfSvpb7VV1O78ym", "name": "Supabase account" }
+      },
+      "notes": "Empties the vector store so an ingestion can be replayed without duplicating chunks. Destructive by design — run it only before a full re-ingest."
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Delete All Rows", "type": "main", "index": 0 }]] }
+  }
+}

@@ -28,6 +28,11 @@ services:
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
       - N8N_RUNNERS_ENABLED=true
       - N8N_DIAGNOSTICS_ENABLED=false
+      # n8n refuses filesystem reads outside an allowlist, which defaults to its own
+      # working directory. Widening it to exactly the read-only corpus mount keeps the
+      # protection meaningful — the alternative, mounting the PDFs into n8n's own data
+      # directory, would grant access to everything n8n stores there.
+      - N8N_RESTRICT_FILE_ACCESS_TO=/data/docs
     volumes:
       - rag-n8n-data:/home/node/.n8n
       # The source PDFs, read-only: n8n must never be able to alter the corpus.
