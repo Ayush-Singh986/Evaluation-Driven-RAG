@@ -6,7 +6,22 @@
 
 ## Last block closed
 
-**Bloque 1b — Ingesta de NIST CSF 2.0** — 2026-08-02
+**Bloque 1c — Baseline naive** — 2026-08-02
+
+Flujo de consulta completo: pregunta → embedding → `match_documents` (similitud coseno
+pura) → `gpt-4o-mini` → respuesta citada. Workflow `03 — Query naive (baseline)`
+(`QVR7yfhAQ2ib7Le9`), webhook `POST /webhook/query-naive`, activo.
+
+Dos preguntas reales sobre el CSF, ambas respondidas correctamente y con citas al
+documento. Evidencia completa —chunks recuperados con su similitud, respuestas y
+tokens— en **`docs/RESULTS.md`**. Costo del bloque: **US$0,00057** (tokens reales, no
+estimados: la generación va por HTTP Request crudo para que la respuesta traiga `usage`).
+
+El baseline ya expone su propio límite: en la pregunta 2 el rank 2 es una línea del
+índice de contenidos. El coseno no distingue un titular de una definición. Ese es el
+número a batir.
+
+<details><summary>Bloque 1b — Ingesta (cerrado)</summary>
 
 Corpus en Supabase: **92 chunks** de `NIST.CSWP.29.pdf`, embeddings de 1536 dimensiones.
 
@@ -73,6 +88,8 @@ través del nodo de n8n. El costo real es inferior a un milésimo del presupuest
 También: **`DELETE` no reinicia el `bigserial`**, así que `max(id)` dejó de servir como
 conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 
+</details>
+
 ---
 
 ## Estado actual
@@ -80,10 +97,12 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ n8n dedicado en `127.0.0.1:5681`, aislado (contenedor, volumen y puerto propios).
 - ✅ Tabla `documents` con 92 filas limpias. Sin duplicados: se hizo reset antes de la
   corrida buena.
-- ✅ Presupuesto OpenAI prácticamente intacto (~US$0,0006 de US$5).
-- ⏳ Sin flujo de consulta todavía.
+- ✅ Baseline naive medido y documentado en `docs/RESULTS.md`.
+- ✅ Presupuesto OpenAI prácticamente intacto (~US$0,0012 de US$5).
+- ⏳ Sin búsqueda híbrida ni reranking todavía.
 
 ## Siguiente paso
 
-**Bloque 1c — baseline naive**: pregunta → embedding → similitud vectorial pura
-(`match_documents`) → `gpt-4o-mini` → respuesta, con 2 preguntas reales sobre el CSF.
+**Bloque 2 — búsqueda híbrida**: full-text (`tsvector` + `websearch_to_tsquery`) fusionado
+con el vector por Reciprocal Rank Fusion, contra las mismas dos preguntas. Requiere que
+el usuario ejecute `sql/002_hybrid_search.sql` en Supabase — el agente no tiene acceso.
