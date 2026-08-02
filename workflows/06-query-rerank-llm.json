@@ -1,0 +1,157 @@
+{
+  "name": "06 — Query hybrid + LLM rerank (gpt-4o-mini)",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "query-rerank-llm",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a6000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-880, 0],
+      "webhookId": "b6000000-0000-4000-8000-000000000001",
+      "notes": "POST { \"question\": \"...\" }. Same contract as 03 and 04."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/embeddings",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'text-embedding-3-small', input: $json.body.question }) }}",
+        "options": {}
+      },
+      "id": "a6000000-0000-4000-8000-000000000002",
+      "name": "Embed Question",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-660, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/rpc/match_documents_hybrid",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query_text: $('Webhook').first().json.body.question, query_embedding: JSON.stringify($json.data[0].embedding), match_count: 20, candidate_count: 30 }) }}",
+        "options": {}
+      },
+      "id": "a6000000-0000-4000-8000-000000000003",
+      "name": "Retrieve — hybrid RRF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-440, 0],
+      "credentials": {
+        "supabaseApi": {
+          "id": "KtfSvpb7VV1O78ym",
+          "name": "Supabase account"
+        }
+      },
+      "notes": "candidate_count 30 is identical to workflow 04 — the retrieval stage must not vary. match_count is 20 rather than 5 because the reranker can only promote what it is shown; the last 15 are what it earns its cost on."
+    },
+    {
+      "parameters": {
+        "jsCode": "const question = $('Webhook').first().json.body.question;\nconst rows = $input.all().flatMap((i) => (Array.isArray(i.json) ? i.json : [i.json]));\n\n// Presentation order is a request-level knob purely so position bias can be tested:\n// if the model's ranking tracks the order it was shown rather than the content, that\n// is not a reranker, and the only way to see it is to change the order.\nif ($('Webhook').first().json.body.candidateOrder === 'reversed') rows.reverse();\n\nconst candidates = rows.map((r, i) => ({\n  ord: i + 1,\n  id: r.id,\n  similarity: r.similarity,\n  textRank: r.text_rank,\n  vectorPos: r.vector_pos,\n  textPos: r.text_pos,\n  rrfScore: r.rrf_score,\n  source: r.metadata?.source ?? null,\n  lines: r.metadata?.loc?.lines ?? null,\n  content: r.content ?? '',\n}));\n\n// Passages are labelled by ordinal, not by database id: the model handles small\n// integers far more reliably than four-digit ids, and ord maps back locally.\nconst listing = candidates\n  .map((c) => `### ${c.ord}\\n${c.content}`)\n  .join('\\n\\n');\n\n// The scores must come back in INPUT order, and the sort happens locally in the next\n// node. Asking the model to emit a list \"sorted by score descending\" made it produce a\n// descending sequence that tracked presentation order instead of content — 10, 9, 8, 7,\n// 6 down the input, whichever way the input was ordered. Decoupling generation order\n// from rank order removes that degree of freedom.\nconst system = 'You score passages by how well they ANSWER a question, not by how much vocabulary they share with it. A passage that merely mentions the topic — a heading, a table of contents entry, a glossary definition, a cross-reference — scores low even when every keyword matches. Two passages may receive the same score. The passages are in arbitrary order; their order carries no information. Return ONLY JSON: {\"scores\": [{\"ord\": <int>, \"score\": <0-10>}]}, with one entry per passage, IN THE SAME ORDER THE PASSAGES WERE GIVEN, ascending by ord.';\nconst user = `Question: ${question}\\n\\nPassages:\\n${listing}`;\n\nreturn [{ json: { question, candidates, system, user } }];"
+      },
+      "id": "a6000000-0000-4000-8000-000000000004",
+      "name": "Build Rerank Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', temperature: 0, response_format: { type: 'json_object' }, messages: [ { role: 'system', content: $json.system }, { role: 'user', content: $json.user } ] }) }}",
+        "options": {}
+      },
+      "id": "a6000000-0000-4000-8000-000000000005",
+      "name": "Rerank — gpt-4o-mini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [0, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      },
+      "notes": "One call scores all 20 candidates. Listwise, not pointwise: 20 separate calls would cost 20x and lose the comparative signal that makes ranking work. response_format json_object so parsing cannot drift into prose."
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst prep = $('Build Rerank Prompt').first().json;\nconst byOrd = new Map(prep.candidates.map((c) => [c.ord, c]));\n\nlet scores = [];\ntry {\n  scores = JSON.parse(res.choices?.[0]?.message?.content ?? '{}').scores ?? [];\n} catch (e) {\n  scores = [];\n}\n\n// Keep only ordinals the model was actually shown, and only the first mention of each:\n// a hallucinated or duplicated ord would otherwise inject the wrong passage, or the\n// same one twice, into the context.\nconst seen = new Set();\nlet ranked = scores\n  .filter((r) => byOrd.has(r.ord) && !seen.has(r.ord) && seen.add(r.ord))\n  .map((r) => ({ ...byOrd.get(r.ord), rerankScore: r.score }))\n  // The sort is ours, not the model's. Ties break by RRF position, so the retriever\n  // decides where the reranker is indifferent.\n  .sort((a, b) => b.rerankScore - a.rerankScore || a.ord - b.ord);\n\n// If the rerank produced nothing usable, fall back to the RRF order rather than\n// answering from an empty context. Flagged so a silent fallback cannot be mistaken\n// for a working reranker in the results.\nconst fallback = ranked.length === 0;\nif (fallback) ranked = prep.candidates.map((c) => ({ ...c, rerankScore: null }));\n\nconst top = ranked.slice(0, 5).map((c, i) => ({ ...c, rank: i + 1 }));\n\nconst context = top\n  .map((h) => `[${h.rank}] (${h.source}${h.lines ? `, lines ${h.lines.from}-${h.lines.to}` : ''})\\n${h.content}`)\n  .join('\\n\\n');\n\n// Byte-identical to workflows 03 and 04.\nconst system = 'You answer strictly from the provided excerpts of the NIST Cybersecurity Framework 2.0. Cite the excerpt you used as [n] after each claim. If the excerpts do not contain the answer, say so plainly instead of guessing.';\nconst user = `Question: ${prep.question}\\n\\nExcerpts:\\n${context}`;\n\nreturn [{ json: { question: prep.question, top, system, user, rerankFallback: fallback, rerankUsage: res.usage ?? {} } }];"
+      },
+      "id": "a6000000-0000-4000-8000-000000000006",
+      "name": "Apply Ranking",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', temperature: 0, messages: [ { role: 'system', content: $json.system }, { role: 'user', content: $json.user } ] }) }}",
+        "options": {}
+      },
+      "id": "a6000000-0000-4000-8000-000000000007",
+      "name": "Generate — gpt-4o-mini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst prep = $('Apply Ranking').first().json;\nconst genUsage = res.usage ?? {};\nconst rerankUsage = prep.rerankUsage ?? {};\nconst embedUsage = $('Embed Question').first().json.usage ?? {};\n// USD per 1M tokens: gpt-4o-mini in/out, text-embedding-3-small.\nconst IN = 0.15, OUT = 0.60, EMBED = 0.02;\nconst price = (u) => ((u.prompt_tokens ?? 0) / 1e6) * IN + ((u.completion_tokens ?? 0) / 1e6) * OUT;\nconst genCost = price(genUsage);\nconst rerankCost = price(rerankUsage);\nconst embedCost = ((embedUsage.total_tokens ?? 0) / 1e6) * EMBED;\n\nreturn [{ json: {\n  strategy: 'hybrid-rerank-llm',\n  question: prep.question,\n  answer: res.choices?.[0]?.message?.content ?? null,\n  rerankFallback: prep.rerankFallback,\n  retrieved: prep.top.map((h) => ({\n    rank: h.rank,\n    rerankScore: h.rerankScore,\n    rrfPos: h.ord,\n    vectorPos: h.vectorPos,\n    textPos: h.textPos,\n    similarity: h.similarity,\n    source: h.source,\n    lines: h.lines,\n    preview: h.content.slice(0, 220),\n  })),\n  usage: { embedding: embedUsage, rerank: rerankUsage, generation: genUsage },\n  costUsd: {\n    embedding: Number(embedCost.toFixed(6)),\n    rerank: Number(rerankCost.toFixed(6)),\n    generation: Number(genCost.toFixed(6)),\n    total: Number((embedCost + rerankCost + genCost).toFixed(6)),\n  },\n} }];"
+      },
+      "id": "a6000000-0000-4000-8000-000000000008",
+      "name": "Format Answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0],
+      "notes": "Cost is broken out per stage: the rerank is the whole point of this workflow, so what it costs has to be visible on its own rather than buried in a total."
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Embed Question", "type": "main", "index": 0 }]] },
+    "Embed Question": { "main": [[{ "node": "Retrieve — hybrid RRF", "type": "main", "index": 0 }]] },
+    "Retrieve — hybrid RRF": { "main": [[{ "node": "Build Rerank Prompt", "type": "main", "index": 0 }]] },
+    "Build Rerank Prompt": { "main": [[{ "node": "Rerank — gpt-4o-mini", "type": "main", "index": 0 }]] },
+    "Rerank — gpt-4o-mini": { "main": [[{ "node": "Apply Ranking", "type": "main", "index": 0 }]] },
+    "Apply Ranking": { "main": [[{ "node": "Generate — gpt-4o-mini", "type": "main", "index": 0 }]] },
+    "Generate — gpt-4o-mini": { "main": [[{ "node": "Format Answer", "type": "main", "index": 0 }]] }
+  }
+}
