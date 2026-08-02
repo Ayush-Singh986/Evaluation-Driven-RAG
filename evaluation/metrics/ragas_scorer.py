@@ -14,6 +14,11 @@ rather than merely expensive.
 Judge model is gpt-4o-mini, the same model that generates answers in three of the four
 pipelines. A model grading its own output is a lenient judge; faithfulness is a floor on
 obvious ungroundedness, not an independent verdict.
+
+Re-running is a refill, not a redo: pairs whose four metrics already scored are skipped,
+so a rate-limited session (this judge throttles at 200 000 tokens/min) can be completed
+by simply running the same command again at a lower concurrency. Delete
+`metrics_ragas.json` to force a full re-score.
 """
 
 import argparse
@@ -190,8 +195,19 @@ async def main() -> None:
     pending = []
     for name in names:
         for qid, run in runs.get(name, {}).items():
-            if "error" not in run:
-                pending.append((name, qid, run))
+            if "error" in run:
+                continue
+            # Refill semantics: a pair whose four metrics are all already scored is not
+            # re-scored. A rate-limited session leaves nulls behind; re-running the
+            # scorer fills exactly those instead of paying twice for what succeeded.
+            # To re-score a run from scratch on purpose, delete metrics_ragas.json.
+            existing = results.get(name, {}).get("per_question", {}).get(qid, {})
+            if all(
+                existing.get(m) is not None
+                for m in ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
+            ):
+                continue
+            pending.append((name, qid, run))
 
     print(f"{len(pending)} pairs, concurrency {args.concurrency}")
     scored = await asyncio.gather(*[
