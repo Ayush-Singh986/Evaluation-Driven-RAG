@@ -10,7 +10,7 @@ one-line check; nothing here changes the repository.
 git ls-files | Select-String -Pattern "\.env$|\.pem|\.key|secret|token" -CaseSensitive:$false
 
 # Any tracked file whose content smells like a key
-git grep -n -E "sk-[A-Za-z0-9]{15,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH|PRIVATE)"
+git grep -n -E "sk-(proj-)?[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH|PRIVATE)" -- . ':(exclude).env.example'
 
 # .env must be ignored and untracked
 git check-ignore .env

@@ -264,6 +264,14 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ Harness de evaluación en `eval/`, con venv y credencial propias.
 - ✅ Presupuesto OpenAI: **~US$2,10 gastados de US$5** (US$0,352 del benchmark + US$1,56
   del juez RAGAS + ~US$0,19 previos + ~US$0,02 de pruebas).
+- ✅ **Auditoría de seguridad previa a difusión (2026-08-02)**: barrido de los 24 commits
+  del historial completo — `.env` nunca estuvo trackeado, y cero coincidencias de
+  `sk-`, JWT `eyJ...` o project-ref real de Supabase. Los workflows resuelven
+  `SUPABASE_URL` por `$env` y no llevan keys embebidas. Dos correcciones aplicadas:
+  faithfulness marcada `(n=94)` en la tabla del `README.md` (ya lo estaba en
+  `RESULTS.md` y en el informe), y el regex de detección de secretos del CI y de
+  `PREPUBLISH_CHECKLIST.md` ampliado a los formatos reales del proyecto
+  (`sk-proj-...` y JWT), que el patrón anterior no capturaba.
 
 ### Repetir el benchmark
 
