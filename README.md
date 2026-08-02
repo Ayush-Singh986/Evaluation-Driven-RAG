@@ -6,6 +6,15 @@ benchmark — so the only variable is retrieval.
 
 n8n orchestrates. Supabase (Postgres + pgvector) stores. OpenAI embeds and generates.
 
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![OpenAI](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white)](https://openai.com/)
+[![Cohere](https://img.shields.io/badge/Cohere-3952FF?logo=cohere&logoColor=white)](https://cohere.com/)
+[![n8n](https://img.shields.io/badge/n8n-EA4B71?logo=n8n&logoColor=white)](https://n8n.io/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ## The comparison
 
 Corpus: `NIST.CSWP.29.pdf` — NIST Cybersecurity Framework 2.0, 92 chunks of 1000
@@ -39,6 +48,32 @@ relevancy and context recall (and dominates multi-hop questions), hybrid is the 
 value without reranking, and naive only wins on cost and latency.
 
 ![Quality vs cost](docs/assets/quality_vs_cost.svg) ![Latency vs quality](docs/assets/latency_vs_quality.svg)
+
+## Technologies
+
+| Technology | Purpose |
+|------------|---------|
+| <img src="docs/assets/supabase-logo.svg" alt="Supabase" width="140"> | PostgreSQL + pgvector database: 92 chunks, 1536-d embeddings, full-text + vector search |
+| **OpenAI** | Embeddings (`text-embedding-3-small`), answer generation (`gpt-4o-mini`) and the RAGAS judge |
+| **Cohere** | Cross-encoder reranking of the same hybrid candidates (`rerank-v3.5`) |
+| **n8n** | Orchestration of ingestion and query workflows in a dedicated, loopback-only container |
+| **Docker** | Reproducible runtime for the n8n instance |
+| **Python** | Versioned evaluation harness: dataset builders, runners, metrics, reports, charts |
+
+## Architecture
+
+```
+question ──► n8n webhook ──► Supabase: vector (pgvector) + full-text, fused by RRF
+                                  │
+                                  ▼
+                20 candidates ──► rerank: gpt-4o-mini  |  Cohere rerank-v3.5
+                                  │
+                                  ▼
+                top-5 context ──► gpt-4o-mini ──► answer + retrieved chunks + per-query cost
+```
+
+Retrieval is the only variable: all four pipelines share the same embeddings, the same
+top-5 context window and a byte-identical generator prompt.
 
 ## Evaluation & Benchmark
 
