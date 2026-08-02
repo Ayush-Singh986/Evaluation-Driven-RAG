@@ -96,6 +96,35 @@ everything already paid for, and `--resume` calls only the pairs that are missin
 failed. Transient failures are retried up to three times with a backoff longer than the
 throttle, because the usual cause is a rate-limit window that has to drain.
 
+## Scoring and reports
+
+```powershell
+python -m evaluation.metrics.retrieval <run_id>    # Recall@5, MRR — free
+python -m evaluation.exports.report <run_id>       # summary.json + .csv + .md
+python -m evaluation.exports.report --latest
+```
+
+`summary.md` is written to be pasted into `docs/RESULTS.md`, so published tables come
+from a command instead of from someone retyping numbers — the gap that made the original
+results unreproducible by anything in the repository.
+
+Every RAGAS mean is taken over the questions scored successfully in **every** pipeline,
+and the sample size ships with the table. The judge occasionally fails on one pipeline
+and not another, and averaging each over whatever it happened to score compares different
+question sets while calling the difference a result.
+
+## Tests
+
+```powershell
+python -m evaluation.validate_migration      # labels reproduce the published Recall@5/MRR
+python -m evaluation.test_published_parity   # all 33 published values, end to end
+```
+
+`test_published_parity.py` pins the four-pipeline table from `docs/RESULTS.md` and drives
+the real dataset, labels, registry, metrics and aggregator to reproduce it. Comparison
+is at the precision actually published — three decimals, not float equality, because a
+tighter assertion would claim something the document never did.
+
 ## Reproducibility: what is and is not deterministic
 
 Re-running one question through the naive pipeline returned the **identical five chunks**

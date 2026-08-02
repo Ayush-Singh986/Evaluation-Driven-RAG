@@ -62,6 +62,14 @@ def main() -> None:
                     "and reports can be validated against real data without re-running "
                     "it. Latency and cost are as originally measured."
                 ),
+                "known_defect": (
+                    "metrics_ragas.json['_judge'] holds only the LAST scoring session "
+                    "(the Cohere pipeline: 130 calls, US$0.0321). The frozen scorer "
+                    "overwrote the field instead of accumulating across sessions, so "
+                    "the true judge total for all four pipelines is US$0.1281 across "
+                    "520 calls, as reported in docs/RESULTS.md. Any judge figure read "
+                    "out of this imported run understates the total."
+                ),
                 "pipelines": sorted(runs),
                 "totals": {
                     name: {
@@ -78,6 +86,15 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
+
+    # Carry the frozen RAGAS scores across too. They cost US$0.128 of judge tokens and
+    # re-running them would neither be free nor give the same numbers, since generation
+    # at temperature 0 is not bit-reproducible.
+    frozen_ragas = ROOT / "eval" / "metrics_ragas.json"
+    if frozen_ragas.exists():
+        (RUN_DIR / "metrics_ragas.json").write_text(
+            frozen_ragas.read_text(encoding="utf-8"), encoding="utf-8"
+        )
 
     print(f"imported {len(runs)} pipelines -> {RUN_DIR}")
     if unmapped:

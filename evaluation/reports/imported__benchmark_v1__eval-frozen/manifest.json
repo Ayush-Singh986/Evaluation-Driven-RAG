@@ -7,6 +7,7 @@
   "chunk_registry_sha256": "9d21a170d9fd5b95e8f8f13f816211b7e5621da7dc67564fada32ee369f2591b",
   "git_commit": null,
   "note": "The published four-pipeline comparison, produced by the frozen eval/ harness before this framework existed. Imported so metrics and reports can be validated against real data without re-running it. Latency and cost are as originally measured.",
+  "known_defect": "metrics_ragas.json['_judge'] holds only the LAST scoring session (the Cohere pipeline: 130 calls, US$0.0321). The frozen scorer overwrote the field instead of accumulating across sessions, so the true judge total for all four pipelines is US$0.1281 across 520 calls, as reported in docs/RESULTS.md. Any judge figure read out of this imported run understates the total.",
   "pipelines": [
     "hybrid",
     "naive",

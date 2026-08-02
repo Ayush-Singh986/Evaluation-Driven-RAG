@@ -1,0 +1,172 @@
+{
+  "run_id": "imported__benchmark_v1__eval-frozen",
+  "dataset": "benchmark_v1",
+  "git_commit": null,
+  "imported": true,
+  "pipelines": [
+    "naive",
+    "hybrid",
+    "rerank_llm",
+    "rerank_cohere"
+  ],
+  "common_question_ids": {
+    "faithfulness": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q9"
+    ],
+    "answer_relevancy": [
+      "Q1",
+      "Q10",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9"
+    ],
+    "context_precision": [
+      "Q1",
+      "Q10",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9"
+    ],
+    "context_recall": [
+      "Q1",
+      "Q10",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9"
+    ]
+  },
+  "judge": {
+    "model": "gpt-4o-mini",
+    "prompt_tokens": 151090,
+    "completion_tokens": 15666,
+    "embedding_tokens": 707,
+    "api_calls": 130,
+    "cost_usd": 0.032077
+  },
+  "rows": {
+    "naive": {
+      "recall_at_5": 0.42964285714285716,
+      "mrr": 0.8166666666666667,
+      "latency_ms": 3675.6,
+      "cost_usd": 0.0002504,
+      "total_cost_usd": 0.002504,
+      "questions_scored": 10,
+      "faithfulness": 0.8059343434343434,
+      "faithfulness_all": 0.8274971941638608,
+      "faithfulness_n": 8,
+      "answer_relevancy": 0.8232942200264736,
+      "answer_relevancy_all": 0.8232942200264736,
+      "answer_relevancy_n": 10,
+      "context_precision": 0.8841666666433821,
+      "context_precision_all": 0.8841666666433821,
+      "context_precision_n": 10,
+      "context_recall": 0.8695238095238095,
+      "context_recall_all": 0.8695238095238095,
+      "context_recall_n": 10
+    },
+    "hybrid": {
+      "recall_at_5": 0.4878571428571428,
+      "mrr": 0.8,
+      "latency_ms": 3324.2,
+      "cost_usd": 0.0002688,
+      "total_cost_usd": 0.002688,
+      "questions_scored": 10,
+      "faithfulness": 0.8858585858585859,
+      "faithfulness_all": 0.8985409652076319,
+      "faithfulness_n": 8,
+      "answer_relevancy": 0.8144402520139602,
+      "answer_relevancy_all": 0.8144402520139602,
+      "answer_relevancy_n": 10,
+      "context_precision": 0.9679166666456354,
+      "context_precision_all": 0.9679166666456354,
+      "context_precision_n": 10,
+      "context_recall": 0.9800000000000001,
+      "context_recall_all": 0.9800000000000001,
+      "context_recall_n": 10
+    },
+    "rerank_llm": {
+      "recall_at_5": 0.704404761904762,
+      "mrr": 1.0,
+      "latency_ms": 6495.8,
+      "cost_usd": 0.0009302,
+      "total_cost_usd": 0.009302,
+      "questions_scored": 10,
+      "faithfulness": 0.9464285714285714,
+      "faithfulness_all": 0.9464285714285714,
+      "faithfulness_n": 8,
+      "answer_relevancy": 0.8209747519704538,
+      "answer_relevancy_all": 0.8209747519704538,
+      "answer_relevancy_n": 10,
+      "context_precision": 0.9363888888679467,
+      "context_precision_all": 0.9363888888679467,
+      "context_precision_n": 10,
+      "context_recall": 0.9347619047619048,
+      "context_recall_all": 0.9347619047619048,
+      "context_recall_n": 10
+    },
+    "rerank_cohere": {
+      "recall_at_5": 0.6153571428571428,
+      "mrr": 0.95,
+      "latency_ms": 5286.0,
+      "cost_usd": 0.0022719,
+      "total_cost_usd": 0.022719,
+      "questions_scored": 10,
+      "faithfulness": 0.9194444444444444,
+      "faithfulness_all": 0.9355555555555556,
+      "faithfulness_n": 8,
+      "answer_relevancy": 0.8245441605139796,
+      "answer_relevancy_all": 0.8245441605139796,
+      "answer_relevancy_n": 10,
+      "context_precision": 0.9887499999797813,
+      "context_precision_all": 0.9887499999797813,
+      "context_precision_n": 10,
+      "context_recall": 1.0,
+      "context_recall_all": 1.0,
+      "context_recall_n": 10
+    }
+  },
+  "totals": {
+    "naive": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.002504
+    },
+    "hybrid": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.002688
+    },
+    "rerank_llm": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.009302
+    },
+    "rerank_cohere": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.022719
+    }
+  }
+}
