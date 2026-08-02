@@ -33,6 +33,16 @@ services:
       # protection meaningful — the alternative, mounting the PDFs into n8n's own data
       # directory, would grant access to everything n8n stores there.
       - N8N_RESTRICT_FILE_ACCESS_TO=/data/docs
+      # Lets nodes read $env. Needed because the Supabase REST endpoint has no RPC
+      # operation in the Supabase node, so hybrid search goes through HTTP Request and
+      # the project URL has to come from somewhere. SECURITY: this exposes every
+      # variable in this environment block — including N8N_ENCRYPTION_KEY — to any
+      # expression in any workflow. Acceptable on this dedicated single-user local
+      # instance; never do this on an instance a client or a third party can edit.
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      # Supabase project URL, e.g. https://abcdefghijkl.supabase.co (no trailing slash).
+      # Public identifier, not a secret — the service key stays in the n8n credential.
+      - SUPABASE_URL=${SUPABASE_URL}
     volumes:
       - rag-n8n-data:/home/node/.n8n
       # The source PDFs, read-only: n8n must never be able to alter the corpus.

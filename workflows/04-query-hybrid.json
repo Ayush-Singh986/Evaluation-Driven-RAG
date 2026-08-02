@@ -1,0 +1,134 @@
+{
+  "name": "04 — Query hybrid (vector + full-text, RRF)",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "query-hybrid",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a4000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-760, 0],
+      "webhookId": "b4000000-0000-4000-8000-000000000001",
+      "notes": "POST { \"question\": \"...\" }. Same contract as 03 so the two are directly comparable."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/embeddings",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'text-embedding-3-small', input: $json.body.question }) }}",
+        "options": {}
+      },
+      "id": "a4000000-0000-4000-8000-000000000002",
+      "name": "Embed Question",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-520, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      },
+      "notes": "Explicit embedding call rather than the vector-store sub-node: the RPC needs the raw vector, and the raw response carries `usage` so the retrieval side is costed too."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/rpc/match_documents_hybrid",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query_text: $('Webhook').first().json.body.question, query_embedding: JSON.stringify($json.data[0].embedding), match_count: 5 }) }}",
+        "options": {}
+      },
+      "id": "a4000000-0000-4000-8000-000000000003",
+      "name": "Retrieve — hybrid RRF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-280, 0],
+      "credentials": {
+        "supabaseApi": {
+          "id": "KtfSvpb7VV1O78ym",
+          "name": "Supabase account"
+        }
+      },
+      "notes": "The Supabase node has no RPC operation, so this goes through HTTP Request. The embedding is sent as the string '[...]' — PostgREST has no vector type, but Postgres casts that text form to vector(1536) on the way in. sql/002_hybrid_search.sql defines the function."
+    },
+    {
+      "parameters": {
+        "jsCode": "const question = $('Webhook').first().json.body.question;\nconst rows = $input.all().flatMap((i) => (Array.isArray(i.json) ? i.json : [i.json]));\n\nconst hits = rows.map((r, i) => ({\n  rank: i + 1,\n  similarity: r.similarity,\n  textRank: r.text_rank,\n  vectorPos: r.vector_pos,\n  textPos: r.text_pos,\n  rrfScore: r.rrf_score,\n  source: r.metadata?.source ?? null,\n  lines: r.metadata?.loc?.lines ?? null,\n  content: r.content ?? '',\n}));\n\nconst context = hits\n  .map((h) => `[${h.rank}] (${h.source}${h.lines ? `, lines ${h.lines.from}-${h.lines.to}` : ''})\\n${h.content}`)\n  .join('\\n\\n');\n\n// Byte-identical to the prompt in workflow 03. Retrieval is the only variable under\n// test; changing the wording here would make the comparison meaningless.\nconst system = 'You answer strictly from the provided excerpts of the NIST Cybersecurity Framework 2.0. Cite the excerpt you used as [n] after each claim. If the excerpts do not contain the answer, say so plainly instead of guessing.';\nconst user = `Question: ${question}\\n\\nExcerpts:\\n${context}`;\n\nreturn [{ json: { question, hits, system, user, contextChars: context.length } }];"
+      },
+      "id": "a4000000-0000-4000-8000-000000000004",
+      "name": "Build Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-40, 0],
+      "notes": "PostgREST returns the whole result set as one JSON array in a single item, hence the flatMap."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', temperature: 0, messages: [ { role: 'system', content: $json.system }, { role: 'user', content: $json.user } ] }) }}",
+        "options": {}
+      },
+      "id": "a4000000-0000-4000-8000-000000000005",
+      "name": "Generate — gpt-4o-mini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [200, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      },
+      "notes": "Same model, same temperature 0 as workflow 03."
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst usage = res.usage ?? {};\nconst embedUsage = $('Embed Question').first().json.usage ?? {};\n// USD per 1M tokens: gpt-4o-mini in/out, text-embedding-3-small.\nconst IN = 0.15, OUT = 0.60, EMBED = 0.02;\nconst genCost = ((usage.prompt_tokens ?? 0) / 1e6) * IN + ((usage.completion_tokens ?? 0) / 1e6) * OUT;\nconst embedCost = ((embedUsage.total_tokens ?? 0) / 1e6) * EMBED;\nconst prep = $('Build Prompt').first().json;\n\nreturn [{ json: {\n  strategy: 'hybrid-rrf',\n  question: prep.question,\n  answer: res.choices?.[0]?.message?.content ?? null,\n  retrieved: prep.hits.map((h) => ({\n    rank: h.rank,\n    rrfScore: h.rrfScore,\n    vectorPos: h.vectorPos,\n    textPos: h.textPos,\n    similarity: h.similarity,\n    textRank: h.textRank,\n    source: h.source,\n    lines: h.lines,\n    preview: h.content.slice(0, 220),\n  })),\n  usage: { generation: usage, embedding: embedUsage },\n  costUsd: Number((genCost + embedCost).toFixed(6)),\n} }];"
+      },
+      "id": "a4000000-0000-4000-8000-000000000006",
+      "name": "Format Answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 0],
+      "notes": "Reports vectorPos and textPos per hit: without them there is no way to tell which retriever put a chunk in the context."
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Embed Question", "type": "main", "index": 0 }]]
+    },
+    "Embed Question": {
+      "main": [[{ "node": "Retrieve — hybrid RRF", "type": "main", "index": 0 }]]
+    },
+    "Retrieve — hybrid RRF": {
+      "main": [[{ "node": "Build Prompt", "type": "main", "index": 0 }]]
+    },
+    "Build Prompt": {
+      "main": [[{ "node": "Generate — gpt-4o-mini", "type": "main", "index": 0 }]]
+    },
+    "Generate — gpt-4o-mini": {
+      "main": [[{ "node": "Format Answer", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -101,6 +101,22 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ Presupuesto OpenAI prácticamente intacto (~US$0,0012 de US$5).
 - ⏳ Sin búsqueda híbrida ni reranking todavía.
 
+## Nota de seguridad — `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`
+
+Esta instancia permite que los nodos lean `$env`. Se activó porque el nodo Supabase de
+n8n no expone RPC: la búsqueda híbrida va por HTTP Request y la URL del proyecto tiene
+que llegar de algún lado, así que llega como `SUPABASE_URL` en el entorno del contenedor.
+
+**El costo:** cualquier expresión de cualquier workflow puede leer **todo** el bloque
+`environment` del contenedor, `N8N_ENCRYPTION_KEY` incluida. Con esa clave y una copia
+del volumen se descifra cada credencial guardada.
+
+Es aceptable **aquí y solo aquí**: instancia local, dedicada, de un solo usuario, sin
+acceso de terceros y en loopback. **No es patrón para una instancia de cliente**, ni para
+ninguna instancia donde otra persona pueda crear o editar workflows. Si esto llegara a
+un entorno compartido, la alternativa es escribir la URL literal en el nodo o ponerla en
+una credencial de tipo Header Auth, y dejar la variable bloqueada.
+
 ## Siguiente paso
 
 **Bloque 2 — búsqueda híbrida**: full-text (`tsvector` + `websearch_to_tsquery`) fusionado
