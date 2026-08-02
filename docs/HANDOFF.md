@@ -236,6 +236,9 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
   cerrada.
 - ✅ `sql/001`, `002` y `003` aplicados en Supabase por el usuario.
 - ✅ Harness de evaluación en `eval/`, con venv y credencial propias.
+- ✅ **`benchmark_extended_v2`: 100 preguntas construido y validado** (`build_v2.py` +
+  `validate_dataset.py`). Q1-Q10 idénticas a v1 por construcción; Q11-Q100 nuevas.
+  Aún **no corrido**: ningún pipeline lo ha ejecutado.
 - ✅ Presupuesto OpenAI: **~US$0,19 gastados de US$5**.
 
 ## Nota de seguridad — credencial del harness de evaluación
@@ -268,21 +271,22 @@ una credencial de tipo Header Auth, y dejar la variable bloqueada.
 
 ## Siguiente paso
 
-**La comparación de los cuatro pipelines está cerrada.** No hay un bloque siguiente
-definido; el entregable que motivaba el proyecto — una comparación medida, no un demo —
-existe y está documentado.
+**El benchmark extendido (100 preguntas) está construido y validado pero sin correr.**
+Ese es el bloque siguiente: `python -m evaluation.runners.pipelines --dataset
+benchmark_extended_v2`, luego scoring y `docs/RESULTS.md`. Costo estimado en
+`evaluation/README.md`: ~28 min y ~US$1,60 por corrida completa de los cuatro pipelines
+(contra ~US$4,81 de presupuesto restante).
 
-Candidatos, por si se retoma, en orden de valor:
+Candidatos posteriores, por si se retoma, en orden de valor:
 
 1. **Un juez más fuerte.** Es la mayor debilidad del harness: `gpt-4o-mini` califica su
    propia salida. Repetir la evaluación con un juez de otra familia cambiaría la confianza
    en faithfulness más que cualquier mejora al retrieval.
 2. **Un caso de prueba mejor que el glosario de la Q2.** Ningún reranker lo hundió, y
    probablemente porque el chunk *sí* es parcialmente relevante. Hace falta un pasaje
-   léxicamente cercano y factualmente inútil para que la prueba discrimine.
-3. **Más preguntas.** Diez es poco: las diferencias chicas de la tabla no son
-   interpretables.
-4. **Los otros dos PDFs del corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`), que
+   léxicamente cercano y factualmente inútil para que la prueba discrimine. (El v2 ya
+   aporta casos afines: `adversarial_retrieval` con 15 preguntas y `negative` con 10.)
+3. **Los otros dos PDFs del corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`), que
    siguen sin procesar. El 10-K en particular pondría a prueba el chunking contra tablas
    financieras, muy distinto de prosa normativa.
 

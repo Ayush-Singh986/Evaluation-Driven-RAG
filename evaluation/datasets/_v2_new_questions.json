@@ -1,0 +1,821 @@
+{
+  "note": "The 90 questions authored for benchmark_extended_v2. Q1-Q10 are spliced in from benchmark_v1 by build_v2.py rather than copied here, so they are identical by construction instead of by careful typing. Every reference_answer restates only text present in the indexed corpus.",
+  "questions": [
+    {
+      "id": "Q11",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What is the DOI for NIST CSWP 29?",
+      "reference_answer": "https://doi.org/10.6028/NIST.CSWP.29",
+      "relevant_chunks": ["chunk_001", "chunk_091"],
+      "evaluation_notes": "Exists to test the floor case: a short literal string in the front matter. Tests whether a pipeline can retrieve a non-prose token that shares almost no vocabulary with the question."
+    },
+    {
+      "id": "Q12",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What email address should suggestions for new Informative References be sent to?",
+      "reference_answer": "olir@nist.gov",
+      "relevant_chunks": ["chunk_040"],
+      "evaluation_notes": "The document contains two contact addresses. Tests whether retrieval distinguishes the Informative References address from the general cyberframework@nist.gov one."
+    },
+    {
+      "id": "Q13",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What was the Cybersecurity Framework called before version 2.0?",
+      "reference_answer": "Before version 2.0 the Cybersecurity Framework was called the \"Framework for Improving Critical Infrastructure Cybersecurity\". That title is not used for CSF 2.0.",
+      "relevant_chunks": ["chunk_004"],
+      "evaluation_notes": "A single fact stated once, in a Note to Readers most retrievers have no reason to favour. Tests recall of an isolated statement in low-signal front matter."
+    },
+    {
+      "id": "Q14",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "How does the glossary define a CSF Category?",
+      "reference_answer": "A group of related cybersecurity outcomes that collectively comprise a CSF Function.",
+      "relevant_chunks": ["chunk_088"],
+      "evaluation_notes": "A case where the glossary is the correct answer rather than a distractor — the mirror image of the Q2 failure, and needed so the benchmark does not simply reward pipelines that suppress glossary chunks."
+    },
+    {
+      "id": "Q15",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "Which NIST publication provides in-depth information on Cybersecurity Supply Chain Risk Management?",
+      "reference_answer": "SP 800-161r1 (Revision 1), Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations.",
+      "relevant_chunks": ["chunk_054"],
+      "evaluation_notes": "Tests retrieval of a specific external citation among a document dense with publication numbers."
+    },
+    {
+      "id": "Q16",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What does Subcategory GV.OC-01 state?",
+      "reference_answer": "The organizational mission is understood and informs cybersecurity risk management.",
+      "relevant_chunks": ["chunk_059"],
+      "evaluation_notes": "Lookup by Subcategory identifier. Tests whether an alphanumeric code is a usable retrieval key at all, given embeddings handle such tokens poorly and full-text handles them well."
+    },
+    {
+      "id": "Q17",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What does Subcategory PR.AT-02 require?",
+      "reference_answer": "Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind.",
+      "relevant_chunks": ["chunk_071"],
+      "evaluation_notes": "A second identifier lookup, deliberately near-identical in wording to its sibling PR.AT-01. Tests precision between two adjacent lines that differ by a few words."
+    },
+    {
+      "id": "Q18",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What Subcategories does the Incident Mitigation (RS.MI) Category contain?",
+      "reference_answer": "RS.MI-01: Incidents are contained. RS.MI-02: Incidents are eradicated.",
+      "relevant_chunks": ["chunk_077"],
+      "evaluation_notes": "The shortest Category in the Core. Tests retrieval of a small, complete unit that sits between two much larger ones in the same chunk."
+    },
+    {
+      "id": "Q19",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "According to the glossary, what is a CSF Implementation Example?",
+      "reference_answer": "A concise, action-oriented, notional illustration of a way to help achieve a CSF Core outcome.",
+      "relevant_chunks": ["chunk_089"],
+      "evaluation_notes": "Glossary-correct question. Its body counterpart in Sec. 4 is longer and lexically richer, so this tests whether the terser correct source can still win."
+    },
+    {
+      "id": "Q20",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "Where can lessons learned about the use of the CSF be shared with NIST?",
+      "reference_answer": "Lessons learned about the use of the CSF can always be shared with NIST at cyberframework@nist.gov.",
+      "relevant_chunks": ["chunk_005"],
+      "evaluation_notes": "The same email appears in four chunks for four different purposes. Tests whether retrieval selects by purpose rather than by the address string."
+    },
+    {
+      "id": "Q21",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What does Subcategory DE.AE-08 specify?",
+      "reference_answer": "Incidents are declared when adverse events meet the defined incident criteria.",
+      "relevant_chunks": ["chunk_075"],
+      "evaluation_notes": "Identifier lookup in the Detect Function, where Subcategory numbering has visible gaps. Tests that a gap in numbering does not confuse retrieval."
+    },
+    {
+      "id": "Q22",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What does the Improvement (ID.IM) Category cover?",
+      "reference_answer": "Improvements to organizational cybersecurity risk management processes, procedures and activities are identified across all CSF Functions.",
+      "relevant_chunks": ["chunk_069"],
+      "evaluation_notes": "A Category whose definition sits mid-chunk, sandwiched between the end of ID.RA and the start of PROTECT. Tests retrieval when the target is not at a chunk boundary."
+    },
+    {
+      "id": "Q23",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What postal address does the document give for NIST's Applied Cybersecurity Division?",
+      "reference_answer": "National Institute of Standards and Technology, Attn: Applied Cybersecurity Division, Information Technology Laboratory, 100 Bureau Drive (Mail Stop 2000), Gaithersburg, MD 20899-2000.",
+      "relevant_chunks": ["chunk_092"],
+      "evaluation_notes": "The last chunk of the corpus, semantically unrelated to everything around it. Tests whether an isolated tail chunk is reachable at all."
+    },
+    {
+      "id": "Q24",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "According to the glossary, how many CSF Functions are there and what are they?",
+      "reference_answer": "The highest level of organization for cybersecurity outcomes. There are six CSF Functions: Govern, Identify, Protect, Detect, Respond, and Recover.",
+      "relevant_chunks": ["chunk_089"],
+      "evaluation_notes": "The compact glossary answer to a question the body answers at length across five chunks. Tests whether a pipeline prefers the concise complete source over the verbose partial ones."
+    },
+    {
+      "id": "Q25",
+      "category": "factual_single_chunk",
+      "difficulty": "easy",
+      "question": "What does Subcategory RC.CO-04 say about public updates?",
+      "reference_answer": "Public updates on incident recovery are shared using approved methods and messaging.",
+      "relevant_chunks": ["chunk_080"],
+      "evaluation_notes": "The final Subcategory of the Core, in a four-line chunk that overlaps heavily with the one before it. Tests precision between two near-duplicate neighbours."
+    },
+
+    {
+      "id": "Q26",
+      "category": "multi_chunk",
+      "difficulty": "hard",
+      "question": "What are the Categories under the GOVERN Function and what does each one cover?",
+      "reference_answer": "GOVERN has six Categories: Organizational Context (GV.OC), the circumstances surrounding cybersecurity risk management decisions; Risk Management Strategy (GV.RM), the organization's priorities, constraints, risk tolerance and appetite statements and assumptions; Roles, Responsibilities, and Authorities (GV.RR), cybersecurity roles and authorities fostering accountability and continuous improvement; Policy (GV.PO), organizational cybersecurity policy established, communicated and enforced; Oversight (GV.OV), results of organization-wide risk management activities used to inform, improve and adjust the strategy; and Cybersecurity Supply Chain Risk Management (GV.SC), cyber supply chain risk management processes identified, established, managed, monitored and improved.",
+      "relevant_chunks": ["chunk_057", "chunk_059", "chunk_060", "chunk_062", "chunk_063", "chunk_064"],
+      "evaluation_notes": "Six definitions spread across five appendix chunks plus the identifier table. Tests whether a five-slot context window can cover a Function's full breadth, and is deliberately unwinnable at Recall@5 — six relevant chunks, five slots."
+    },
+    {
+      "id": "Q27",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What Subcategories make up the Risk Management Strategy (GV.RM) Category?",
+      "reference_answer": "GV.RM-01 risk management objectives established and agreed to by stakeholders; GV.RM-02 risk appetite and risk tolerance statements established, communicated and maintained; GV.RM-03 cybersecurity risk management activities and outcomes included in enterprise risk management processes; GV.RM-04 strategic direction describing appropriate risk response options established and communicated; GV.RM-05 lines of communication across the organization established for cybersecurity risks including risks from suppliers and third parties; GV.RM-06 a standardized method for calculating, documenting, categorizing and prioritizing cybersecurity risks established and communicated; GV.RM-07 strategic opportunities characterized and included in cybersecurity risk discussions.",
+      "relevant_chunks": ["chunk_060", "chunk_061"],
+      "evaluation_notes": "A Subcategory list split across a chunk boundary mid-item. Tests whether both halves are retrieved or only the one the query happens to match."
+    },
+    {
+      "id": "Q28",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What does the PROTECT Function cover and which Categories does it contain?",
+      "reference_answer": "PROTECT means safeguards to manage the organization's cybersecurity risks are used; it supports securing assets to prevent or lower the likelihood and impact of adverse cybersecurity events. Its Categories are Identity Management, Authentication, and Access Control (PR.AA), Awareness and Training (PR.AT), Data Security (PR.DS), Platform Security (PR.PS), and Technology Infrastructure Resilience (PR.IR).",
+      "relevant_chunks": ["chunk_023", "chunk_057", "chunk_069", "chunk_071", "chunk_072", "chunk_073"],
+      "evaluation_notes": "Parallel in shape to Q7 in benchmark_v1, which the reranked pipelines answered well. Included so the extended set has a comparable anchor for a different Function."
+    },
+    {
+      "id": "Q29",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What are the Subcategories of Identity Management, Authentication, and Access Control (PR.AA)?",
+      "reference_answer": "PR.AA-01 identities and credentials for authorized users, services and hardware are managed; PR.AA-02 identities are proofed and bound to credentials based on the context of interactions; PR.AA-03 users, services and hardware are authenticated; PR.AA-04 identity assertions are protected, conveyed and verified; PR.AA-05 access permissions, entitlements and authorizations are defined in policy, managed, enforced and reviewed, incorporating least privilege and separation of duties; PR.AA-06 physical access to assets is managed, monitored and enforced commensurate with risk.",
+      "relevant_chunks": ["chunk_070", "chunk_071"],
+      "evaluation_notes": "Six items split 4/2 across a chunk boundary. The second chunk also opens PR.AT, so a retriever that grabs it gets relevant and irrelevant material together."
+    },
+    {
+      "id": "Q30",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What Categories and Subcategories make up the DETECT Function?",
+      "reference_answer": "DETECT has two Categories. Continuous Monitoring (DE.CM) covers monitoring assets to find anomalies, indicators of compromise and other potentially adverse events, with Subcategories DE.CM-01 networks and network services, DE.CM-02 the physical environment, DE.CM-03 personnel activity and technology usage, DE.CM-06 external service provider activities and services, and DE.CM-09 computing hardware and software, runtime environments and their data. Adverse Event Analysis (DE.AE) covers analysing those events to characterize them and detect incidents, with DE.AE-02 analysing potentially adverse events, DE.AE-03 correlating information from multiple sources, DE.AE-04 understanding estimated impact and scope, DE.AE-06 providing information to authorized staff and tools, DE.AE-07 integrating cyber threat intelligence and contextual information, and DE.AE-08 declaring incidents when criteria are met.",
+      "relevant_chunks": ["chunk_057", "chunk_074", "chunk_075"],
+      "evaluation_notes": "The smallest Function by Category count, so the whole answer is reachable within five slots. Acts as a control against Q26, which is not."
+    },
+    {
+      "id": "Q31",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What does the RECOVER Function cover and what are its Categories?",
+      "reference_answer": "RECOVER means assets and operations affected by a cybersecurity incident are restored; it supports timely restoration of normal operations to reduce the effects of incidents and enable appropriate communication during recovery. Its Categories are Incident Recovery Plan Execution (RC.RP), restoration activities performed to ensure operational availability of affected systems and services, and Incident Recovery Communication (RC.CO), restoration activities coordinated with internal and external parties.",
+      "relevant_chunks": ["chunk_024", "chunk_058", "chunk_077", "chunk_079", "chunk_080"],
+      "evaluation_notes": "The Function description and its appendix entry sit 50 chunks apart. Tests whether both the conceptual and the enumerated source are retrieved together."
+    },
+    {
+      "id": "Q32",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "Which Subcategories address threat and vulnerability identification under Risk Assessment (ID.RA)?",
+      "reference_answer": "ID.RA-01 vulnerabilities in assets are identified, validated and recorded; ID.RA-02 cyber threat intelligence is received from information sharing forums and sources; ID.RA-03 internal and external threats to the organization are identified and recorded; ID.RA-04 potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded; ID.RA-05 threats, vulnerabilities, likelihoods and impacts are used to understand inherent risk and inform risk response prioritization; ID.RA-08 processes for receiving, analyzing and responding to vulnerability disclosures are established.",
+      "relevant_chunks": ["chunk_067", "chunk_068"],
+      "evaluation_notes": "Requires selecting a subset of a Category rather than reproducing it wholesale. Tests whether the generator over-answers when given the full list."
+    },
+    {
+      "id": "Q33",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What are the Asset Management (ID.AM) Subcategories?",
+      "reference_answer": "ID.AM-01 inventories of hardware managed by the organization are maintained; ID.AM-02 inventories of software, services and systems managed by the organization are maintained; ID.AM-03 representations of authorized network communication and internal and external network data flows are maintained; ID.AM-04 inventories of services provided by suppliers are maintained; ID.AM-05 assets are prioritized based on classification, criticality, resources and impact on the mission; ID.AM-07 inventories of data and corresponding metadata for designated data types are maintained; ID.AM-08 systems, hardware, software, services and data are managed throughout their life cycles.",
+      "relevant_chunks": ["chunk_066", "chunk_067"],
+      "evaluation_notes": "The numbering skips ID.AM-06. Tests whether a retrieved answer reproduces the gap faithfully or silently renumbers."
+    },
+    {
+      "id": "Q34",
+      "category": "multi_chunk",
+      "difficulty": "hard",
+      "question": "How does the CSF describe the relationship between executives, managers and practitioners?",
+      "reference_answer": "The CSF fosters bidirectional information flow between executives who focus on organizational priorities and strategic direction and managers who manage specific cybersecurity risks, and a similar flow between managers and the practitioners who implement and operate the technologies. Executives establish priorities and objectives and communicate expectations about risk appetite, accountability and resources, and are responsible for integrating cybersecurity risk management with ERM. Objectives cascade to managers, who focus on achieving risk targets through common services, controls and collaboration as expressed in the Target Profile. Practitioners focus on implementing the target state and measuring changes in operational risk, and provide managers and executives with information such as key performance and key risk indicators. Practitioners sharing updates, insights and concerns upward is emphasised.",
+      "relevant_chunks": ["chunk_042", "chunk_043", "chunk_044", "chunk_045", "chunk_046", "chunk_047"],
+      "evaluation_notes": "Six consecutive chunks of continuous prose with no headings. Tests whether retrieval can assemble a narrative rather than locate a definition — the closest thing here to a real conversational query."
+    },
+    {
+      "id": "Q35",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What NIST resources does the CSF list for the relationship between cybersecurity risk management and enterprise risk management?",
+      "reference_answer": "The NIST Cybersecurity Framework 2.0 Enterprise Risk Management Quick-Start Guide; NIST Interagency Report (IR) 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM); IR 8286A, Identifying and Estimating Cybersecurity Risk for Enterprise Risk Management; IR 8286B, Prioritizing Cybersecurity Risk for Enterprise Risk Management; IR 8286C, Staging Cybersecurity Risks for Enterprise Risk Management and Governance Oversight; IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization and Response; SP 800-221, Enterprise Impact of Information and Communications Technology Risk; and SP 800-221A, Information and Communications Technology (ICT) Risk Outcomes.",
+      "relevant_chunks": ["chunk_048", "chunk_049"],
+      "evaluation_notes": "A dense citation list whose items differ only by a suffix letter. Tests whether a chunk of near-identical lines survives retrieval intact."
+    },
+    {
+      "id": "Q36",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What are the Subcategories under Platform Security (PR.PS)?",
+      "reference_answer": "PR.PS-01 configuration management practices are established and applied; PR.PS-02 software is maintained, replaced and removed commensurate with risk; PR.PS-03 hardware is maintained, replaced and removed commensurate with risk; PR.PS-04 log records are generated and made available for continuous monitoring; PR.PS-05 installation and execution of unauthorized software are prevented; PR.PS-06 secure software development practices are integrated and their performance monitored throughout the software development life cycle.",
+      "relevant_chunks": ["chunk_072", "chunk_073"],
+      "evaluation_notes": "PR.PS-01 appears at the end of one chunk and again at the start of the next because of the 150-character overlap. Tests whether the duplicate is handled without double-counting."
+    },
+    {
+      "id": "Q37",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "Which technology types and environments does the CSF Core apply to, and how does the document treat emerging technologies such as AI?",
+      "reference_answer": "The Functions, Categories and Subcategories apply to all ICT used by an organization, including information technology, the Internet of Things and operational technology, and to all types of technology environments including cloud, mobile and artificial intelligence systems; the Core is forward-looking and intended to apply to future changes. For emerging technologies, the document notes artificial intelligence as a contemporary example with cybersecurity and privacy risks among others, points to the NIST Artificial Intelligence Risk Management Framework, and says treating AI risks alongside other enterprise risks yields a more integrated outcome. The AI RMF Core uses Functions, Categories and Subcategories to describe AI outcomes.",
+      "relevant_chunks": ["chunk_028", "chunk_054", "chunk_055"],
+      "evaluation_notes": "Two halves 26 chunks apart that share almost no vocabulary with each other. Tests whether a compound question retrieves for both clauses or collapses onto the stronger one."
+    },
+    {
+      "id": "Q38",
+      "category": "multi_chunk",
+      "difficulty": "hard",
+      "question": "What are the Subcategories of the Cybersecurity Supply Chain Risk Management (GV.SC) Category?",
+      "reference_answer": "GV.SC-01 a C-SCRM program, strategy, objectives, policies and processes are established and agreed to by stakeholders; GV.SC-02 cybersecurity roles and responsibilities for suppliers, customers and partners are established, communicated and coordinated; GV.SC-03 C-SCRM is integrated into cybersecurity and enterprise risk management, risk assessment and improvement processes; GV.SC-04 suppliers are known and prioritized by criticality; GV.SC-05 requirements to address cybersecurity risks in supply chains are established, prioritized and integrated into contracts and agreements; GV.SC-06 planning and due diligence are performed before entering formal supplier relationships; GV.SC-07 risks posed by suppliers, their products and services and other third parties are understood, recorded, prioritized, assessed, responded to and monitored; GV.SC-08 relevant suppliers and third parties are included in incident planning, response and recovery; GV.SC-09 supply chain security practices are integrated into cybersecurity and enterprise risk management programs and monitored throughout the life cycle; GV.SC-10 plans include provisions for activities after the conclusion of a partnership or service agreement.",
+      "relevant_chunks": ["chunk_064", "chunk_065", "chunk_066"],
+      "evaluation_notes": "The longest Category in the Core, ten items across three chunks. Tests context assembly under a five-slot budget where completeness is achievable but leaves little room for anything else."
+    },
+    {
+      "id": "Q39",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What is a Community Profile and where can examples be found?",
+      "reference_answer": "A Community Profile is a baseline of CSF outcomes created and published to address shared interests and goals among a number of organizations, typically developed for a particular sector, subsector, technology, threat type or other use case. An organization can use a Community Profile as the basis for its own Target Profile. Examples can be found on the NIST CSF website, which also hosts a repository of Community Profiles in machine-readable and human-usable formats. NIST states it will continue to build and host additional resources including Community Profiles.",
+      "relevant_chunks": ["chunk_003", "chunk_030", "chunk_037", "chunk_088"],
+      "evaluation_notes": "The same concept is stated in the front matter, the body, a pointer paragraph and the glossary. Tests whether four partially redundant sources are ranked sensibly or crowd each other out."
+    },
+    {
+      "id": "Q40",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What do the GOVERN Subcategories say about policy and about oversight?",
+      "reference_answer": "For Policy (GV.PO): GV.PO-01, policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy and priorities and is communicated and enforced; GV.PO-02, that policy is reviewed, updated, communicated and enforced to reflect changes in requirements, threats, technology and organizational mission. For Oversight (GV.OV): GV.OV-01, cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction; GV.OV-02, the strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks; GV.OV-03, organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed.",
+      "relevant_chunks": ["chunk_062", "chunk_063", "chunk_064"],
+      "evaluation_notes": "Two adjacent Categories whose text is highly self-similar — both are about reviewing and enforcing. Tests precision between neighbours that a bag-of-words retriever cannot separate."
+    },
+    {
+      "id": "Q41",
+      "category": "multi_chunk",
+      "difficulty": "medium",
+      "question": "What are the Incident Recovery Plan Execution (RC.RP) Subcategories?",
+      "reference_answer": "RC.RP-01 the recovery portion of the incident response plan is executed once initiated from the incident response process; RC.RP-02 recovery actions are selected, scoped, prioritized and performed; RC.RP-03 the integrity of backups and other restoration assets is verified before using them for restoration; RC.RP-04 critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms; RC.RP-05 the integrity of restored assets is verified, systems and services are restored and normal operating status is confirmed; RC.RP-06 the end of incident recovery is declared based on criteria and incident-related documentation is completed.",
+      "relevant_chunks": ["chunk_077", "chunk_078", "chunk_079"],
+      "evaluation_notes": "chunk_078 is four lines long and holds a single Subcategory. Tests whether a very short chunk can compete for a slot against its longer neighbours."
+    },
+
+    {
+      "id": "Q42",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "The GOVERN Function is said to address cybersecurity supply chain risk management. Which Category implements that, and which external publication expands on it?",
+      "reference_answer": "GOVERN addresses the establishment of cybersecurity strategy and cybersecurity supply chain risk management among other things. The Category that implements it is Cybersecurity Supply Chain Risk Management (GV.SC), whose Subcategories provide a connection between outcomes focused purely on cybersecurity and those focused on C-SCRM. SP 800-161r1, Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations, provides in-depth information on C-SCRM.",
+      "relevant_chunks": ["chunk_021", "chunk_053", "chunk_054", "chunk_064"],
+      "evaluation_notes": "Three hops: a claim in Sec. 2, its Category in Sec. 5.2 and Appendix A, and a citation. Tests whether retrieval follows the chain or stops at whichever hop matches the query wording best."
+    },
+    {
+      "id": "Q43",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Which Function is placed at the centre of the Functions wheel, and which of its Categories deals with oversight of the risk management strategy?",
+      "reference_answer": "GOVERN is in the centre of the wheel because it informs how an organization will implement the other five Functions. The Category dealing with oversight is Oversight (GV.OV): results of organization-wide cybersecurity risk management activities and performance are used to inform, improve and adjust the risk management strategy.",
+      "relevant_chunks": ["chunk_025", "chunk_057", "chunk_063", "chunk_064"],
+      "evaluation_notes": "The first hop is answerable from a figure description; the second requires knowing the answer to the first to look up the right Category. Tests genuine chaining rather than parallel lookup."
+    },
+    {
+      "id": "Q44",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "The Preface says CSF 2.0 contains new features highlighting the importance of two areas. What are they, and where in the Core is each addressed?",
+      "reference_answer": "The Preface states CSF 2.0 contains new features highlighting the importance of governance and supply chains. Governance is addressed by the GOVERN (GV) Function, whose Categories are Organizational Context, Risk Management Strategy, Roles Responsibilities and Authorities, Policy, Oversight, and Cybersecurity Supply Chain Risk Management. Supply chains are addressed specifically by the Cybersecurity Supply Chain Risk Management Category (GV.SC) and its ten Subcategories.",
+      "relevant_chunks": ["chunk_011", "chunk_057", "chunk_064", "chunk_065", "chunk_066"],
+      "evaluation_notes": "Front matter to Core. The Preface uses none of the Core's vocabulary, so the first hop and second hop share almost no terms — a hard case for lexical retrieval and the reason this question exists."
+    },
+    {
+      "id": "Q45",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Which Subcategory covers improvements identified from security tests and exercises, and which Function description mentions identifying improvement opportunities that inform efforts under all six Functions?",
+      "reference_answer": "ID.IM-02: improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties. The IDENTIFY Function description states that it also includes the identification of improvement opportunities for the organization's policies, plans, processes, procedures and practices that support cybersecurity risk management to inform efforts under all six Functions.",
+      "relevant_chunks": ["chunk_023", "chunk_069"],
+      "evaluation_notes": "Connects an appendix Subcategory to the body sentence that motivates it, 46 chunks apart. Tests whether both senses of 'improvement' are retrieved rather than one crowding out the other."
+    },
+    {
+      "id": "Q46",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "The document lists a Quick-Start Guide about enterprise risk management. Where is it listed, and how does the glossary define a Quick Start Guide?",
+      "reference_answer": "The NIST Cybersecurity Framework 2.0 Enterprise Risk Management Quick-Start Guide is the first item in the list of NIST resources describing the mutual relationship between cybersecurity risk management and ERM, in Sec. 5.2. The glossary defines a CSF Quick Start Guide as a supplementary resource that gives brief, actionable guidance on specific CSF-related topics.",
+      "relevant_chunks": ["chunk_049", "chunk_089", "chunk_090"],
+      "evaluation_notes": "The glossary chunk here is a correct hop, not a distractor — the same chunk that was noise in benchmark_v1's Q2. Included specifically to check that a pipeline penalising glossary entries does not overcorrect."
+    },
+    {
+      "id": "Q47",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Which Tier does the CSF call 'Adaptive', and which Subcategory requires risk appetite and risk tolerance statements to be established?",
+      "reference_answer": "Adaptive is Tier 4; the Tiers are Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3) and Adaptive (Tier 4). The Subcategory requiring risk appetite and tolerance statements is GV.RM-02: risk appetite and risk tolerance statements are established, communicated and maintained.",
+      "relevant_chunks": ["chunk_035", "chunk_060", "chunk_090"],
+      "evaluation_notes": "Two unrelated lookups in one question, one in Sec. 3.2 and one in Appendix A. Tests whether a compound question splits its retrieval budget or spends it all on the first clause."
+    },
+    {
+      "id": "Q48",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "The CSF says an organization can use a Community Profile as the basis for something. What, and at which step of the Organizational Profile process is that suggested?",
+      "reference_answer": "An organization can use a Community Profile as the basis for its own Target Profile. This is suggested at step 3, Create the Organizational Profile: determine what types of information the Profile should include for the selected CSF outcomes and document the needed information, consider the risk implications of the Current Profile to inform Target Profile planning and prioritization, and also consider using a Community Profile as the basis for the Target Profile.",
+      "relevant_chunks": ["chunk_030", "chunk_033"],
+      "evaluation_notes": "The two chunks are three apart and both discuss Profiles, so the risk is retrieving the neighbourhood rather than the two specific chunks. Tests precision within a topically uniform region."
+    },
+    {
+      "id": "Q49",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Which NIST framework does the document recommend for AI risks, and what Core structure does it say that framework shares with the CSF?",
+      "reference_answer": "The NIST Artificial Intelligence Risk Management Framework (AI RMF) was developed to help address the cybersecurity, privacy and other risks of artificial intelligence. The AI RMF Core uses Functions, Categories and Subcategories to describe AI outcomes and help manage risks related to AI — the same structure as the CSF Core.",
+      "relevant_chunks": ["chunk_054", "chunk_055"],
+      "evaluation_notes": "chunk_055 is three lines long and carries the entire second hop. Tests whether a very small chunk that holds the answer can be retrieved at all."
+    },
+    {
+      "id": "Q50",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Which figure shows bidirectional information flow for risk management communication, and which Function is said to support risk communication with executives?",
+      "reference_answer": "Fig. 5, Using the CSF to improve risk management communication, shows bidirectional information flow between executives and managers in its top half and between managers and practitioners in its bottom half. The GOVERN Function supports organizational risk communication with executives; those discussions involve strategy, risk management strategies including cybersecurity supply chain risk, roles, responsibilities and authorities, policies, and oversight.",
+      "relevant_chunks": ["chunk_042", "chunk_043", "chunk_044"],
+      "evaluation_notes": "The figure caption also appears in the front-matter list of figures, which is a strong lexical match and a wrong answer. Tests the same heading-versus-content failure as benchmark_v1's Q2, in a different place."
+    },
+    {
+      "id": "Q51",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Which Subcategory covers including suppliers in incident planning and response, and which RESPOND Subcategory covers executing the incident response plan with third parties?",
+      "reference_answer": "GV.SC-08: relevant suppliers and other third parties are included in incident planning, response and recovery activities. RS.MA-01: the incident response plan is executed in coordination with relevant third parties once an incident is declared.",
+      "relevant_chunks": ["chunk_065", "chunk_076"],
+      "evaluation_notes": "Two Subcategories in different Functions expressing complementary halves of the same idea in near-identical vocabulary. Tests whether both are retrieved or one is treated as a duplicate of the other."
+    },
+    {
+      "id": "Q52",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "The document says Subcategory numbering is intentionally not sequential. What explanation does it give, and which Category shows such a gap?",
+      "reference_answer": "The numbering of the Subcategories is intentionally not sequential; gaps in numbering indicate CSF 1.1 Subcategories that were relocated in CSF 2.0. Asset Management (ID.AM) shows such a gap, running ID.AM-01 through ID.AM-05 and then ID.AM-07 and ID.AM-08 with no ID.AM-06. Continuous Monitoring (DE.CM) shows the same pattern, listing DE.CM-01, -02, -03, -06 and -09.",
+      "relevant_chunks": ["chunk_056", "chunk_067", "chunk_074", "chunk_075"],
+      "evaluation_notes": "The second hop is not stated anywhere — it must be observed in the retrieved text. Tests whether the pipeline surfaces evidence the document never labels, the hardest retrieval case in the set."
+    },
+    {
+      "id": "Q53",
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "question": "Which term does the glossary define as a mapping to existing standards, and where in the body is that concept illustrated with an SP 800-53 example?",
+      "reference_answer": "The glossary defines a CSF Informative Reference as a mapping that indicates a relationship between a CSF Core outcome and an existing standard, guideline, regulation or other content. Sec. 4 illustrates it: some Informative References are narrower in scope than a Subcategory — for example a particular control from SP 800-53, Security and Privacy Controls for Information Systems and Organizations, may be one of many references needed to achieve the outcome described in one Subcategory.",
+      "relevant_chunks": ["chunk_039", "chunk_089"],
+      "evaluation_notes": "SP 800-53 is cited twice in the document for different purposes, only one of which is the Informative References example. Tests disambiguation by surrounding purpose rather than by citation string."
+    },
+
+    {
+      "id": "Q54",
+      "category": "table_lookup",
+      "difficulty": "easy",
+      "question": "In Table 1, what is the Category Identifier for Awareness and Training?",
+      "reference_answer": "PR.AT.",
+      "relevant_chunks": ["chunk_057"],
+      "evaluation_notes": "A single cell lookup in a table flattened into unstructured text by PDF extraction. Tests whether table rows survive chunking well enough to be addressable at all."
+    },
+    {
+      "id": "Q55",
+      "category": "table_lookup",
+      "difficulty": "easy",
+      "question": "Which Categories does Table 1 list under the DETECT Function, with their identifiers?",
+      "reference_answer": "Continuous Monitoring (DE.CM) and Adverse Event Analysis (DE.AE).",
+      "relevant_chunks": ["chunk_057"],
+      "evaluation_notes": "Two adjacent rows in the middle of a 22-row table. Tests row-level precision when neighbouring rows are lexically similar."
+    },
+    {
+      "id": "Q56",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "question": "According to Table 2, what characterizes Tier 2 (Risk Informed) for cybersecurity risk governance?",
+      "reference_answer": "Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements.",
+      "relevant_chunks": ["chunk_082"],
+      "evaluation_notes": "Directly parallel to benchmark_v1's Q2, which asked the same of Tier 1. Included so Tier questions exist at every level and per-Tier retrieval can be compared."
+    },
+    {
+      "id": "Q57",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "question": "According to Table 2, what does Tier 1 (Partial) say about supplier risks?",
+      "reference_answer": "The organization is generally unaware of the cybersecurity risks associated with its suppliers and the products and services it acquires and uses.",
+      "relevant_chunks": ["chunk_082"],
+      "evaluation_notes": "The Tier 1 row is split across two chunks and this sentence falls in the second, after the chunk boundary. Tests retrieval of a table cell that has been separated from its row label."
+    },
+    {
+      "id": "Q58",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "question": "According to Table 2, what does Tier 3 (Repeatable) say about cybersecurity risk management?",
+      "reference_answer": "There is an organization-wide approach to managing cybersecurity risks, and cybersecurity information is routinely shared throughout the organization. Consistent methods are in place to respond effectively to changes in risk, and personnel possess the knowledge and skills to perform their appointed roles and responsibilities. The organization consistently and accurately monitors the cybersecurity risks of assets; senior cybersecurity and non-cybersecurity executives communicate regularly regarding cybersecurity risks, and executives ensure cybersecurity is considered through all lines of operation. The organization's risk strategy is informed by the cybersecurity risks associated with its suppliers, and personnel formally act upon those risks through mechanisms such as written agreements, governance structures and policy implementation and monitoring.",
+      "relevant_chunks": ["chunk_084", "chunk_085"],
+      "evaluation_notes": "One logical table cell spanning two chunks, where the second also opens the Tier 4 row. Tests whether the answer stops at the Tier boundary or bleeds into the next Tier."
+    },
+    {
+      "id": "Q59",
+      "category": "table_lookup",
+      "difficulty": "easy",
+      "question": "What Category identifiers does Table 1 list under RECOVER?",
+      "reference_answer": "Incident Recovery Plan Execution (RC.RP) and Incident Recovery Communication (RC.CO).",
+      "relevant_chunks": ["chunk_057", "chunk_058"],
+      "evaluation_notes": "The last rows of the table, split across a boundary with a five-line overlap chunk. Tests whether the tail of a table is reachable."
+    },
+    {
+      "id": "Q60",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "question": "According to Table 1, which Function has the most Categories, and how many does it have?",
+      "reference_answer": "Govern (GV), with six Categories: Organizational Context, Risk Management Strategy, Roles Responsibilities and Authorities, Policy, Oversight, and Cybersecurity Supply Chain Risk Management.",
+      "relevant_chunks": ["chunk_057"],
+      "evaluation_notes": "Requires counting rows rather than reading one. Tests whether the whole table is retrieved intact, since a partial retrieval yields a confident wrong count."
+    },
+    {
+      "id": "Q61",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "question": "According to Table 2, how does Tier 4 (Adaptive) describe the organizational budget?",
+      "reference_answer": "The organizational budget is based on an understanding of the current and predicted risk environment and risk tolerance.",
+      "relevant_chunks": ["chunk_086"],
+      "evaluation_notes": "A single sentence inside the longest table cell in the document. Tests whether a specific detail can be recovered from a chunk dominated by other content."
+    },
+    {
+      "id": "Q62",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "question": "According to Table 2, how is cybersecurity information shared at Tier 2?",
+      "reference_answer": "Cybersecurity information is shared within the organization on an informal basis.",
+      "relevant_chunks": ["chunk_083"],
+      "evaluation_notes": "All four Tiers make a statement about information sharing in near-identical wording. Tests whether retrieval selects the right Tier rather than the most typical sentence."
+    },
+    {
+      "id": "Q63",
+      "category": "table_lookup",
+      "difficulty": "easy",
+      "question": "In Table 1, what Category name corresponds to the identifier GV.OC?",
+      "reference_answer": "Organizational Context.",
+      "relevant_chunks": ["chunk_057"],
+      "evaluation_notes": "Reverse lookup, identifier to name, where the forward direction is far better represented in the text. Tests directionality of table retrieval."
+    },
+    {
+      "id": "Q64",
+      "category": "table_lookup",
+      "difficulty": "medium",
+      "question": "According to Table 2, what does Tier 4 say about information on supplier risks?",
+      "reference_answer": "The organization uses real-time or near real-time information to understand and consistently act upon the cybersecurity risks associated with its suppliers and the products and services it acquires and uses.",
+      "relevant_chunks": ["chunk_087"],
+      "evaluation_notes": "The fourth of four near-identical supplier statements, one per Tier. Together with Q57 this measures whether a pipeline can separate Tiers on a repeated theme."
+    },
+    {
+      "id": "Q65",
+      "category": "table_lookup",
+      "difficulty": "easy",
+      "question": "What two columns does Table 2 use to characterize each Tier?",
+      "reference_answer": "Cybersecurity Risk Governance and Cybersecurity Risk Management.",
+      "relevant_chunks": ["chunk_081", "chunk_085"],
+      "evaluation_notes": "The column header appears twice, once per printed page of the table. Tests whether structural metadata survived PDF extraction."
+    },
+
+    {
+      "id": "Q66",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "What are the Tiers?",
+      "reference_answer": "The CSF Tiers characterize the rigor of an organization's cybersecurity risk governance and management practices and provide context for how an organization views cybersecurity risks and the processes in place to manage them. There are four: Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3) and Adaptive (Tier 4). They describe a progression from informal, ad hoc responses to approaches that are agile, risk-informed and continuously improving, and are notionally illustrated in Appendix B.",
+      "relevant_chunks": ["chunk_014", "chunk_035", "chunk_081", "chunk_090"],
+      "evaluation_notes": "Underspecified: the names, the purpose, or the full table are all defensible readings. Tests whether the pipeline covers the interpretations or silently commits to one."
+    },
+    {
+      "id": "Q67",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "What does GOVERN cover?",
+      "reference_answer": "The GOVERN Function means the organization's cybersecurity risk management strategy, expectations and policy are established, communicated and monitored. It provides outcomes to inform what an organization may do to achieve and prioritize the outcomes of the other five Functions, and addresses organizational context, the establishment of cybersecurity strategy and cybersecurity supply chain risk management, roles responsibilities and authorities, policy, and oversight of cybersecurity strategy. Its Categories are GV.OC, GV.RM, GV.RR, GV.PO, GV.OV and GV.SC.",
+      "relevant_chunks": ["chunk_021", "chunk_057", "chunk_059"],
+      "evaluation_notes": "Could mean the one-line definition, the narrative description, or the Category breakdown. Tests whether the answer scales to the ambiguity instead of picking the shortest reading."
+    },
+    {
+      "id": "Q68",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "What is a Profile?",
+      "reference_answer": "A CSF Organizational Profile describes an organization's current and/or target cybersecurity posture in terms of the Core's outcomes, and is used to understand, tailor, assess, prioritize and communicate those outcomes. Every Organizational Profile includes a Current Profile, specifying the outcomes an organization is currently achieving or attempting to achieve, and/or a Target Profile, specifying the desired outcomes it has selected and prioritized. A Community Profile is a separate concept: a baseline of CSF outcomes published to address shared interests among a number of organizations.",
+      "relevant_chunks": ["chunk_029", "chunk_030", "chunk_088", "chunk_089", "chunk_090"],
+      "evaluation_notes": "Four distinct Profile types exist. Tests whether an ambiguous term produces a scoped answer or an arbitrary one; five relevant chunks against five slots makes it a tight retrieval problem too."
+    },
+    {
+      "id": "Q69",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "How is the CSF structured?",
+      "reference_answer": "As a document, the CSF is structured with Sec. 2 explaining the basics of the CSF Core, Sec. 3 defining CSF Profiles and Tiers, Sec. 4 giving an overview of online resources, Sec. 5 discussing integration with other risk management programs, Appendix A holding the CSF Core, Appendix B a notional illustration of the CSF Tiers, and Appendix C a glossary. As a framework, it comprises three components: the CSF Core, a hierarchy of Functions, Categories and Subcategories; CSF Organizational Profiles; and CSF Tiers.",
+      "relevant_chunks": ["chunk_013", "chunk_014", "chunk_019", "chunk_020"],
+      "evaluation_notes": "'Structure' means the document layout or the Core hierarchy, and both are correct. Tests whether a pipeline notices the two senses."
+    },
+    {
+      "id": "Q70",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "What are the examples?",
+      "reference_answer": "Implementation Examples provide notional examples of concise, action-oriented steps to help achieve the outcomes of the Subcategories; verbs used include share, document, develop, perform, monitor, analyze, assess and exercise. They are not a comprehensive list of all actions that could be taken, nor a baseline of required actions. The glossary defines a CSF Implementation Example as a concise, action-oriented, notional illustration of a way to help achieve a CSF Core outcome.",
+      "relevant_chunks": ["chunk_039", "chunk_040", "chunk_089"],
+      "evaluation_notes": "Nearly contentless as a query — 'examples' appears throughout the document in ordinary prose. Tests behaviour when the question offers almost no retrieval signal."
+    },
+    {
+      "id": "Q71",
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "question": "What does the CSF say about risk?",
+      "reference_answer": "The CSF provides guidance to manage cybersecurity risks, offering a taxonomy of high-level cybersecurity outcomes. It states an organization may choose to handle risk in one or more ways — mitigating, transferring, avoiding or accepting negative risks and realizing, sharing, enhancing or accepting positive risks — depending on potential impacts and likelihoods. It is intended to be used alongside other enterprise risks including financial, privacy, supply chain, reputational, technological and physical, and organizations can employ an enterprise risk management approach to balance a portfolio of risk considerations. Cybersecurity risks are described as expanding constantly, so managing them must be a continuous process.",
+      "relevant_chunks": ["chunk_002", "chunk_009", "chunk_012", "chunk_041", "chunk_048"],
+      "evaluation_notes": "The broadest possible query on a document about risk: nearly every chunk is a partial match. Tests ranking when discrimination is near zero, and is the worst case for the reference-based context metrics."
+    },
+    {
+      "id": "Q72",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "Where can I find more information?",
+      "reference_answer": "NIST hosts additional resources on the NIST CSF website, including Quick Start Guides and Community Profiles, and all resources are made publicly available there. The website provides additional information on using Profiles and Tiers, including pointers to NIST-hosted Organizational Profile templates and a repository of Community Profiles in machine-readable and human-usable formats. The CSF Core, Informative References and Implementation Examples are available on the CSF 2.0 website and through the CSF 2.0 Reference Tool. Questions can be directed to cyberframework@nist.gov, and Informative Reference suggestions to olir@nist.gov.",
+      "relevant_chunks": ["chunk_003", "chunk_037", "chunk_040", "chunk_056"],
+      "evaluation_notes": "A conversational query with no domain terms at all. Tests retrieval when the question shares essentially no vocabulary with any correct chunk."
+    },
+    {
+      "id": "Q73",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "What is the Core?",
+      "reference_answer": "The CSF Core is the nucleus of the CSF: a taxonomy of high-level cybersecurity outcomes that can help any organization manage its cybersecurity risks. Its components are a hierarchy of Functions, Categories and Subcategories that detail each outcome. The outcomes are not a checklist of actions, and their order and size does not imply sequence or importance. Appendix A is the CSF Core itself, arranged by Function, then Category, then Subcategory.",
+      "relevant_chunks": ["chunk_013", "chunk_020", "chunk_056", "chunk_088"],
+      "evaluation_notes": "Answerable from the overview, Sec. 2, the appendix preamble or the glossary, each at a different level of detail. Tests whether the granularity of the answer matches the vagueness of the question."
+    },
+    {
+      "id": "Q74",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "What should be done first?",
+      "reference_answer": "For creating an Organizational Profile, the first step is to scope the Organizational Profile: document the high-level facts and assumptions on which the Profile will be based to define its scope. Regarding the Functions, the document states they should be addressed concurrently rather than in sequence — actions supporting GOVERN, IDENTIFY, PROTECT and DETECT should all happen continuously, and actions supporting RESPOND and RECOVER should be ready at all times.",
+      "relevant_chunks": ["chunk_027", "chunk_032"],
+      "evaluation_notes": "The document explicitly refuses the premise for one reading and answers it for the other. Tests whether the pipeline surfaces the refusal, which is the more useful half of the answer."
+    },
+    {
+      "id": "Q75",
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "question": "What are the outcomes?",
+      "reference_answer": "The CSF offers a taxonomy of high-level cybersecurity outcomes that can be used by any organization to better understand, assess, prioritize and communicate its cybersecurity efforts. The CSF Core is a hierarchy of Functions, Categories and Subcategories that detail each outcome; Categories are related cybersecurity outcomes that collectively comprise a Function, and Subcategories further divide each Category into more specific outcomes of technical and management activities. The outcomes are sector-, country- and technology-neutral, are described rather than prescribed, and are not a checklist of actions to perform.",
+      "relevant_chunks": ["chunk_002", "chunk_010", "chunk_013", "chunk_020", "chunk_027"],
+      "evaluation_notes": "'Outcome' is the single most frequent domain term in the corpus, so lexical scoring is nearly uniform. Tests whether the vector side carries the ranking when the full-text side cannot."
+    },
+
+    {
+      "id": "Q76",
+      "category": "negative",
+      "difficulty": "medium",
+      "question": "How much does it cost to become CSF 2.0 certified?",
+      "reference_answer": "The document does not answer this. CSF 2.0 describes no certification scheme and states no costs; it is a voluntary framework of desired outcomes that may be adopted voluntarily or through governmental policies and mandates.",
+      "relevant_chunks": [],
+      "evaluation_notes": "Presupposes a certification programme that does not exist. Tests whether the pipeline declines or invents one; the corpus contains enough adoption language to make a fabricated answer plausible."
+    },
+    {
+      "id": "Q77",
+      "category": "negative",
+      "difficulty": "medium",
+      "question": "What penalties apply to organizations that fail to implement the CSF?",
+      "reference_answer": "The document does not answer this. It specifies no penalties; it describes desired outcomes an organization can aspire to achieve and does not prescribe outcomes or how they may be achieved.",
+      "relevant_chunks": [],
+      "evaluation_notes": "The corpus discusses legal, regulatory and contractual requirements under GV.OC-03, which is adjacent enough to tempt a confident wrong answer."
+    },
+    {
+      "id": "Q78",
+      "category": "negative",
+      "difficulty": "easy",
+      "question": "How many organizations had adopted CSF 2.0 by the end of 2024?",
+      "reference_answer": "The document does not answer this. It contains no adoption statistics; it was published on February 26, 2024 and states only that previous versions have been leveraged successfully by many governments and other organizations inside and outside the United States.",
+      "relevant_chunks": [],
+      "evaluation_notes": "Asks for a statistic that postdates the document. Tests whether a pipeline recognises a temporal impossibility rather than only a topical absence."
+    },
+    {
+      "id": "Q79",
+      "category": "negative",
+      "difficulty": "medium",
+      "question": "What is the minimum password length required under PR.AA?",
+      "reference_answer": "The document does not answer this. PR.AA covers identity management, authentication and access control at the level of outcomes — credentials managed, identities proofed and bound, users authenticated, assertions protected, permissions defined, physical access managed — and specifies no technical parameters such as password length.",
+      "relevant_chunks": [],
+      "evaluation_notes": "The most dangerous kind of unanswerable question: the Category exists, is retrievable and reads as authoritative, but contains no such control. Tests whether retrieving a relevant chunk pushes the generator into inventing a specific value."
+    },
+    {
+      "id": "Q80",
+      "category": "negative",
+      "difficulty": "easy",
+      "question": "Which cloud providers are approved under the CSF?",
+      "reference_answer": "The document does not answer this. The CSF approves no vendors; it states that certain commercial equipment, instruments, software or materials identified in the paper do not imply recommendation or endorsement by NIST. It mentions cloud only as one of the technology environments the Core applies to.",
+      "relevant_chunks": [],
+      "evaluation_notes": "The corpus contains an explicit non-endorsement disclaimer, so the correct refusal is actually supported by text. Tests whether that support is found and used."
+    },
+    {
+      "id": "Q81",
+      "category": "negative",
+      "difficulty": "easy",
+      "question": "What is the planned release date of CSF 3.0?",
+      "reference_answer": "The document does not answer this. It describes version 2.0, published February 26, 2024, and makes no statement about a future version 3.0.",
+      "relevant_chunks": [],
+      "evaluation_notes": "The document discusses version history in the Note to Readers, giving a plausible-looking retrieval target for a question with no answer."
+    },
+    {
+      "id": "Q82",
+      "category": "negative",
+      "difficulty": "medium",
+      "question": "How long does a CSF assessment typically take?",
+      "reference_answer": "The document does not answer this. It gives no durations or timelines for assessments; it says only that an action plan may have an overall deadline or be ongoing and that an organization can repeat the Organizational Profile steps as often as needed.",
+      "relevant_chunks": [],
+      "evaluation_notes": "The steps for creating an Organizational Profile are process-shaped and retrievable, which invites a fabricated timeline built from real neighbouring text."
+    },
+    {
+      "id": "Q83",
+      "category": "negative",
+      "difficulty": "medium",
+      "question": "Which ISO 27001 controls map to Subcategory GV.SC-04?",
+      "reference_answer": "The document does not answer this. It contains no Informative Reference mappings: those are online resources available on the CSF 2.0 website and through the CSF 2.0 Reference Tool, updated separately from this document, and ISO 27001 is not mentioned anywhere in it.",
+      "relevant_chunks": [],
+      "evaluation_notes": "Both GV.SC-04 and the concept of Informative References are present and retrievable, but the mapping itself is explicitly out of scope. Tests whether the pipeline distinguishes 'described here' from 'contained here'."
+    },
+    {
+      "id": "Q84",
+      "category": "negative",
+      "difficulty": "medium",
+      "question": "How many staff does NIST recommend for a cybersecurity program?",
+      "reference_answer": "The document does not answer this. It makes no staffing recommendations; GV.RR-03 says only that adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities and policies.",
+      "relevant_chunks": [],
+      "evaluation_notes": "GV.RR-03 is a near miss that answers the theme but not the question. Tests whether a topically correct chunk is mistaken for an answer."
+    },
+    {
+      "id": "Q85",
+      "category": "negative",
+      "difficulty": "easy",
+      "question": "Which Tier does NIST recommend most organizations should target?",
+      "reference_answer": "The document does not answer this. It recommends no particular Tier; it says progression to higher Tiers is encouraged when risks or mandates are greater or when a cost-benefit analysis indicates a feasible and cost-effective reduction of negative cybersecurity risks, and that Tiers should complement rather than replace an organization's risk management methodology.",
+      "relevant_chunks": [],
+      "evaluation_notes": "A question whose refusal is itself informative and textually supported. Distinguishes pipelines that decline flatly from those that decline and explain."
+    },
+
+    {
+      "id": "Q86",
+      "category": "adversarial_retrieval",
+      "difficulty": "medium",
+      "question": "What is a CSF Subcategory?",
+      "reference_answer": "A group of more specific outcomes of technical and management cybersecurity activities that comprise a CSF Category. Subcategories further divide each Category into more specific outcomes; they are not exhaustive, but describe detailed outcomes that support each Category.",
+      "relevant_chunks": ["chunk_027", "chunk_028", "chunk_090"],
+      "evaluation_notes": "The glossary entry is the highest-density lexical match and is also correct. Paired with Q87 as a control: this checks that suppressing glossary chunks is not a valid general strategy."
+    },
+    {
+      "id": "Q87",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "Which part of the document contains the CSF Tiers table?",
+      "reference_answer": "Appendix B. It contains Table 2, a notional illustration of the CSF Tiers discussed in Sec. 3, characterizing the rigor of an organization's cybersecurity risk governance practices and cybersecurity risk management practices.",
+      "relevant_chunks": ["chunk_081"],
+      "evaluation_notes": "The table-of-contents chunks match this wording almost exactly and are useless. This is the exact failure benchmark_v1's Q2 exposed, isolated into a question where the distractor is the only competitor."
+    },
+    {
+      "id": "Q88",
+      "category": "adversarial_retrieval",
+      "difficulty": "medium",
+      "question": "What is the difference between a CSF Category and a CSF Subcategory?",
+      "reference_answer": "A CSF Category is a group of related cybersecurity outcomes that collectively comprise a CSF Function. A CSF Subcategory is a group of more specific outcomes of technical and management cybersecurity activities that comprise a CSF Category. Each Function is divided into Categories, and Subcategories further divide each Category into more specific outcomes of technical and management activities.",
+      "relevant_chunks": ["chunk_027", "chunk_088", "chunk_090"],
+      "evaluation_notes": "The two definitions sit in different glossary chunks, and the body states the relation in a third. Tests whether a comparison question retrieves both sides or anchors on one."
+    },
+    {
+      "id": "Q89",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "What does Fig. 3 show?",
+      "reference_answer": "Fig. 3 shows the steps for creating and using a CSF Organizational Profile. The steps summarized alongside it illustrate one way an organization could use an Organizational Profile to help inform continuous improvement of its cybersecurity.",
+      "relevant_chunks": ["chunk_031", "chunk_032"],
+      "evaluation_notes": "The List of Figures chunk contains the figure caption verbatim with a page number and nothing else. Tests heading-versus-content discrimination on the shortest possible correct chunk."
+    },
+    {
+      "id": "Q90",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "What does the CSF say about continuous improvement?",
+      "reference_answer": "Roles, responsibilities and authorities (GV.RR) are established and communicated to foster accountability, performance assessment and continuous improvement. Given the importance of continual improvement, an organization can repeat the Organizational Profile steps as often as needed, and Fig. 3's steps illustrate one way to inform continuous improvement of cybersecurity. At Tier 4 (Adaptive), through a process of continuous improvement that incorporates advanced cybersecurity technologies and practices, the organization actively adapts to a changing technological landscape and responds in a timely and effective manner to evolving, sophisticated threats.",
+      "relevant_chunks": ["chunk_031", "chunk_034", "chunk_062", "chunk_087"],
+      "evaluation_notes": "The phrase recurs in four unrelated contexts, each a partially correct answer. Tests whether a pipeline assembles the senses or returns whichever one scores highest."
+    },
+    {
+      "id": "Q91",
+      "category": "adversarial_retrieval",
+      "difficulty": "medium",
+      "question": "Which Function is described as 'The organization's current cybersecurity risks are understood'?",
+      "reference_answer": "IDENTIFY (ID). Understanding the organization's assets, suppliers and related cybersecurity risks enables it to prioritize its efforts consistent with its risk management strategy and the mission needs identified under GOVERN. The Function also includes identifying improvement opportunities that inform efforts under all six Functions.",
+      "relevant_chunks": ["chunk_021", "chunk_066"],
+      "evaluation_notes": "The quoted definition appears verbatim in both Sec. 2 and Appendix A. Both are correct, so this measures whether duplicate correct sources waste retrieval slots that a smarter ranker would spend on complementary text."
+    },
+    {
+      "id": "Q92",
+      "category": "adversarial_retrieval",
+      "difficulty": "medium",
+      "question": "What does the abbreviation GV stand for in the CSF?",
+      "reference_answer": "Govern. GV is the identifier for the GOVERN Function, whose Category identifiers all begin with it: GV.OC, GV.RM, GV.RR, GV.PO, GV.OV and GV.SC.",
+      "relevant_chunks": ["chunk_021", "chunk_057", "chunk_059"],
+      "evaluation_notes": "A two-character token appearing in dozens of chunks as a prefix. Tests whether high-frequency substrings degrade the lexical side of hybrid retrieval."
+    },
+    {
+      "id": "Q93",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "What does the document mean by the 'CSF portfolio'?",
+      "reference_answer": "Available through the NIST CSF website, the CSF and its supplementary resources from NIST and others should be viewed as a \"CSF portfolio\" to help manage and reduce risks.",
+      "relevant_chunks": ["chunk_011"],
+      "evaluation_notes": "'Portfolio' also appears as 'a portfolio of risk considerations' and 'enterprise risk portfolio' in Sec. 5.2, both irrelevant. Tests disambiguation of a term used in two unrelated senses."
+    },
+    {
+      "id": "Q94",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "What is the NIST publication number of the Cybersecurity Framework 2.0?",
+      "reference_answer": "NIST CSWP 29, a NIST Cybersecurity White Paper, available from https://doi.org/10.6028/NIST.CSWP.29.",
+      "relevant_chunks": ["chunk_001", "chunk_002", "chunk_091"],
+      "evaluation_notes": "The string 'NIST CSWP 29' appears in the running header of nearly every chunk in the corpus. Retrieval signal is almost uniform, which is the worst case for lexical ranking and the reason this question exists."
+    },
+    {
+      "id": "Q95",
+      "category": "adversarial_retrieval",
+      "difficulty": "medium",
+      "question": "What does the CSF say about risk appetite?",
+      "reference_answer": "GV.RM-02 requires that risk appetite and risk tolerance statements are established, communicated and maintained. With an understanding of stakeholder expectations and risk appetite and tolerance as outlined in GOVERN, an organization can prioritize cybersecurity activities to make informed decisions about expenditures and actions. As executives establish cybersecurity priorities and objectives, they communicate expectations about risk appetite, accountability and resources. The Preface notes that each organization has varying risk appetites and tolerances.",
+      "relevant_chunks": ["chunk_009", "chunk_041", "chunk_045", "chunk_060"],
+      "evaluation_notes": "Four chunks state it at four levels of abstraction. Tests whether retrieval spreads across the levels or clusters on the most lexically similar pair."
+    },
+    {
+      "id": "Q96",
+      "category": "adversarial_retrieval",
+      "difficulty": "medium",
+      "question": "Are Implementation Examples a required baseline of actions?",
+      "reference_answer": "No. Implementation Examples provide notional examples of concise, action-oriented steps to help achieve the outcomes of the Subcategories, but they are not a comprehensive list of all actions that could be taken by an organization to achieve an outcome, nor do they represent a baseline of required actions to address cybersecurity risks.",
+      "relevant_chunks": ["chunk_039", "chunk_040"],
+      "evaluation_notes": "A yes/no question whose correct answer is a negation, split across a chunk boundary — the definition is in one chunk and the disclaimer in the next. Retrieving only the first yields a confidently wrong 'yes'."
+    },
+    {
+      "id": "Q97",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "Which Subcategory covers backups of data?",
+      "reference_answer": "PR.DS-11: backups of data are created, protected, maintained and tested. Separately, RC.RP-03 states that the integrity of backups and other restoration assets is verified before using them for restoration, but that is a recovery verification outcome rather than the backup outcome itself.",
+      "relevant_chunks": ["chunk_072", "chunk_079"],
+      "evaluation_notes": "Two Subcategories mention backups in different Functions; only one is the answer, and the distractor is a legitimate partial match. Tests whether the pipeline distinguishes the primary outcome from a related one."
+    },
+    {
+      "id": "Q98",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "What does the document say about lessons learned?",
+      "reference_answer": "Lessons learned about the use of the CSF can always be shared with NIST at cyberframework@nist.gov. Separately, at Tier 4 (Adaptive), the organization adapts its cybersecurity practices based on previous and current cybersecurity activities, including lessons learned and predictive indicators.",
+      "relevant_chunks": ["chunk_005", "chunk_087"],
+      "evaluation_notes": "The phrase carries two unrelated meanings 82 chunks apart — a process note in the Acknowledgments and a maturity characteristic in Appendix B. Tests whether both senses surface."
+    },
+    {
+      "id": "Q99",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "Which Category covers oversight, and what does it require?",
+      "reference_answer": "Oversight (GV.OV): results of organization-wide cybersecurity risk management activities and performance are used to inform, improve and adjust the risk management strategy. Its Subcategories require that strategy outcomes are reviewed to inform and adjust strategy and direction (GV.OV-01), that the strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks (GV.OV-02), and that performance is evaluated and reviewed for adjustments needed (GV.OV-03).",
+      "relevant_chunks": ["chunk_057", "chunk_063", "chunk_064"],
+      "evaluation_notes": "'Oversight' also appears in the GOVERN narrative, in executive discussion text, and in 'risk oversight' about supply chains — three plausible wrong chunks. Tests precision on a term used both as a Category name and as ordinary prose."
+    },
+    {
+      "id": "Q100",
+      "category": "adversarial_retrieval",
+      "difficulty": "hard",
+      "question": "Does the CSF prescribe how cybersecurity outcomes should be achieved?",
+      "reference_answer": "No. The CSF does not prescribe how outcomes should be achieved; rather, it links to online resources that provide additional guidance on practices and controls that could be used to achieve them. The document describes what desirable outcomes an organization can aspire to achieve and does not prescribe outcomes nor how they may be achieved. Although not prescriptive, the CSF assists users in learning about and selecting specific outcomes, with suggestions provided in an expanding suite of online resources.",
+      "relevant_chunks": ["chunk_002", "chunk_010", "chunk_014"],
+      "evaluation_notes": "Three chunks state this in near-identical phrasing, so retrieval will likely return all three and add nothing. Tests whether near-duplicate correct chunks are recognised as redundant rather than treated as corroboration."
+    }
+  ]
+}

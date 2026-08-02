@@ -1,0 +1,651 @@
+{
+  "schema_version": 1,
+  "dataset": "benchmark_extended_v2",
+  "generated_by": "evaluation/build_v2.py — do not hand-edit",
+  "provenance": "Reference answers restate only text present in the 92 indexed chunks. Relevance labels are the author's judgement, marked by reading the indexed text rather than the PDF. Negative questions carry an empty relevant_chunks list by design: the corpus cannot answer them.",
+  "labels": {
+    "Q1": {
+      "relevant_chunks": [
+        "chunk_020",
+        "chunk_021",
+        "chunk_023",
+        "chunk_024",
+        "chunk_025",
+        "chunk_027",
+        "chunk_089"
+      ]
+    },
+    "Q2": {
+      "relevant_chunks": [
+        "chunk_035",
+        "chunk_081",
+        "chunk_090"
+      ]
+    },
+    "Q3": {
+      "relevant_chunks": [
+        "chunk_014",
+        "chunk_029",
+        "chunk_030",
+        "chunk_088",
+        "chunk_089",
+        "chunk_090"
+      ]
+    },
+    "Q4": {
+      "relevant_chunks": [
+        "chunk_013",
+        "chunk_020",
+        "chunk_027",
+        "chunk_028",
+        "chunk_088",
+        "chunk_090"
+      ]
+    },
+    "Q5": {
+      "relevant_chunks": [
+        "chunk_015",
+        "chunk_038",
+        "chunk_039",
+        "chunk_040",
+        "chunk_056",
+        "chunk_089"
+      ]
+    },
+    "Q6": {
+      "relevant_chunks": [
+        "chunk_083",
+        "chunk_084",
+        "chunk_085",
+        "chunk_086",
+        "chunk_087"
+      ]
+    },
+    "Q7": {
+      "relevant_chunks": [
+        "chunk_024",
+        "chunk_057",
+        "chunk_058",
+        "chunk_076",
+        "chunk_077"
+      ]
+    },
+    "Q8": {
+      "relevant_chunks": [
+        "chunk_031",
+        "chunk_032",
+        "chunk_033",
+        "chunk_034"
+      ]
+    },
+    "Q9": {
+      "relevant_chunks": [
+        "chunk_011",
+        "chunk_021",
+        "chunk_052",
+        "chunk_053",
+        "chunk_054",
+        "chunk_064",
+        "chunk_065",
+        "chunk_066"
+      ]
+    },
+    "Q10": {
+      "relevant_chunks": [
+        "chunk_003",
+        "chunk_009",
+        "chunk_017",
+        "chunk_018",
+        "chunk_050"
+      ]
+    },
+    "Q11": {
+      "relevant_chunks": [
+        "chunk_001",
+        "chunk_091"
+      ]
+    },
+    "Q12": {
+      "relevant_chunks": [
+        "chunk_040"
+      ]
+    },
+    "Q13": {
+      "relevant_chunks": [
+        "chunk_004"
+      ]
+    },
+    "Q14": {
+      "relevant_chunks": [
+        "chunk_088"
+      ]
+    },
+    "Q15": {
+      "relevant_chunks": [
+        "chunk_054"
+      ]
+    },
+    "Q16": {
+      "relevant_chunks": [
+        "chunk_059"
+      ]
+    },
+    "Q17": {
+      "relevant_chunks": [
+        "chunk_071"
+      ]
+    },
+    "Q18": {
+      "relevant_chunks": [
+        "chunk_077"
+      ]
+    },
+    "Q19": {
+      "relevant_chunks": [
+        "chunk_089"
+      ]
+    },
+    "Q20": {
+      "relevant_chunks": [
+        "chunk_005"
+      ]
+    },
+    "Q21": {
+      "relevant_chunks": [
+        "chunk_075"
+      ]
+    },
+    "Q22": {
+      "relevant_chunks": [
+        "chunk_069"
+      ]
+    },
+    "Q23": {
+      "relevant_chunks": [
+        "chunk_092"
+      ]
+    },
+    "Q24": {
+      "relevant_chunks": [
+        "chunk_089"
+      ]
+    },
+    "Q25": {
+      "relevant_chunks": [
+        "chunk_080"
+      ]
+    },
+    "Q26": {
+      "relevant_chunks": [
+        "chunk_057",
+        "chunk_059",
+        "chunk_060",
+        "chunk_062",
+        "chunk_063",
+        "chunk_064"
+      ]
+    },
+    "Q27": {
+      "relevant_chunks": [
+        "chunk_060",
+        "chunk_061"
+      ]
+    },
+    "Q28": {
+      "relevant_chunks": [
+        "chunk_023",
+        "chunk_057",
+        "chunk_069",
+        "chunk_071",
+        "chunk_072",
+        "chunk_073"
+      ]
+    },
+    "Q29": {
+      "relevant_chunks": [
+        "chunk_070",
+        "chunk_071"
+      ]
+    },
+    "Q30": {
+      "relevant_chunks": [
+        "chunk_057",
+        "chunk_074",
+        "chunk_075"
+      ]
+    },
+    "Q31": {
+      "relevant_chunks": [
+        "chunk_024",
+        "chunk_058",
+        "chunk_077",
+        "chunk_079",
+        "chunk_080"
+      ]
+    },
+    "Q32": {
+      "relevant_chunks": [
+        "chunk_067",
+        "chunk_068"
+      ]
+    },
+    "Q33": {
+      "relevant_chunks": [
+        "chunk_066",
+        "chunk_067"
+      ]
+    },
+    "Q34": {
+      "relevant_chunks": [
+        "chunk_042",
+        "chunk_043",
+        "chunk_044",
+        "chunk_045",
+        "chunk_046",
+        "chunk_047"
+      ]
+    },
+    "Q35": {
+      "relevant_chunks": [
+        "chunk_048",
+        "chunk_049"
+      ]
+    },
+    "Q36": {
+      "relevant_chunks": [
+        "chunk_072",
+        "chunk_073"
+      ]
+    },
+    "Q37": {
+      "relevant_chunks": [
+        "chunk_028",
+        "chunk_054",
+        "chunk_055"
+      ]
+    },
+    "Q38": {
+      "relevant_chunks": [
+        "chunk_064",
+        "chunk_065",
+        "chunk_066"
+      ]
+    },
+    "Q39": {
+      "relevant_chunks": [
+        "chunk_003",
+        "chunk_030",
+        "chunk_037",
+        "chunk_088"
+      ]
+    },
+    "Q40": {
+      "relevant_chunks": [
+        "chunk_062",
+        "chunk_063",
+        "chunk_064"
+      ]
+    },
+    "Q41": {
+      "relevant_chunks": [
+        "chunk_077",
+        "chunk_078",
+        "chunk_079"
+      ]
+    },
+    "Q42": {
+      "relevant_chunks": [
+        "chunk_021",
+        "chunk_053",
+        "chunk_054",
+        "chunk_064"
+      ]
+    },
+    "Q43": {
+      "relevant_chunks": [
+        "chunk_025",
+        "chunk_057",
+        "chunk_063",
+        "chunk_064"
+      ]
+    },
+    "Q44": {
+      "relevant_chunks": [
+        "chunk_011",
+        "chunk_057",
+        "chunk_064",
+        "chunk_065",
+        "chunk_066"
+      ]
+    },
+    "Q45": {
+      "relevant_chunks": [
+        "chunk_023",
+        "chunk_069"
+      ]
+    },
+    "Q46": {
+      "relevant_chunks": [
+        "chunk_049",
+        "chunk_089",
+        "chunk_090"
+      ]
+    },
+    "Q47": {
+      "relevant_chunks": [
+        "chunk_035",
+        "chunk_060",
+        "chunk_090"
+      ]
+    },
+    "Q48": {
+      "relevant_chunks": [
+        "chunk_030",
+        "chunk_033"
+      ]
+    },
+    "Q49": {
+      "relevant_chunks": [
+        "chunk_054",
+        "chunk_055"
+      ]
+    },
+    "Q50": {
+      "relevant_chunks": [
+        "chunk_042",
+        "chunk_043",
+        "chunk_044"
+      ]
+    },
+    "Q51": {
+      "relevant_chunks": [
+        "chunk_065",
+        "chunk_076"
+      ]
+    },
+    "Q52": {
+      "relevant_chunks": [
+        "chunk_056",
+        "chunk_067",
+        "chunk_074",
+        "chunk_075"
+      ]
+    },
+    "Q53": {
+      "relevant_chunks": [
+        "chunk_039",
+        "chunk_089"
+      ]
+    },
+    "Q54": {
+      "relevant_chunks": [
+        "chunk_057"
+      ]
+    },
+    "Q55": {
+      "relevant_chunks": [
+        "chunk_057"
+      ]
+    },
+    "Q56": {
+      "relevant_chunks": [
+        "chunk_082"
+      ]
+    },
+    "Q57": {
+      "relevant_chunks": [
+        "chunk_082"
+      ]
+    },
+    "Q58": {
+      "relevant_chunks": [
+        "chunk_084",
+        "chunk_085"
+      ]
+    },
+    "Q59": {
+      "relevant_chunks": [
+        "chunk_057",
+        "chunk_058"
+      ]
+    },
+    "Q60": {
+      "relevant_chunks": [
+        "chunk_057"
+      ]
+    },
+    "Q61": {
+      "relevant_chunks": [
+        "chunk_086"
+      ]
+    },
+    "Q62": {
+      "relevant_chunks": [
+        "chunk_083"
+      ]
+    },
+    "Q63": {
+      "relevant_chunks": [
+        "chunk_057"
+      ]
+    },
+    "Q64": {
+      "relevant_chunks": [
+        "chunk_087"
+      ]
+    },
+    "Q65": {
+      "relevant_chunks": [
+        "chunk_081",
+        "chunk_085"
+      ]
+    },
+    "Q66": {
+      "relevant_chunks": [
+        "chunk_014",
+        "chunk_035",
+        "chunk_081",
+        "chunk_090"
+      ]
+    },
+    "Q67": {
+      "relevant_chunks": [
+        "chunk_021",
+        "chunk_057",
+        "chunk_059"
+      ]
+    },
+    "Q68": {
+      "relevant_chunks": [
+        "chunk_029",
+        "chunk_030",
+        "chunk_088",
+        "chunk_089",
+        "chunk_090"
+      ]
+    },
+    "Q69": {
+      "relevant_chunks": [
+        "chunk_013",
+        "chunk_014",
+        "chunk_019",
+        "chunk_020"
+      ]
+    },
+    "Q70": {
+      "relevant_chunks": [
+        "chunk_039",
+        "chunk_040",
+        "chunk_089"
+      ]
+    },
+    "Q71": {
+      "relevant_chunks": [
+        "chunk_002",
+        "chunk_009",
+        "chunk_012",
+        "chunk_041",
+        "chunk_048"
+      ]
+    },
+    "Q72": {
+      "relevant_chunks": [
+        "chunk_003",
+        "chunk_037",
+        "chunk_040",
+        "chunk_056"
+      ]
+    },
+    "Q73": {
+      "relevant_chunks": [
+        "chunk_013",
+        "chunk_020",
+        "chunk_056",
+        "chunk_088"
+      ]
+    },
+    "Q74": {
+      "relevant_chunks": [
+        "chunk_027",
+        "chunk_032"
+      ]
+    },
+    "Q75": {
+      "relevant_chunks": [
+        "chunk_002",
+        "chunk_010",
+        "chunk_013",
+        "chunk_020",
+        "chunk_027"
+      ]
+    },
+    "Q76": {
+      "relevant_chunks": []
+    },
+    "Q77": {
+      "relevant_chunks": []
+    },
+    "Q78": {
+      "relevant_chunks": []
+    },
+    "Q79": {
+      "relevant_chunks": []
+    },
+    "Q80": {
+      "relevant_chunks": []
+    },
+    "Q81": {
+      "relevant_chunks": []
+    },
+    "Q82": {
+      "relevant_chunks": []
+    },
+    "Q83": {
+      "relevant_chunks": []
+    },
+    "Q84": {
+      "relevant_chunks": []
+    },
+    "Q85": {
+      "relevant_chunks": []
+    },
+    "Q86": {
+      "relevant_chunks": [
+        "chunk_027",
+        "chunk_028",
+        "chunk_090"
+      ]
+    },
+    "Q87": {
+      "relevant_chunks": [
+        "chunk_081"
+      ]
+    },
+    "Q88": {
+      "relevant_chunks": [
+        "chunk_027",
+        "chunk_088",
+        "chunk_090"
+      ]
+    },
+    "Q89": {
+      "relevant_chunks": [
+        "chunk_031",
+        "chunk_032"
+      ]
+    },
+    "Q90": {
+      "relevant_chunks": [
+        "chunk_031",
+        "chunk_034",
+        "chunk_062",
+        "chunk_087"
+      ]
+    },
+    "Q91": {
+      "relevant_chunks": [
+        "chunk_021",
+        "chunk_066"
+      ]
+    },
+    "Q92": {
+      "relevant_chunks": [
+        "chunk_021",
+        "chunk_057",
+        "chunk_059"
+      ]
+    },
+    "Q93": {
+      "relevant_chunks": [
+        "chunk_011"
+      ]
+    },
+    "Q94": {
+      "relevant_chunks": [
+        "chunk_001",
+        "chunk_002",
+        "chunk_091"
+      ]
+    },
+    "Q95": {
+      "relevant_chunks": [
+        "chunk_009",
+        "chunk_041",
+        "chunk_045",
+        "chunk_060"
+      ]
+    },
+    "Q96": {
+      "relevant_chunks": [
+        "chunk_039",
+        "chunk_040"
+      ]
+    },
+    "Q97": {
+      "relevant_chunks": [
+        "chunk_072",
+        "chunk_079"
+      ]
+    },
+    "Q98": {
+      "relevant_chunks": [
+        "chunk_005",
+        "chunk_087"
+      ]
+    },
+    "Q99": {
+      "relevant_chunks": [
+        "chunk_057",
+        "chunk_063",
+        "chunk_064"
+      ]
+    },
+    "Q100": {
+      "relevant_chunks": [
+        "chunk_002",
+        "chunk_010",
+        "chunk_014"
+      ]
+    }
+  }
+}
