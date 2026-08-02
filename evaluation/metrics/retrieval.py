@@ -61,10 +61,17 @@ def score(runs: dict, labels: dict) -> dict:
                 "cost_usd": run["cost_usd"],
             }
         n = len(rows) or 1
+        # Questions with an empty relevant set (the `negative` category, by design)
+        # have no defined Recall@5: there is nothing to retrieve. None is kept in the
+        # per-question rows and excluded here — including it as 0 would silently claim
+        # the pipelines failed at something the question says cannot succeed. MRR is
+        # well-defined there (no match ever -> 0.0) and stays in its own mean.
+        recalls = [r["recall_at_5"] for r in rows.values() if r["recall_at_5"] is not None]
         results[pipeline] = {
             "per_question": rows,
             "questions_scored": len(rows),
-            "mean_recall_at_5": sum(r["recall_at_5"] for r in rows.values()) / n,
+            "recall_scored": len(recalls),
+            "mean_recall_at_5": sum(recalls) / len(recalls) if recalls else None,
             "mrr": sum(r["reciprocal_rank"] for r in rows.values()) / n,
             "mean_latency_ms": sum(r["latency_ms"] for r in rows.values()) / n,
             "mean_cost_usd": sum(r["cost_usd"] for r in rows.values()) / n,
