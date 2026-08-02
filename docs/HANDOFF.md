@@ -238,8 +238,11 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ Harness de evaluación en `eval/`, con venv y credencial propias.
 - ✅ **`benchmark_extended_v2`: 100 preguntas construido y validado** (`build_v2.py` +
   `validate_dataset.py`). Q1-Q10 idénticas a v1 por construcción; Q11-Q100 nuevas.
-  Aún **no corrido**: ningún pipeline lo ha ejecutado.
-- ✅ Presupuesto OpenAI: **~US$0,19 gastados de US$5**.
+  **Corrida interrumpida** el 2026-08-02 (ver fix del harness abajo): naive 100/100,
+  hybrid 100/100, rerank_llm 100/100, rerank_cohere 74/100 — falta Q75-Q100 del
+  pipeline cohere. Retomable con `--resume`.
+- ✅ Presupuesto OpenAI: **~US$0,21 gastados de US$5** (incluye las corridas de prueba
+  del fix, ~US$0,02).
 
 ## Nota de seguridad — credencial del harness de evaluación
 
@@ -271,11 +274,56 @@ una credencial de tipo Header Auth, y dejar la variable bloqueada.
 
 ## Siguiente paso
 
-**El benchmark extendido (100 preguntas) está construido y validado pero sin correr.**
-Ese es el bloque siguiente: `python -m evaluation.runners.pipelines --dataset
-benchmark_extended_v2`, luego scoring y `docs/RESULTS.md`. Costo estimado en
-`evaluation/README.md`: ~28 min y ~US$1,60 por corrida completa de los cuatro pipelines
-(contra ~US$4,81 de presupuesto restante).
+**Retomar la corrida del benchmark extendido donde quedó.** La ejecución del
+2026-08-02 murió en rerank_cohere Q75 (ver fix abajo). Los resultados ya persisten en
+`evaluation/reports/20260802T142452__benchmark_extended_v2__e21536f/`; el comando para
+completarla es:
+
+```
+python -m evaluation.runners.pipelines --resume 20260802T142452__benchmark_extended_v2__e21536f --dataset benchmark_extended_v2
+```
+
+Solo se ejecutan los pares faltantes (rerank_cohere Q75-Q100): ~6 min y ~US$0,06, contra
+~28 min de una corrida completa. Después: scoring y `docs/RESULTS.md`.
+
+## Fix del harness — runner congelado en rerank_cohere Q75 (2026-08-02)
+
+**Síntoma:** la corrida de `benchmark_extended_v2` avanzó hasta rerank_cohere Q74 y
+quedó >20 min sin escribir nada. El run quedó sin `manifest.json` y `--resume` no podía
+retomarlo.
+
+**Diagnóstico (evidencia, no suposición):** n8n registró la ejecución de Q75 como
+**exitosa** 11 s después del último write de `runs.json`, y **nunca existió una
+segunda ejecución** — es decir, el runner no estaba esperando la red (un timeout de 180 s
+habría reintentado y n8n habría creado otra ejecución). El único punto bloqueante entre
+la respuesta recibida y la persistencia era el `print()` síncrono: con stdout en un pipe
+sin lector activo (consola/IDE), el buffer de 64 KB se llena y `print()` bloquea el hilo
+principal para siempre. La consola se había congelado hacia rerank_llm Q77 (~100 KB de
+salida acumulada) mientras el proceso siguió vivo y ejecutó cohere Q1-Q75 en silencio.
+
+**Cambio (solo `evaluation/runners/pipelines.py`; nada de pipelines, prompts ni
+dataset):**
+
+1. **Consola en un worker thread** (cola + daemon): el stdout ya no puede congelar el
+   run. Persistir escribe **antes** de imprimir, así un terminal atascado nunca pierde
+   un resultado pagado.
+2. **Persistencia atómica**: `runs.json` se escribe vía `.tmp` + `os.replace`; un fallo
+   de escritura avisa y no mata la corrida.
+3. **`--resume` robusto**: reconstruye el `manifest.json` faltante desde el nombre del
+   directorio y `runs.json` (marca `resumed: true`), valida que `--dataset` coincida
+   con el del run, conserva los pares ya completos (no re-ejecuta) y respeta el throttle
+   al retomar.
+4. **Excepciones más anchas**: `OSError`/`TimeoutError`/`HTTPError`/`JSONDecodeError`
+   reintentan; cualquier otra falla se registra como `FAILED` y la corrida continúa en
+   lugar de morir con traceback.
+5. **Timeout 180 s → 90 s** y mensaje por intento de reintento (un webhook muerto se
+   declara en ~5 min y con ruido visible, no en silencio).
+
+**Validación:** corrida de 5 preguntas × 4 pipelines completada con manifest (Q4 cohere
+tardó 72 s por lentitud real de n8n y sobrevivió); resume sin `manifest.json` probado
+(Q6 preservado sin re-llamada, Q7 agregado, manifest reconstruido con provenance);
+guard de dataset probado. Los directorios de prueba se eliminaron; `e21536f` quedó
+intacto (mtime 14:56:43, 2,07 MB). Costo de las pruebas: ~US$0,02.
 
 Candidatos posteriores, por si se retoma, en orden de valor:
 
