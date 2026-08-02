@@ -130,3 +130,134 @@ Hybrid is not a uniform win: it fixed Q2's structural noise and diluted Q1's spe
 RRF only reorders what the two retrievers surface — it has no notion of whether a passage
 *answers* the question. That judgement is a reranker's, and it is the block that follows.
 
+---
+
+## Hybrid + LLM rerank
+
+Workflow `06`, `POST /webhook/query-rerank-llm`. Retrieval is identical to workflow 04
+(`candidate_count` 30); the hybrid returns 20 candidates instead of 5, `gpt-4o-mini`
+scores all 20 in one listwise call, and the top 5 go to the generator.
+
+### The first version was not reranking at all
+
+Asked for a JSON list *sorted by score descending*, the model returned 10, 9, 8, 7, 6
+straight down the input. It looked perfect because it matched the RRF order. Reversing
+the presentation order of the 20 candidates settled it:
+
+| Presentation | Top-5 returned |
+| ------------ | -------------- |
+| RRF order | `ord` 1,2,3,4,5 — scores 10,9,8,7,6 |
+| Reversed | `ord` 1,2,3,4,5 — scores 10,9,8,7,6, i.e. **the five worst RRF candidates** |
+
+It was copying position, not reading content. Asking for a list "sorted descending"
+couples generation order to rank order, and the model resolves that by anchoring on the
+input. The fix is to request scores **in input order** and sort locally. After it,
+reversing the presentation recovers the same passages — top-3 identical on Q2, 4 of 5 on
+Q1. The `candidateOrder` knob that exposed this stays in the workflow as a regression
+test.
+
+**Residual limitation:** on an integer 0–10 scale `gpt-4o-mini` ties heavily — on Q1 the
+whole top 5 scored 8. Selection is content-driven, but the order *within* the top 5 is
+decided by the RRF tie-break, not by the reranker.
+
+---
+
+## Full comparison — 10 questions, 3 pipelines
+
+Question set, reference answers and hand-marked relevant chunks: `eval/ground_truth.json`.
+Retrieval metrics are deterministic; the RAGAS metrics are judged by `gpt-4o-mini`.
+
+| Metric | Naive | Hybrid | Hybrid + LLM rerank |
+| ------ | ----- | ------ | ------------------- |
+| **Recall@5** | 0.430 | 0.488 | **0.704** |
+| **MRR** | 0.817 | 0.800 | **1.000** |
+| **Faithfulness** *(n=8 common)* | 0.806 | 0.886 | **0.946** |
+| **Answer relevancy** | 0.823 | 0.814 | 0.821 |
+| **Context precision** | 0.884 | **0.968** | 0.936 |
+| **Context recall** | 0.870 | **0.980** | 0.935 |
+| **Latency** | 3 676 ms | **3 324 ms** | 6 496 ms |
+| **Cost / query** | **US$0.000250** | US$0.000269 | US$0.000930 |
+
+### What improved
+
+**Reranking wins retrieval outright.** Recall@5 rises 64 % over the baseline (0.430 →
+0.704) and **MRR reaches 1.000** — across all ten questions, the chunk at rank 1 was
+always a relevant one. Faithfulness climbs monotonically, 0.806 → 0.886 → 0.946: better
+context produces answers that stay closer to it.
+
+**Hybrid's gain is real but small.** +0.058 Recall@5 over naive, and it is the *fastest*
+pipeline — full-text scoring in Postgres costs less than the extra vector work it avoids.
+
+### What got worse
+
+**Hybrid slightly damages MRR** (0.800 vs 0.817). Consistent with Q1 in the section
+above: RRF dilutes a strong vector hit by averaging in a lexical list that ranks generic
+front matter highly.
+
+**Reranking loses to hybrid on both RAGAS context metrics** — precision 0.936 vs 0.968,
+recall 0.935 vs 0.980. This is not noise, and it points at a genuine disagreement between
+the two families of measurement. Recall@5 and MRR ask *did you retrieve the chunks a
+human marked as relevant*. RAGAS context precision and recall ask a model *are these five
+passages the ones this reference answer needed*. The reranker optimises for the first and
+occasionally trades away breadth: on Q6 it scored context precision 0.64 against hybrid's
+1.00, having promoted the passages that most directly answer the question and dropped
+adjacent table rows that the reference answer also drew on.
+
+**Answer relevancy is flat — 0.823 / 0.814 / 0.821.** No pipeline is meaningfully better.
+The metric scores only question against answer, ignoring context entirely, and the
+generator produced near-identical answers from all three context sets. Retrieval quality
+did not change what the model chose to say, only how well grounded it was. This is the
+clearest evidence in the whole comparison that **a better retriever is not automatically
+a better product** on questions the generator can already handle.
+
+### Cost of the evaluation
+
+| | Value |
+| - | ----- |
+| Judge model | `gpt-4o-mini` |
+| Prompt tokens | 448 809 |
+| Completion tokens | 47 665 |
+| Embedding tokens | 2 071 |
+| API calls | 390 |
+| **Judge cost** | **US$0.0960** |
+| Pipeline runs (30) | US$0.0145 |
+| **Total** | **US$0.1105** |
+
+Estimated beforehand at ~US$0.16; came in at US$0.11. Budget consumed to date is roughly
+**US$0.12 of US$5**.
+
+### Limitations that remain open
+
+- **Faithfulness could not be scored on 4 of 30 pairs.** The judge hit
+  `IncompleteOutputException` — its structured output was truncated — on Q8 for all three
+  pipelines and additionally on Q10 for the reranker. Q8 is the longest reference answer
+  in the set, which is the likely cause. Means over different question sets are not
+  comparable, so the table reports faithfulness over the **8 questions scored in all
+  three pipelines**; the ordering is the same either way.
+- **The judge is `gpt-4o-mini`, the same model that writes the answers.** A model grading
+  its own output is lenient. Faithfulness here is a floor on obvious ungroundedness, not
+  an independent verdict. A stronger judge would be the single biggest improvement to
+  this harness.
+- **Ten questions is a small set**, and the relevance judgements are the author's. Gaps
+  of a few points mean nothing; the Recall@5 and MRR gaps are large enough to trust, the
+  answer-relevancy differences are not.
+- **Recall@5 is uncapped recall over the whole relevant set.** Q9 has 8 relevant chunks
+  and 5 slots, so its ceiling is 0.625. The number compares pipelines, never questions.
+- **The glossary chunk still reaches rank 3 on Q2** even after reranking. `gpt-4o-mini`
+  scores it 6/10 despite an explicit instruction to penalise glossary entries. This is
+  the open case for the cross-encoder comparison.
+
+### When to use which
+
+**Naive** is the right default when questions are paraphrase-heavy and the corpus is
+clean — it is the cheapest, and its answers here were rarely wrong, only less grounded.
+
+**Hybrid** is close to free: +8 % latency budget, +7 % cost, and it is the best pipeline
+on both RAGAS context metrics. On this corpus it is the best value per dollar, and the
+sensible production default.
+
+**LLM reranking** costs **3.7× more and roughly 2× the latency** for a decisive retrieval
+win and the best faithfulness. Worth it when a wrong or ungrounded answer is expensive —
+compliance, support, anything auditable — and hard to justify for casual search, where it
+buys a first-rank guarantee that the generator was largely papering over anyway.
+

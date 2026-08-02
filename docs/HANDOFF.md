@@ -6,7 +6,51 @@
 
 ## Last block closed
 
-**Bloque 2 — Búsqueda híbrida (vector + full-text, RRF)** — 2026-08-02
+**Bloque 3 (parte 1) — Rerank con gpt-4o-mini + evaluación medida** — 2026-08-02
+
+Workflow `06 — Query hybrid + LLM rerank` (`TyNhLESJYL884v9x`,
+`POST /webhook/query-rerank-llm`): 20 candidatos del híbrido, puntuados en una sola
+llamada listwise, top 5 al generador. Retrieval idéntico al del workflow 04.
+
+Harness completo en `eval/`: 10 preguntas, ground truth construido a mano desde los 92
+chunks indexados, Recall@5 y MRR deterministas, y RAGAS con `gpt-4o-mini` de juez.
+**Tabla comparativa completa y análisis en `docs/RESULTS.md`.**
+
+| Métrica | Naive | Hybrid | + rerank LLM |
+| --- | --- | --- | --- |
+| Recall@5 | 0,430 | 0,488 | **0,704** |
+| MRR | 0,817 | 0,800 | **1,000** |
+| Faithfulness (n=8 común) | 0,806 | 0,886 | **0,946** |
+| Answer relevancy | 0,823 | 0,814 | 0,821 |
+| Context precision | 0,884 | **0,968** | 0,936 |
+| Context recall | 0,870 | **0,980** | 0,935 |
+| Latencia | 3.676 ms | **3.324 ms** | 6.496 ms |
+| Costo/consulta | **US$0,000250** | US$0,000269 | US$0,000930 |
+
+**El reranker no rankeaba en su primera versión.** Pidiendo la lista "ordenada por score
+descendente", el modelo copiaba el orden de entrada (10-9-8-7-6 recto hacia abajo,
+también con la lista invertida). Se arregló pidiendo scores en orden de entrada y
+ordenando localmente. El knob `candidateOrder` quedó como test de regresión.
+
+**Lo que mejoró:** Recall@5 +64 % sobre el baseline, MRR 1,000 (el chunk del puesto 1
+siempre fue relevante en las 10 preguntas), faithfulness monótona creciente.
+
+**Lo que empeoró:** el híbrido daña levemente el MRR (0,800 vs 0,817). Y el reranker
+**pierde contra el híbrido** en las dos métricas de contexto de RAGAS (precision 0,936 vs
+0,968; recall 0,935 vs 0,980): optimiza para el chunk que responde y a veces sacrifica
+amplitud. **Answer relevancy es plana** (0,823 / 0,814 / 0,821) — mejor retrieval no
+cambió lo que el generador dijo, solo cuán fundamentado estaba.
+
+**Costo real de la evaluación: US$0,1105** (juez US$0,0960 con 448.809 tokens de prompt,
+47.665 de completion y 390 llamadas; corridas de pipeline US$0,0145). Estimado previo:
+~US$0,16.
+
+**Limitaciones abiertas:** el juez es el mismo modelo que genera (juez indulgente);
+faithfulness falló por `IncompleteOutputException` en 4 de 30 pares (Q8 en los tres, Q10
+en el reranker), por lo que la media se reporta sobre las 8 preguntas comunes; 10
+preguntas es poco; el chunk de glosario de la Q2 **sigue** en el puesto 3 tras el rerank.
+
+<details><summary>Bloque 2 — Búsqueda híbrida (cerrado)</summary>
 
 `match_documents_hybrid` fusiona la lista vectorial y la léxica por Reciprocal Rank
 Fusion. Workflow `04 — Query hybrid` (`KSIgY2wCdJuTNwRb`), webhook
@@ -39,6 +83,8 @@ Bloque 3.
 También quedó `05 — Retrieval diagnostic` (`AvoKxi2Ix2UA8aH1`,
 `POST /webhook/retrieval-diagnostic`): corre solo el retrieval, sin generación, y reporta
 cuántas filas aportó cada recuperador. Cuesta un embedding por consulta.
+
+</details>
 
 <details><summary>Bloque 1c — Baseline naive (cerrado)</summary>
 
@@ -133,10 +179,23 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ n8n dedicado en `127.0.0.1:5681`, aislado (contenedor, volumen y puerto propios).
 - ✅ Tabla `documents` con 92 filas limpias. Sin duplicados: se hizo reset antes de la
   corrida buena.
-- ✅ Baseline naive e híbrido medidos y comparados en `docs/RESULTS.md`.
+- ✅ Tres pipelines medidos con 8 métricas en `docs/RESULTS.md`.
 - ✅ `sql/001`, `002` y `003` aplicados en Supabase por el usuario.
-- ✅ Presupuesto OpenAI prácticamente intacto (~US$0,002 de US$5).
-- ⏳ Sin reranking todavía.
+- ✅ Harness de evaluación en `eval/`, con venv y credencial propias.
+- ✅ Presupuesto OpenAI: **~US$0,12 gastados de US$5**.
+- ⏳ Sin el cross-encoder de Cohere todavía.
+
+## Nota de seguridad — credencial del harness de evaluación
+
+`eval/` usa una `OPENAI_API_KEY` **distinta** de la que vive en la credencial de n8n, para
+poder revocar el juez sin tocar el pipeline. Vive solo en `.env` (gitignoreado).
+
+**Esta máquina ya tenía una `OPENAI_API_KEY` de usuario, de otro proyecto.** Sin
+protección, el harness la habría tomado del entorno y facturado esa key en silencio,
+produciendo resultados idénticos y creyendo que la separación de credenciales funcionaba.
+Por eso `run_eval.ps1` **sobrescribe** la variable con el valor de `.env` y marca
+`RAG_ENGINE_EVAL_KEY_SOURCE=dotenv`, y `ragas_eval.py` se niega a correr sin esa marca.
+Invocar el script directamente aborta con un mensaje que explica por qué.
 
 ## Nota de seguridad — `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`
 
@@ -156,9 +215,22 @@ una credencial de tipo Header Auth, y dejar la variable bloqueada.
 
 ## Siguiente paso
 
-**PARO 2 — elección del reranker**, antes del Bloque 3. Hay que decidir entre un
-cross-encoder alojado (Cohere Rerank, Jina) y un rerank por LLM con `gpt-4o-mini`, con su
-trade-off de costo, latencia y dependencia externa. El agente se detiene aquí por diseño.
+**Bloque 3 (parte 2) — Cohere Rerank.** Falta el cuarto pipeline: mismos 20 candidatos
+del híbrido, puntuados por el cross-encoder alojado en vez de por `gpt-4o-mini`.
+
+**Bloqueado a propósito: espera la API key de Cohere**, que crea el usuario. El agente no
+construye esta parte hasta tenerla. Free tier de 1000 llamadas/mes — 10 llamadas para la
+evaluación completa, sin polling.
+
+Cuando llegue: workflow `08 — Query hybrid + Cohere rerank` en
+`POST /webhook/query-rerank-cohere` (el nombre ya está registrado en
+`eval/run_pipelines.py` como `rerank_cohere`), correr
+`python eval\run_pipelines.py rerank_cohere` y `.\eval\run_eval.ps1 rerank_cohere`, y
+añadir la columna a la tabla de `docs/RESULTS.md`.
+
+**La vara que sigue abierta:** hundir el chunk de glosario (líneas 1085-1096) del puesto 3
+en la Q2, que el rerank con `gpt-4o-mini` no logró — le da 6/10 pese a la instrucción
+explícita de castigar entradas de glosario.
 
 La vara está fijada: el reranker tiene que hundir el chunk de glosario del puesto 3 en la
 Q2 y devolver los dos chunks de GOVERN al top 5 en la Q1.

@@ -24,7 +24,7 @@ import pathlib
 import sys
 
 import openai
-from ragas.embeddings import embedding_factory
+from ragas.embeddings import OpenAIEmbeddings
 from ragas.llms import llm_factory
 from ragas.metrics.collections import (
     AnswerRelevancy,
@@ -146,7 +146,7 @@ async def main(pipelines):
     # ambient variable up on its own.
     client = openai.AsyncOpenAI(api_key=key)
     llm = llm_factory(JUDGE_MODEL, client=client)
-    emb = embedding_factory(EMBED_MODEL, provider="openai", client=client)
+    emb = OpenAIEmbeddings(client=client, model=EMBED_MODEL)
     metrics = (
         Faithfulness(llm=llm),
         AnswerRelevancy(llm=llm, embeddings=emb),
