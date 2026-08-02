@@ -1,0 +1,98 @@
+{
+  "corpus": "NIST.CSWP.29.pdf — NIST Cybersecurity Framework 2.0",
+  "chunks_in_store": 92,
+  "provenance": "Built by reading the 92 indexed chunks themselves (workflow 07 — Dump chunks), not the PDF and not outside knowledge. Reference answers paraphrase or quote only text present in the corpus. Relevant chunk ids were marked by hand: a chunk is relevant if it contains text a correct answer must draw on. Where a question is answerable from several places — a body section, an appendix, and the glossary — every such chunk is marked, so recall is not penalised for finding a different correct source. This is a hand-built evaluation set for a portfolio project, not an authoritative benchmark, and the judgement of relevance is the author's.",
+  "join_key": "Chunk id. The naive pipeline's vector-store node never exposes the row id, so scoring joins on the metadata line range (loc.lines.from) instead; `lines` below is that key.",
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "factual",
+      "question": "What are the six Functions of the NIST Cybersecurity Framework 2.0, and what does the Govern Function add?",
+      "reference": "The six CSF Core Functions are GOVERN (GV), IDENTIFY (ID), PROTECT (PR), DETECT (DE), RESPOND (RS), and RECOVER (RC). GOVERN covers the organization's cybersecurity risk management strategy, expectations, and policy being established, communicated, and monitored. It adds outcomes that inform what an organization may do to achieve and prioritize the outcomes of the other five Functions in the context of its mission and stakeholder expectations; governance activities are critical for incorporating cybersecurity into the organization's broader enterprise risk management strategy. GOVERN addresses organizational context; the establishment of cybersecurity strategy and cybersecurity supply chain risk management; roles, responsibilities, and authorities; policy; and the oversight of cybersecurity strategy. GOVERN is at the centre of the Functions wheel because it informs how an organization will implement the other five.",
+      "relevant_chunk_ids": [394, 395, 397, 398, 399, 401, 463],
+      "relevant_lines": [189, 202, 220, 233, 248, 267, 1072],
+      "source_sections": ["Sec. 2 Introduction to the CSF Core", "Fig. 2 CSF Functions", "Appendix C Glossary — CSF Function"]
+    },
+    {
+      "id": "Q2",
+      "type": "table",
+      "question": "What are the four CSF Tiers, and what characterizes Tier 1 (Partial) for cybersecurity risk governance?",
+      "reference": "The four CSF Tiers are Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4). For cybersecurity risk governance, Tier 1 (Partial) is characterized by application of the organizational cybersecurity risk strategy being managed in an ad hoc manner, and prioritization that is ad hoc and not formally based on objectives or the threat environment.",
+      "relevant_chunk_ids": [409, 455, 464],
+      "relevant_lines": [356, 916, 1085],
+      "source_sections": ["Sec. 3.2 CSF Tiers", "Appendix B Table 2", "Appendix C Glossary — CSF Tier"]
+    },
+    {
+      "id": "Q3",
+      "type": "factual",
+      "question": "What is a CSF Organizational Profile, and what is the difference between a Current Profile and a Target Profile?",
+      "reference": "A CSF Organizational Profile describes an organization's current and/or target cybersecurity posture in terms of the CSF Core's outcomes. It is used to understand, tailor, assess, prioritize, and communicate those outcomes given the organization's mission objectives, stakeholder expectations, threat landscape, and requirements. A Current Profile specifies the Core outcomes an organization is currently achieving, or attempting to achieve, and characterizes how or to what extent each outcome is being achieved. A Target Profile specifies the desired outcomes the organization has selected and prioritized for achieving its cybersecurity risk management objectives, taking into account anticipated changes such as new requirements, new technology adoption, and threat intelligence trends.",
+      "relevant_chunk_ids": [388, 403, 404, 462, 463, 464],
+      "relevant_lines": [128, 289, 304, 1059, 1072, 1085],
+      "source_sections": ["Sec. 1 CSF Overview", "Sec. 3.1 CSF Profiles", "Appendix C Glossary"]
+    },
+    {
+      "id": "Q4",
+      "type": "structural",
+      "question": "What are the levels of the CSF Core hierarchy, and how do Categories relate to Subcategories?",
+      "reference": "The CSF Core is a hierarchy of Functions, then Categories, and finally Subcategories. Each Function is named after a verb summarizing its contents and is divided into Categories, which are related cybersecurity outcomes that collectively comprise the Function. Subcategories further divide each Category into more specific outcomes of technical and management activities; they are not exhaustive but describe detailed outcomes that support each Category. The order and size of Functions, Categories, and Subcategories does not imply the sequence or importance of achieving them.",
+      "relevant_chunk_ids": [387, 394, 401, 402, 462, 464],
+      "relevant_lines": [115, 189, 267, 281, 1059, 1085],
+      "source_sections": ["Sec. 1 CSF Overview", "Sec. 2 Introduction to the CSF Core", "Appendix C Glossary — CSF Category, CSF Subcategory"]
+    },
+    {
+      "id": "Q5",
+      "type": "multi-section",
+      "question": "What are Informative References in the CSF, and where are they maintained?",
+      "reference": "Informative References are mappings that indicate relationships between the CSF Core and various standards, guidelines, regulations, and other content, and they help inform how an organization may achieve the Core's outcomes. They can be sector- or technology-specific and may be produced by NIST or another organization. Some are narrower in scope than a Subcategory — for example a particular control from SP 800-53 — while others are higher-level, such as a policy requirement that partially addresses numerous Subcategories. They are online resources, hosted and updated more frequently than the document itself, and are available on the CSF 2.0 website and through the CSF 2.0 Reference Tool. Suggestions for new Informative References can be sent to olir@nist.gov.",
+      "relevant_chunk_ids": [389, 412, 413, 414, 430, 463],
+      "relevant_lines": [139, 382, 396, 406, 583, 1072],
+      "source_sections": ["Sec. 1 CSF Overview", "Sec. 4 Online Resources", "Appendix A intro", "Appendix C Glossary"]
+    },
+    {
+      "id": "Q6",
+      "type": "table",
+      "question": "What distinguishes Tier 3 (Repeatable) from Tier 4 (Adaptive) in cybersecurity risk management?",
+      "reference": "At Tier 3 (Repeatable), risk management practices are formally approved and expressed as policy, risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed, and practices are regularly updated based on changes in requirements, threats, and the technological landscape. There is an organization-wide approach to managing cybersecurity risks, information is routinely shared, consistent methods respond to changes in risk, and supplier risks are acted on formally through mechanisms such as written agreements and governance structures. At Tier 4 (Adaptive), the relationship between cybersecurity risks and organizational objectives is clearly understood and considered in decisions, executives monitor cybersecurity risk in the same context as financial and other risks, and the budget is based on the current and predicted risk environment. Cybersecurity risk management is part of the organizational culture, the organization adapts its practices based on lessons learned and predictive indicators through continuous improvement, and it uses real-time or near real-time information to act on supplier risks, sharing information constantly including with authorized third parties.",
+      "relevant_chunk_ids": [457, 458, 459, 460, 461],
+      "relevant_lines": [962, 985, 999, 1020, 1045],
+      "source_sections": ["Appendix B Table 2"]
+    },
+    {
+      "id": "Q7",
+      "type": "factual",
+      "question": "What does the RESPOND (RS) Function cover, and which Categories does it contain?",
+      "reference": "RESPOND (RS) means actions regarding a detected cybersecurity incident are taken; it supports the ability to contain the effects of cybersecurity incidents, and its outcomes cover incident management, analysis, mitigation, reporting, and communication. Its Categories are Incident Management (RS.MA), Incident Analysis (RS.AN), Incident Response Reporting and Communication (RS.CO), and Incident Mitigation (RS.MI).",
+      "relevant_chunk_ids": [398, 431, 432, 450, 451],
+      "relevant_lines": [233, 596, 617, 855, 873],
+      "source_sections": ["Sec. 2 Introduction to the CSF Core", "Appendix A Table 1", "Appendix A RESPOND"]
+    },
+    {
+      "id": "Q8",
+      "type": "multi-section",
+      "question": "What steps does the CSF describe for creating and using an Organizational Profile?",
+      "reference": "The CSF describes five steps, illustrated in Fig. 3. First, scope the Organizational Profile by documenting the high-level facts and assumptions on which it is based. Second, gather the information needed to prepare it, such as organizational policies, risk management priorities and resources, enterprise risk profiles, business impact analysis registers, requirements and standards followed, practices and tools, and work roles. Third, create the Organizational Profile by determining what types of information it should include for the selected CSF outcomes and documenting them, considering the risk implications of the Current Profile and possibly using a Community Profile as the basis for the Target Profile. Fourth, analyze the gaps between the Current and Target Profiles and create a prioritized action plan. Fifth, implement the action plan and update the Organizational Profile. Given the importance of continual improvement, an organization can repeat these steps as often as needed.",
+      "relevant_chunk_ids": [405, 406, 407, 408],
+      "relevant_lines": [315, 320, 333, 344],
+      "source_sections": ["Sec. 3.1 CSF Profiles", "Fig. 3"]
+    },
+    {
+      "id": "Q9",
+      "type": "multi-section",
+      "question": "How does CSF 2.0 address cybersecurity supply chain risk management?",
+      "reference": "CSF 2.0 highlights the importance of supply chains as a new feature relative to previous versions. An organization can use the CSF to foster cybersecurity risk oversight and communications with stakeholders across supply chains, which rely on a complex, globally distributed and interconnected ecosystem. Cybersecurity supply chain risk management (C-SCRM) is described as a systematic process for managing exposure to cybersecurity risk throughout supply chains and developing appropriate response strategies, policies, processes, and procedures. The Subcategories within the CSF C-SCRM Category [GV.SC], which sits under the GOVERN Function, provide a connection between outcomes focused purely on cybersecurity and those focused on C-SCRM; they cover establishing a C-SCRM program and strategy, roles and responsibilities for suppliers and partners, integration with enterprise risk management, prioritizing suppliers by criticality, contractual requirements, due diligence, monitoring supplier risk over the relationship, including third parties in incident planning and response, integrating supply chain security practices, and provisions for the end of a partnership. SP 800-161r1 provides in-depth information on C-SCRM.",
+      "relevant_chunk_ids": [385, 395, 426, 427, 428, 438, 439, 440],
+      "relevant_lines": [94, 202, 543, 555, 565, 684, 698, 712],
+      "source_sections": ["Preface", "Sec. 2 GOVERN", "Sec. 5.2 Supply chain risks", "Appendix A GV.SC"]
+    },
+    {
+      "id": "Q10",
+      "type": "scope",
+      "question": "Who is the intended audience of CSF 2.0, and how does it say the framework should be used alongside other frameworks and standards?",
+      "reference": "Individuals responsible for developing and leading cybersecurity programs are the primary audience for the CSF. It can also be used by others involved in managing risk — executives, boards of directors, acquisition professionals, technology professionals, risk managers, lawyers, human resources specialists, and cybersecurity and risk management auditors — and it can be useful to those making and influencing policy, such as associations, professional organizations, and regulators. The CSF is designed for organizations of all sizes and sectors regardless of the maturity of their cybersecurity programs, and it may be adopted voluntarily or through governmental policies and mandates. The CSF should be used in conjunction with other resources such as frameworks, standards, guidelines, and leading practices to better manage cybersecurity risks and to inform the overall management of information and communications technology risk at an enterprise level. It can be integrated with programs such as the NIST Risk Management Framework (SP 800-37, SP 800-30, SP 800-53), used together with the NIST Privacy Framework, and applied alongside the AI Risk Management Framework.",
+      "relevant_chunk_ids": [377, 383, 391, 392, 424],
+      "relevant_lines": [22, 72, 155, 168, 516],
+      "source_sections": ["Audience", "Preface", "Sec. 1 CSF Overview", "Sec. 5.2 Integration with Other Risk Management Programs"]
+    }
+  ]
+}

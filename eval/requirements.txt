@@ -1,0 +1,10 @@
+# Pinned to what was actually installed and verified working on 2026-08-02.
+#
+# langchain-community is held below 0.4 on purpose: ragas 0.4.3 imports
+# langchain_community.chat_models.vertexai at module load, and 0.4 removed that
+# module, so `import ragas` fails outright on the unpinned resolution.
+ragas==0.4.3
+langchain-community==0.3.31
+langchain-openai==1.4.1
+openai==2.52.0
+datasets==5.0.1

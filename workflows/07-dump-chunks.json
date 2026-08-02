@@ -1,0 +1,59 @@
+{
+  "name": "07 — Dump chunks (eval support)",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dump-chunks",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a7000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-400, 0],
+      "webhookId": "b7000000-0000-4000-8000-000000000001",
+      "notes": "Returns every chunk as id + line range + content. Exists so the evaluation ground truth can be built by reading the indexed text itself, not the PDF — what the retriever can possibly return is exactly what is in this table."
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "documents",
+        "returnAll": true,
+        "orderBy": "id.asc",
+        "filters": {}
+      },
+      "id": "a7000000-0000-4000-8000-000000000002",
+      "name": "Read All Chunks",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [-180, 0],
+      "credentials": {
+        "supabaseApi": {
+          "id": "KtfSvpb7VV1O78ym",
+          "name": "Supabase account"
+        }
+      },
+      "executeOnce": true,
+      "notes": "executeOnce as in workflow 02: without it this repeats per input item and the repeated full-table reads trip the task runner."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Drop the embedding: 92 rows of 1536 floats is megabytes of payload and none of it\n// is readable. Line ranges are kept because they are the join key the pipelines share\n// — the naive workflow's vector-store node never exposes the row id.\nconst chunks = $input.all().map((r) => ({\n  id: r.json.id,\n  from: r.json.metadata?.loc?.lines?.from ?? null,\n  to: r.json.metadata?.loc?.lines?.to ?? null,\n  content: r.json.content ?? '',\n}));\nreturn [{ json: { count: chunks.length, chunks } }];"
+      },
+      "id": "a7000000-0000-4000-8000-000000000003",
+      "name": "Strip Embeddings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [40, 0]
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Read All Chunks", "type": "main", "index": 0 }]] },
+    "Read All Chunks": { "main": [[{ "node": "Strip Embeddings", "type": "main", "index": 0 }]] }
+  }
+}

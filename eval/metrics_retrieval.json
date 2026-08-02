@@ -1,0 +1,382 @@
+{
+  "naive": {
+    "per_question": {
+      "Q1": {
+        "recall_at_5": 0.5714285714285714,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          189,
+          202,
+          220,
+          267
+        ],
+        "relevant_total": 7,
+        "latency_ms": 7206,
+        "cost_usd": 0.000304
+      },
+      "Q2": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          356,
+          916
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4335,
+        "cost_usd": 0.000244
+      },
+      "Q3": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          289,
+          1072
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2985,
+        "cost_usd": 0.000258
+      },
+      "Q4": {
+        "recall_at_5": 0.16666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          1085
+        ],
+        "relevant_total": 6,
+        "latency_ms": 1510,
+        "cost_usd": 0.00018
+      },
+      "Q5": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          396,
+          1072
+        ],
+        "relevant_total": 6,
+        "latency_ms": 1564,
+        "cost_usd": 0.000173
+      },
+      "Q6": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          962,
+          999
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3558,
+        "cost_usd": 0.000318
+      },
+      "Q7": {
+        "recall_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          233,
+          596,
+          617,
+          873
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2050,
+        "cost_usd": 0.000193
+      },
+      "Q8": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          315,
+          333
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4333,
+        "cost_usd": 0.000304
+      },
+      "Q9": {
+        "recall_at_5": 0.125,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          698
+        ],
+        "relevant_total": 8,
+        "latency_ms": 5566,
+        "cost_usd": 0.000281
+      },
+      "Q10": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          72,
+          168
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3649,
+        "cost_usd": 0.000249
+      }
+    },
+    "mean_recall_at_5": 0.42964285714285716,
+    "mrr": 0.8166666666666667,
+    "mean_latency_ms": 3675.6,
+    "mean_cost_usd": 0.0002504,
+    "questions_scored": 10
+  },
+  "hybrid": {
+    "per_question": {
+      "Q1": {
+        "recall_at_5": 0.42857142857142855,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          189,
+          220,
+          267
+        ],
+        "relevant_total": 7,
+        "latency_ms": 3095,
+        "cost_usd": 0.000282
+      },
+      "Q2": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          356,
+          916,
+          1085
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2369,
+        "cost_usd": 0.000248
+      },
+      "Q3": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          128,
+          289,
+          1072
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2745,
+        "cost_usd": 0.000269
+      },
+      "Q4": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          189,
+          1085
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2678,
+        "cost_usd": 0.00025
+      },
+      "Q5": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          382,
+          396,
+          583,
+          1072
+        ],
+        "relevant_total": 6,
+        "latency_ms": 3437,
+        "cost_usd": 0.000252
+      },
+      "Q6": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          962,
+          999
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3619,
+        "cost_usd": 0.000262
+      },
+      "Q7": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          233,
+          596
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3851,
+        "cost_usd": 0.000239
+      },
+      "Q8": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          315,
+          333
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4497,
+        "cost_usd": 0.000325
+      },
+      "Q9": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          565,
+          698
+        ],
+        "relevant_total": 8,
+        "latency_ms": 4380,
+        "cost_usd": 0.000298
+      },
+      "Q10": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          72,
+          168
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2571,
+        "cost_usd": 0.000263
+      }
+    },
+    "mean_recall_at_5": 0.4878571428571428,
+    "mrr": 0.8,
+    "mean_latency_ms": 3324.2,
+    "mean_cost_usd": 0.0002688,
+    "questions_scored": 10
+  },
+  "rerank_llm": {
+    "per_question": {
+      "Q1": {
+        "recall_at_5": 0.2857142857142857,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          189,
+          267
+        ],
+        "relevant_total": 7,
+        "latency_ms": 5660,
+        "cost_usd": 0.000952
+      },
+      "Q2": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          356,
+          916,
+          1085
+        ],
+        "relevant_total": 3,
+        "latency_ms": 5666,
+        "cost_usd": 0.000909
+      },
+      "Q3": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          289,
+          304,
+          1072,
+          1085
+        ],
+        "relevant_total": 6,
+        "latency_ms": 5329,
+        "cost_usd": 0.00089
+      },
+      "Q4": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          115,
+          189,
+          1085
+        ],
+        "relevant_total": 6,
+        "latency_ms": 4299,
+        "cost_usd": 0.000904
+      },
+      "Q5": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          139,
+          382,
+          396,
+          583
+        ],
+        "relevant_total": 6,
+        "latency_ms": 5328,
+        "cost_usd": 0.000905
+      },
+      "Q6": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          962,
+          985,
+          999,
+          1020,
+          1045
+        ],
+        "relevant_total": 5,
+        "latency_ms": 7674,
+        "cost_usd": 0.00088
+      },
+      "Q7": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          233,
+          596,
+          617,
+          855,
+          873
+        ],
+        "relevant_total": 5,
+        "latency_ms": 6125,
+        "cost_usd": 0.000877
+      },
+      "Q8": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          320,
+          333,
+          344
+        ],
+        "relevant_total": 4,
+        "latency_ms": 7364,
+        "cost_usd": 0.000987
+      },
+      "Q9": {
+        "recall_at_5": 0.375,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          94,
+          543,
+          698
+        ],
+        "relevant_total": 8,
+        "latency_ms": 12962,
+        "cost_usd": 0.001096
+      },
+      "Q10": {
+        "recall_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          22,
+          72,
+          168,
+          516
+        ],
+        "relevant_total": 5,
+        "latency_ms": 4551,
+        "cost_usd": 0.000902
+      }
+    },
+    "mean_recall_at_5": 0.704404761904762,
+    "mrr": 1.0,
+    "mean_latency_ms": 6495.8,
+    "mean_cost_usd": 0.0009302,
+    "questions_scored": 10
+  }
+}
