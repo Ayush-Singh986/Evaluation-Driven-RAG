@@ -24,12 +24,12 @@ import time
 import urllib.error
 import urllib.request
 
+from evaluation.labels import labels_for
 from evaluation.runners import registry
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "evaluation" / "reports"
 DATASETS = ROOT / "evaluation" / "datasets"
-LABELS_PATH = ROOT / "evaluation" / "ground_truth" / "relevance_labels.json"
 BASE = "http://127.0.0.1:5681/webhook"
 DUMP_URL = f"{BASE}/dump-chunks"
 
@@ -166,6 +166,9 @@ def main() -> None:
         sys.exit("no questions matched the given filters")
 
     reg = registry.load()
+    # Resolve and validate the labels file before anything runs: a run over v2 scored
+    # against v1 labels would be provenance-lying and crash at scoring time.
+    labels_path, _ = labels_for(args.dataset)
 
     if args.resume:
         run_dir = REPORTS / args.resume
@@ -183,7 +186,8 @@ def main() -> None:
             "started_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
             "dataset": args.dataset,
             "dataset_sha256": sha256_file(dataset_path),
-            "labels_sha256": sha256_file(LABELS_PATH),
+            "labels_file": labels_path.name,
+            "labels_sha256": sha256_file(labels_path),
             "chunk_registry_sha256": reg["content_sha256"],
             "git_commit": git_sha(),
             "pipelines": names,

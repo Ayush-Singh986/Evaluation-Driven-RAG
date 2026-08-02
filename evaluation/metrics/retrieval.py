@@ -8,9 +8,10 @@ import json
 import pathlib
 import sys
 
+from evaluation.labels import labels_for
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "evaluation" / "reports"
-LABELS_PATH = ROOT / "evaluation" / "ground_truth" / "relevance_labels.json"
 K = 5
 
 
@@ -34,13 +35,15 @@ def reciprocal_rank(retrieved, relevant):
     return 0.0
 
 
-def load_labels() -> dict:
-    return json.loads(LABELS_PATH.read_text(encoding="utf-8"))["labels"]
+def load_labels(dataset: str) -> dict:
+    """Labels for a dataset. The dataset must be explicit: scoring v2 against v1
+    labels is exactly the mistake this resolves, so there is no default."""
+    _, labels = labels_for(dataset)
+    return labels
 
 
-def score(runs: dict, labels: dict | None = None) -> dict:
+def score(runs: dict, labels: dict) -> dict:
     """Score every pipeline in a run. Returns per-question rows plus aggregates."""
-    labels = labels if labels is not None else load_labels()
     results = {}
     for pipeline, per_question in runs.items():
         rows = {}
@@ -80,7 +83,11 @@ def main() -> None:
         sys.exit(f"no runs.json at {run_dir}")
 
     runs = json.loads((run_dir / "runs.json").read_text(encoding="utf-8"))
-    results = score(runs)
+    manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    dataset = manifest.get("dataset")
+    if not dataset:
+        sys.exit(f"{args.run_id}: manifest has no dataset — cannot resolve its labels")
+    results = score(runs, load_labels(dataset))
     (run_dir / "metrics_retrieval.json").write_text(
         json.dumps(results, indent=2), encoding="utf-8"
     )
