@@ -1,0 +1,33 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Evaluation modules compile
+        run: python -m compileall -q evaluation/ eval/
+
+      - name: Retrieval metrics reproduce on the published run (deterministic, no keys)
+        run: |
+          python -m evaluation.metrics.retrieval 20260802T142452__benchmark_extended_v2__e21536f
+          git restore evaluation/reports
+
+      - name: Documentation links resolve
+        run: python .github/check_links.py
+
+      - name: No secret-like tokens in tracked files
+        run: |
+          if git grep -n -E "sk-[A-Za-z0-9]{15,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH|PRIVATE)" -- . ; then
+            echo "secret-like token found in tracked files" && exit 1
+          fi
