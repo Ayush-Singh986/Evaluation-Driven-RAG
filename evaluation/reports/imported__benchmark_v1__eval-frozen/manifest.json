@@ -1,0 +1,38 @@
+{
+  "run_id": "imported__benchmark_v1__eval-frozen",
+  "imported": true,
+  "source": "eval/runs.json",
+  "source_sha256": "c2365f5f1ad6d92c0c1c4e4997709008ec25751bf672c86978366ac8e31adf5d",
+  "dataset": "benchmark_v1",
+  "chunk_registry_sha256": "9d21a170d9fd5b95e8f8f13f816211b7e5621da7dc67564fada32ee369f2591b",
+  "git_commit": null,
+  "note": "The published four-pipeline comparison, produced by the frozen eval/ harness before this framework existed. Imported so metrics and reports can be validated against real data without re-running it. Latency and cost are as originally measured.",
+  "pipelines": [
+    "hybrid",
+    "naive",
+    "rerank_cohere",
+    "rerank_llm"
+  ],
+  "totals": {
+    "naive": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.002504
+    },
+    "hybrid": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.002688
+    },
+    "rerank_llm": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.009302
+    },
+    "rerank_cohere": {
+      "ok": 10,
+      "failed": 0,
+      "cost_usd": 0.022719
+    }
+  }
+}

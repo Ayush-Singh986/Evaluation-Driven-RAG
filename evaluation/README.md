@@ -79,6 +79,40 @@ python -m evaluation.validate_migration
 
 Both must pass before anything in this directory is trusted.
 
+## Running a benchmark
+
+```powershell
+python -m evaluation.runners.pipelines --dataset benchmark_v1
+python -m evaluation.runners.pipelines --dataset benchmark_v1 --pipelines naive,hybrid
+python -m evaluation.runners.pipelines --dataset benchmark_v1 --difficulty hard
+python -m evaluation.runners.pipelines --dataset benchmark_v1 --questions Q4,Q7
+python -m evaluation.runners.pipelines --resume 20260802T133911__benchmark_v1__0fe0aed
+```
+
+Each run creates `reports/<run_id>/` holding `runs.json` and a `manifest.json` recording
+the dataset, its SHA-256, the label set, the corpus fingerprint and the git commit.
+`runs.json` is written after **every question**, so a run that dies halfway keeps
+everything already paid for, and `--resume` calls only the pairs that are missing or
+failed. Transient failures are retried up to three times with a backoff longer than the
+throttle, because the usual cause is a rate-limit window that has to drain.
+
+## Reproducibility: what is and is not deterministic
+
+Re-running one question through the naive pipeline returned the **identical five chunks**
+in the identical order, and a **different answer string**.
+
+- **Retrieval is deterministic.** Same query, same corpus, same ranking. Recall@5 and MRR
+  are exactly reproducible, which is why `validate_migration.py` asserts equality rather
+  than a tolerance.
+- **Generation is not.** `gpt-4o-mini` at temperature 0 is not bit-reproducible, so
+  faithfulness, answer relevancy and both context metrics carry run-to-run variance on
+  top of judge variance.
+
+The practical consequence: **do not compare RAGAS numbers across runs and call a small
+difference a change.** Compare pipelines within one run, where they saw the same corpus
+and the same judge in the same session. Run-to-run drift has not been quantified here,
+and until it is, treat differences under a few points as unmeasured.
+
 ## Ground truth honesty
 
 Reference answers restate only text present in the indexed corpus — built by reading the

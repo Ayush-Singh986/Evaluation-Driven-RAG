@@ -1,0 +1,33 @@
+{
+  "naive": {
+    "Q4": {
+      "question": "What are the levels of the CSF Core hierarchy, and how do Categories relate to Subcategories?",
+      "answer": "The levels of the CSF Core hierarchy are Functions, Categories, and Subcategories. Categories are groups of outcomes that are more specific than Functions, while Subcategories are even more specific outcomes of technical and management cybersecurity activities that comprise a CSF Category. This means that Subcategories fall under Categories, providing a more detailed breakdown of the outcomes associated with each Category. \n\nThis information is derived from the following excerpts: \n- \"Functions, Categories, and Subcategories\" [1]\n- \"A group of more specific outcomes of technical and management cybersecurity activities that comprise a CSF Category\" [3]",
+      "retrieved_chunks": [
+        "chunk_019",
+        "chunk_007",
+        "chunk_090",
+        "chunk_056",
+        "chunk_089"
+      ],
+      "retrieved_lines": [
+        179,
+        61,
+        1085,
+        583,
+        1072
+      ],
+      "contexts": [
+        "• Section 2 explains the basics of the CSF Core: Functions, Categories, and Subcategories.\n• Section 3 defines the concepts of CSF Profiles and Tiers.\n• Section 4 provides an overview of selected components of the CSF’s suite of online\nresources: Informative References, Implementation Examples, and Quick Start Guides.\n• Section 5 discusses how an organization can integrate the CSF with other risk\nmanagement programs.\n• Appendix A is the CSF Core.\n• Appendix B contains a notional illustration of the CSF Tiers.\n• Appendix C is a glossary of CSF terminology.",
+        "Appendix A. CSF Core .......................................................................................................................15\nAppendix B. CSF Tiers .......................................................................................................................24\nAppendix C. Glossary .......................................................................................................................26\nList of Figures\nFig. 1. CSF Core structure ....................................................................................................................3\nFig. 2. CSF Functions ...........................................................................................................................5\nFig. 3. Steps for creating and using a CSF Organizational Profile ...........................................................6\nFig. 4. CSF Tiers for cybersecurity risk governance and management ...................................................8",
+        "Core’s outcomes.\nCSF Quick Start Guide\nA supplementary resource that gives brief, actionable guidance on specific CSF-related topics.\nCSF Subcategory\nA group of more specific outcomes of technical and management cybersecurity activities that comprise a CSF\nCategory.\nCSF Target Profile\nA part of an Organizational Profile that specifies the desired Core outcomes that an organization has selected and\nprioritized for achieving its cybersecurity risk management objectives.\nCSF Tier\nA characterization of the rigor of an organization’s cybersecurity risk governance and management practices.\nThere are four Tiers: Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4).",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n15\nAppendix A. CSF Core\nThis appendix describes the Functions, Categories, and Subcategories of the CSF Core. Table 1\nlists the CSF 2.0 Core Function and Category names and unique alphabetic identifiers. Each\nFunction name in the table is linked to its portion of the appendix. The order of Functions,\nCategories, and Subcategories of the Core is not alphabetical; it is intended to resonate most\nwith those charged with operationalizing risk management within an organization. The\nnumbering of the Subcategories is intentionally not sequential; gaps in numbering indicate CSF\n1.1 Subcategories that were relocated in CSF 2.0.\nTable 1. CSF 2.0 Core Function and Category names and identifiers\nThe CSF Core, Informative References, and Implementation Examples are available on the CSF\n2.0 website and through the CSF 2.0 Reference Tool, which allows users to explore them and",
+        "CSF Current Profile\nA part of an Organizational Profile that specifies the Core outcomes that an organization is currently achieving (or\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF Function\nThe highest level of organization for cybersecurity outcomes. There are six CSF Functions: Govern, Identify,\nProtect, Detect, Respond, and Recover.\nCSF Implementation Example\nA concise, action-oriented, notional illustration of a way to help achieve a CSF Core outcome.\nCSF Informative Reference\nA mapping that indicates a relationship between a CSF Core outcome and an existing standard, guideline,\nregulation, or other content.\nCSF Organizational Profile\nA mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF\nCore’s outcomes.\nCSF Quick Start Guide\nA supplementary resource that gives brief, actionable guidance on specific CSF-related topics.\nCSF Subcategory"
+      ],
+      "latency_ms": 6339,
+      "cost_usd": 0.000218,
+      "cost_breakdown": null,
+      "attempts": 1
+    }
+  }
+}
