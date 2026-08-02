@@ -1,0 +1,36 @@
+{
+  "run_id": "20260802T134357__benchmark_v1__b2f8321",
+  "started_at": "2026-08-02T13:43:57-05:00",
+  "dataset": "benchmark_v1",
+  "dataset_sha256": "ae9f7c47f93d343db64155f79dc67c3d0d8a4868ec1e27ef573eda5fdeda4c3d",
+  "labels_sha256": "c1ae515256f40a7551d5d1c587552aadc6cbf4739a87df3df7edf2c1ba21be44",
+  "chunk_registry_sha256": "9d21a170d9fd5b95e8f8f13f816211b7e5621da7dc67564fada32ee369f2591b",
+  "git_commit": "b2f8321",
+  "pipelines": [
+    "naive"
+  ],
+  "filters": {
+    "category": null,
+    "difficulty": null,
+    "questions": null,
+    "limit": 5
+  },
+  "question_ids": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
+  "throttle_s": {
+    "naive": 0.0
+  },
+  "finished_at": "2026-08-02T13:44:13-05:00",
+  "totals": {
+    "naive": {
+      "ok": 5,
+      "failed": 0,
+      "cost_usd": 0.001192
+    }
+  }
+}

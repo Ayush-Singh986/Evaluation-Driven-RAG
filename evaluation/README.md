@@ -99,10 +99,35 @@ throttle, because the usual cause is a rate-limit window that has to drain.
 ## Scoring and reports
 
 ```powershell
-python -m evaluation.metrics.retrieval <run_id>    # Recall@5, MRR — free
-python -m evaluation.exports.report <run_id>       # summary.json + .csv + .md
+python -m evaluation.metrics.retrieval <run_id>       # Recall@5, MRR — free
+.\evaluation\score.ps1 <run_id> --concurrency 8       # RAGAS — costs judge tokens
+python -m evaluation.exports.report <run_id>          # summary.json + .csv + .md
 python -m evaluation.exports.report --latest
 ```
+
+### Judge throughput and what a 100-question run costs
+
+The frozen scorer awaited one metric at a time. The scorer here runs the four metrics of
+a pair concurrently *and* many pairs at once, bounded by `--concurrency`.
+
+Measured at concurrency 8: **65 judge calls in 21 s — 3.1 calls/s**, ~13 calls and
+US$0.0030 per (question, pipeline) pair. The old sequential scorer was never precisely
+timed, so this is reported as throughput rather than as a speed-up multiple.
+
+Projecting a full 100-question, 4-pipeline run — 400 pairs, ~5 200 judge calls:
+
+| | Estimate |
+| - | -------- |
+| Wall time at concurrency 8 | **~28 min** |
+| Judge cost | **~US$1.20** |
+| Pipeline cost | ~US$0.37 |
+
+Against a remaining budget of ~US$4.81 that is **roughly three full runs**. Raise
+`--concurrency` until OpenAI rate limits bite; the Cohere throttle is separate and lives
+in the runner, not here.
+
+Judge usage now **accumulates** across scoring sessions rather than being overwritten, so
+a run scored in two passes reports its true total.
 
 `summary.md` is written to be pasted into `docs/RESULTS.md`, so published tables come
 from a command instead of from someone retyping numbers — the gap that made the original

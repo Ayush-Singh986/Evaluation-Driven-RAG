@@ -46,6 +46,10 @@ def resolve(run_id: str | None, latest: bool) -> pathlib.Path:
 
 
 def best(rows: dict, pipelines: list[str], key: str):
+    # Nothing wins a one-horse race: highlighting every cell of a single-pipeline run
+    # reads as a comparison that was never made.
+    if len(pipelines) < 2:
+        return None
     values = [(p, rows[p].get(key)) for p in pipelines if rows[p].get(key) is not None]
     if not values:
         return None

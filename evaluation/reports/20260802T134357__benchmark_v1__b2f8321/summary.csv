@@ -1,0 +1,13 @@
+metric,naive
+Recall@5,0.41428571428571426
+MRR,0.7333333333333333
+Faithfulness,0.86
+Answer relevancy,0.8790622293554258
+Context precision,0.7752777777563032
+Context recall,0.9199999999999999
+Latency (ms),2890.2
+Cost / query,0.0002384
+faithfulness (n),5
+answer_relevancy (n),5
+context_precision (n),5
+context_recall (n),5

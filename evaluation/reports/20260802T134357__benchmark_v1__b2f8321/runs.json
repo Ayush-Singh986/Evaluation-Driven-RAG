@@ -1,0 +1,149 @@
+{
+  "naive": {
+    "Q1": {
+      "question": "What are the six Functions of the NIST Cybersecurity Framework 2.0, and what does the Govern Function add?",
+      "answer": "The six Functions of the NIST Cybersecurity Framework 2.0 are:\n\n1. **GOVERN (GV)** - Establishes, communicates, and monitors the organization’s cybersecurity risk management strategy, expectations, and policy.\n2. **IDENTIFY (ID)** - Understands the organization’s current cybersecurity risks.\n3. **PROTECT (PR)** - Implements safeguards to manage the organization’s cybersecurity risks.\n4. **DETECT (DE)** - Identifies the occurrence of a cybersecurity event.\n5. **RESPOND (RS)** - Takes action regarding a detected cybersecurity incident.\n6. **RECOVER (RC)** - Restores capabilities or services that were impaired due to a cybersecurity incident.\n\nThe GOVERN Function adds a critical layer by informing what an organization may do to achieve and prioritize the outcomes of the other five Functions in the context of its mission and stakeholder expectations. It incorporates cybersecurity into the organization’s broader enterprise risk management strategy and addresses understanding of organizational context, strategy establishment, roles and responsibilities, policy, and oversight of cybersecurity strategy [1][2][5].",
+      "retrieved_chunks": [
+        "chunk_027",
+        "chunk_020",
+        "chunk_023",
+        "chunk_059",
+        "chunk_021"
+      ],
+      "retrieved_lines": [
+        267,
+        189,
+        220,
+        623,
+        202
+      ],
+      "contexts": [
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n5\nFig. 2. CSF Functions\nThe Functions should be addressed concurrently. Actions that support GOVERN, IDENTIFY , P ROTECT ,\nand D ETECT should all happen continuously, and actions that support RESPOND and RECOVER\nshould be ready at all times and happen when cybersecurity incidents occur. All Functions have\nvital roles related to cybersecurity incidents. G\nOVERN, IDENTIFY , and P ROTECT outcomes help\nprevent and prepare for incidents, while GOVERN, D ETECT , RESPOND , and RECOVER outcomes help\ndiscover and manage incidents.\nEach Function is named after a verb that summarizes its contents. Each Function is divided into\nCategories, which are related cybersecurity outcomes that collectively comprise the Function.\nSubcategories further divide each Category into more specific outcomes of technical and\nmanagement activities. The Subcategories are not exhaustive, but they describe detailed",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n3\n2. Introduction to the CSF Core\nAppendix A is the CSF Core — a set of cybersecurity outcomes arranged by Function, then\nCategory, and finally Subcategory, as depicted in Fig. 1. These outcomes are not a checklist of\nactions to perform; specific actions taken to achieve an outcome will vary by organization and\nuse case, as will the individual responsible for those actions. Additionally, the order and size of\nFunctions, Categories, and Subcategories in the Core does not imply the sequence or\nimportance of achieving them. The structure of the Core is intended to resonate most with\nthose charged with operationalizing risk management within an organization.\nFig. 1. CSF Core structure\nThe CSF Core Functions — GOVERN, IDENTIFY , P ROTECT , D ETECT , RESPOND , and RECOVER — organize\ncybersecurity outcomes at their highest level.\n• G OVERN (GV) — The organization’s cybersecurity risk management strategy,",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n4\nimprovement opportunities for the organization’s policies, plans, processes, procedures,\nand practices that support cybersecurity risk management to inform efforts under all six\nFunctions.\n• PROTECT (PR) — Safeguards to manage the organization’s cybersecurity risks are used.\nOnce assets and risks are identified and prioritized, P ROTECT supports the ability to\nsecure those assets to prevent or lower the likelihood and impact of adverse\ncybersecurity events, as well as to increase the likelihood and impact of taking\nadvantage of opportunities. Outcomes covered by this Function include identity\nmanagement, authentication, and access control; awareness and training; data security;\nplatform security (i.e., securing the hardware, software, and services of physical and\nvirtual platforms); and the resilience of technology infrastructure.\n• D",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n16\nGOVERN (GV): The organization’s cybersecurity risk management strategy, expectations, and\npolicy are established, communicated, and monitored\n• Organizational Context (GV.OC): The circumstances — mission, stakeholder expectations,\ndependencies, and legal, regulatory, and contractual requirements — surrounding the\norganization’s cybersecurity risk management decisions are understood\no GV.OC-01: The organizational mission is understood and informs cybersecurity risk\nmanagement\no GV.OC-02: Internal and external stakeholders are understood, and their needs and\nexpectations regarding cybersecurity risk management are understood and considered\no GV.OC-03: Legal, regulatory, and contractual requirements regarding cybersecurity —\nincluding privacy and civil liberties obligations — are understood and managed\no GV.OC-04: Critical objectives, capabilities, and services that external stakeholders",
+        "cybersecurity outcomes at their highest level.\n• G OVERN (GV) — The organization’s cybersecurity risk management strategy,\nexpectations, and policy are established, communicated, and monitored. The GOVERN\nFunction provides outcomes to inform what an organization may do to achieve and\nprioritize the outcomes of the other five Functions in the context of its mission and\nstakeholder expectations. Governance activities are critical for incorporating\ncybersecurity into an organization’s broader enterprise risk management (ERM)\nstrategy. G\nOVERN addresses an understanding of organizational context; the\nestablishment of cybersecurity strategy and cybersecurity supply chain risk\nmanagement; roles, responsibilities, and authorities; policy; and the oversight of\ncybersecurity strategy.\n• I DENTIFY (ID) — The organization’s current cybersecurity risks are understood.\nUnderstanding the organization’s assets (e.g., data, hardware, software, systems,"
+      ],
+      "latency_ms": 3640,
+      "cost_usd": 0.000306,
+      "cost_breakdown": null,
+      "attempts": 1
+    },
+    "Q2": {
+      "question": "What are the four CSF Tiers, and what characterizes Tier 1 (Partial) for cybersecurity risk governance?",
+      "answer": "The four CSF Tiers are:\n\n1. **Partial (Tier 1)**\n2. **Risk Informed (Tier 2)**\n3. **Repeatable (Tier 3)**\n4. **Adaptive (Tier 4)**\n\nTier 1 (Partial) is characterized by the following aspects for cybersecurity risk governance:\n\n- The application of the organizational cybersecurity risk strategy is managed in an ad hoc manner.\n- Prioritization is ad hoc and not formally based on objectives or the threat environment.\n- There is limited awareness of cybersecurity risks at the organizational level.\n- The organization implements cybersecurity risk management on an irregular, case-by-case basis.\n- The organization may not have processes that enable cybersecurity information to be shared within the organization. \n\nThis information is sourced from the excerpt [1].",
+      "retrieved_chunks": [
+        "chunk_081",
+        "chunk_008",
+        "chunk_035",
+        "chunk_036",
+        "chunk_085"
+      ],
+      "retrieved_lines": [
+        916,
+        68,
+        356,
+        363,
+        999
+      ],
+      "contexts": [
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n24\nAppendix B. CSF Tiers\nTable 2 contains a notional illustration of the CSF Tiers discussed in Sec. 3. The Tiers\ncharacterize the rigor of an organization’s cybersecurity risk governance practices (G\nOVERN) and\ncybersecurity risk management practices (IDENTIFY, P ROTECT , DETECT , RESPOND , and RECOVER ).\nTable 2. Notional Illustration of the CSF Tiers\nTier Cybersecurity Risk Governance Cybersecurity Risk Management\nTier 1:\nPartial\nApplication of the organizational\ncybersecurity risk strategy is managed\nin an ad hoc manner.\nPrioritization is ad hoc and not\nformally based on objectives or threat\nenvironment.\nThere is limited awareness of cybersecurity risks at the\norganizational level.\nThe organization implements cybersecurity risk\nmanagement on an irregular, case-by-case basis.\nThe organization may not have processes that enable\ncybersecurity information to be shared within the\norganization.",
+        "Fig. 4. CSF Tiers for cybersecurity risk governance and management ...................................................8\nFig. 5. Using the CSF to improve risk management communication....................................................10\nFig. 6. Cybersecurity and privacy risk relationship .............................................................................13",
+        "characterize the rigor of an organization’s cybersecurity risk governance and management\npractices, and they provide context for how an organization views cybersecurity risks and the\nprocesses in place to manage those risks. The Tiers, as shown in Fig. 4 and notionally illustrated\nin Appendix B, reflect an organization’s practices for managing cybersecurity risk as Partial (Tier\n1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4). The Tiers describe a\nprogression from informal, ad hoc responses to approaches that are agile, risk-informed, and",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n8\ncontinuously improving. Selecting Tiers helps set the overall tone for how an organization will\nmanage its cybersecurity risks.\nFig. 4. CSF Tiers for cybersecurity risk governance and management\nTiers should complement an organization’s cybersecurity risk management methodology rather\nthan replace it. For example, an organization can use the Tiers to communicate internally as a\nbenchmark for an organization-wide\n1\n1 \nFor the purposes of this document, the terms “organization-wide” and “enterprise” have the same meaning.\napproach to managing cybersecurity risks. Progression to\nhigher Tiers is encouraged when risks or mandates are greater or when a cost-benefit analysis\nindicates a feasible and cost-effective reduction of negative cybersecurity risks.\nThe NIST CSF website provides additional information on using Profiles and Tiers. It includes",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n25\nTier Cybersecurity Risk Governance Cybersecurity Risk Management\nThe organization risk strategy is informed by the\ncybersecurity risks associated with its suppliers and the\nproducts and services it acquires and uses. Personnel\nformally act upon those risks through mechanisms such\nas written agreements to communicate baseline\nrequirements, governance structures (e.g., risk councils),\nand policy implementation and monitoring. These\nactions are implemented consistently and as intended\nand are continuously monitored and reviewed.\nTier 4:\nAdaptive\nThere is an organization-wide\napproach to managing cybersecurity\nrisks that uses risk-informed policies,\nprocesses, and procedures to address\npotential cybersecurity events. The\nrelationship between cybersecurity\nrisks and organizational objectives is\nclearly understood and considered\nwhen making decisions. Executives\nmonitor cybersecurity risks in the"
+      ],
+      "latency_ms": 3346,
+      "cost_usd": 0.000244,
+      "cost_breakdown": null,
+      "attempts": 1
+    },
+    "Q3": {
+      "question": "What is a CSF Organizational Profile, and what is the difference between a Current Profile and a Target Profile?",
+      "answer": "A CSF Organizational Profile is a mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF Core’s outcomes. It is used to understand, tailor, assess, prioritize, and communicate the Core’s outcomes by considering an organization’s mission objectives, stakeholder expectations, threat landscape, and requirements [3].\n\nThe difference between a Current Profile and a Target Profile is as follows: \n- A Current Profile specifies the Core outcomes that an organization is currently achieving (or attempting to achieve) and characterizes how or to what extent each outcome is being achieved [1][3].\n- A Target Profile, on the other hand, represents the desired state of cybersecurity outcomes that the organization aims to achieve in the future [2][5]. \n\nIn summary, the Current Profile reflects the organization's present capabilities, while the Target Profile outlines the goals for future improvements.",
+      "retrieved_chunks": [
+        "chunk_089",
+        "chunk_033",
+        "chunk_029",
+        "chunk_037",
+        "chunk_034"
+      ],
+      "retrieved_lines": [
+        1072,
+        333,
+        289,
+        378,
+        344
+      ],
+      "contexts": [
+        "CSF Current Profile\nA part of an Organizational Profile that specifies the Core outcomes that an organization is currently achieving (or\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF Function\nThe highest level of organization for cybersecurity outcomes. There are six CSF Functions: Govern, Identify,\nProtect, Detect, Respond, and Recover.\nCSF Implementation Example\nA concise, action-oriented, notional illustration of a way to help achieve a CSF Core outcome.\nCSF Informative Reference\nA mapping that indicates a relationship between a CSF Core outcome and an existing standard, guideline,\nregulation, or other content.\nCSF Organizational Profile\nA mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF\nCore’s outcomes.\nCSF Quick Start Guide\nA supplementary resource that gives brief, actionable guidance on specific CSF-related topics.\nCSF Subcategory",
+        "procedures and safeguards), and work roles.\n3. Create the Organizational Profile. Determine what types of information the Profile\nshould include for the selected CSF outcomes, and document the needed information.\nConsider the risk implications of the Current Profile to inform Target Profile planning\nand prioritization. Also, consider using a Community Profile as the basis for the Target\nProfile.\n4. Analyze the gaps between the Current and Target Profiles, and create an action plan.\nConduct a gap analysis to identify and analyze the differences between the Current and\nTarget Profiles, and develop a prioritized action plan (e.g., risk register, risk detail report,\nPlan of Action and Milestones [POA&M]) to address those gaps.\n5. Implement the action plan, and update the Organizational Profile. Follow the action\nplan to address the gaps and move the organization toward the Target Profile. An action\nplan may have an overall deadline or be ongoing.",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n6\n3. Introduction to CSF Profiles and Tiers\nThis section defines the concepts of CSF Profiles and Tiers.\n3.1. CSF Profiles\nA CSF Organizational Profile describes an organization’s current and/or target cybersecurity\nposture in terms of the Core’s outcomes. Organizational Profiles are used to understand, tailor,\nassess, prioritize, and communicate the Core’s outcomes by considering an organization’s\nmission objectives, stakeholder expectations, threat landscape, and requirements. An\norganization can then prioritize its actions to achieve specific outcomes and communicate that\ninformation to stakeholders.\nEvery Organizational Profile includes one or both of the following:\n1. A Current Profile\n specifies the Core outcomes that an organization is currently achieving\n(or attempting to achieve) and characterizes how or to what extent each outcome is\nbeing achieved.",
+        "The NIST CSF website provides additional information on using Profiles and Tiers. It includes\npointers to NIST-hosted Organizational Profile templates and a repository of Community\nProfiles in a variety of machine-readable and human-usable formats.",
+        "plan to address the gaps and move the organization toward the Target Profile. An action\nplan may have an overall deadline or be ongoing.\nGiven the importance of continual improvement, an organization can repeat these steps as\noften as needed.\nThere are additional uses for Organizational Profiles. For example, a Current Profile can be used\nto document and communicate the organization’s cybersecurity capabilities and known\nopportunities for improvement with external stakeholders, such as business partners or\nprospective customers. Also, a Target Profile can help express the organization’s cybersecurity\nrisk management requirements and expectations to suppliers, partners, and other third parties\nas a target for those parties to achieve.\n3.2. CSF Tiers\nAn organization can choose to use the Tiers to inform its Current and Target Profiles. Tiers\ncharacterize the rigor of an organization’s cybersecurity risk governance and management"
+      ],
+      "latency_ms": 3563,
+      "cost_usd": 0.000251,
+      "cost_breakdown": null,
+      "attempts": 1
+    },
+    "Q4": {
+      "question": "What are the levels of the CSF Core hierarchy, and how do Categories relate to Subcategories?",
+      "answer": "The levels of the CSF Core hierarchy are Functions, Categories, and Subcategories. Categories are groups of outcomes that are more specific than Functions, while Subcategories are even more specific outcomes of technical and management cybersecurity activities that comprise a CSF Category. This means that Subcategories fall under Categories, providing a more detailed breakdown of the outcomes associated with each Category. \n\nThis information is derived from the following excerpts: \n- \"Functions, Categories, and Subcategories\" [1]\n- \"A group of more specific outcomes of technical and management cybersecurity activities that comprise a CSF Category\" [3]",
+      "retrieved_chunks": [
+        "chunk_019",
+        "chunk_007",
+        "chunk_090",
+        "chunk_056",
+        "chunk_089"
+      ],
+      "retrieved_lines": [
+        179,
+        61,
+        1085,
+        583,
+        1072
+      ],
+      "contexts": [
+        "• Section 2 explains the basics of the CSF Core: Functions, Categories, and Subcategories.\n• Section 3 defines the concepts of CSF Profiles and Tiers.\n• Section 4 provides an overview of selected components of the CSF’s suite of online\nresources: Informative References, Implementation Examples, and Quick Start Guides.\n• Section 5 discusses how an organization can integrate the CSF with other risk\nmanagement programs.\n• Appendix A is the CSF Core.\n• Appendix B contains a notional illustration of the CSF Tiers.\n• Appendix C is a glossary of CSF terminology.",
+        "Appendix A. CSF Core .......................................................................................................................15\nAppendix B. CSF Tiers .......................................................................................................................24\nAppendix C. Glossary .......................................................................................................................26\nList of Figures\nFig. 1. CSF Core structure ....................................................................................................................3\nFig. 2. CSF Functions ...........................................................................................................................5\nFig. 3. Steps for creating and using a CSF Organizational Profile ...........................................................6\nFig. 4. CSF Tiers for cybersecurity risk governance and management ...................................................8",
+        "Core’s outcomes.\nCSF Quick Start Guide\nA supplementary resource that gives brief, actionable guidance on specific CSF-related topics.\nCSF Subcategory\nA group of more specific outcomes of technical and management cybersecurity activities that comprise a CSF\nCategory.\nCSF Target Profile\nA part of an Organizational Profile that specifies the desired Core outcomes that an organization has selected and\nprioritized for achieving its cybersecurity risk management objectives.\nCSF Tier\nA characterization of the rigor of an organization’s cybersecurity risk governance and management practices.\nThere are four Tiers: Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), and Adaptive (Tier 4).",
+        "NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\n15\nAppendix A. CSF Core\nThis appendix describes the Functions, Categories, and Subcategories of the CSF Core. Table 1\nlists the CSF 2.0 Core Function and Category names and unique alphabetic identifiers. Each\nFunction name in the table is linked to its portion of the appendix. The order of Functions,\nCategories, and Subcategories of the Core is not alphabetical; it is intended to resonate most\nwith those charged with operationalizing risk management within an organization. The\nnumbering of the Subcategories is intentionally not sequential; gaps in numbering indicate CSF\n1.1 Subcategories that were relocated in CSF 2.0.\nTable 1. CSF 2.0 Core Function and Category names and identifiers\nThe CSF Core, Informative References, and Implementation Examples are available on the CSF\n2.0 website and through the CSF 2.0 Reference Tool, which allows users to explore them and",
+        "CSF Current Profile\nA part of an Organizational Profile that specifies the Core outcomes that an organization is currently achieving (or\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF Function\nThe highest level of organization for cybersecurity outcomes. There are six CSF Functions: Govern, Identify,\nProtect, Detect, Respond, and Recover.\nCSF Implementation Example\nA concise, action-oriented, notional illustration of a way to help achieve a CSF Core outcome.\nCSF Informative Reference\nA mapping that indicates a relationship between a CSF Core outcome and an existing standard, guideline,\nregulation, or other content.\nCSF Organizational Profile\nA mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF\nCore’s outcomes.\nCSF Quick Start Guide\nA supplementary resource that gives brief, actionable guidance on specific CSF-related topics.\nCSF Subcategory"
+      ],
+      "latency_ms": 2139,
+      "cost_usd": 0.000218,
+      "cost_breakdown": null,
+      "attempts": 1
+    },
+    "Q5": {
+      "question": "What are Informative References in the CSF, and where are they maintained?",
+      "answer": "Informative References in the CSF are mappings that indicate a relationship between a CSF Core outcome and an existing standard, guideline, regulation, or other content. They are maintained on the NIST CSF website, where suggestions for additional resources can also be shared with NIST at cyberframework@nist.gov [3][4].",
+      "retrieved_chunks": [
+        "chunk_019",
+        "chunk_007",
+        "chunk_089",
+        "chunk_004",
+        "chunk_039"
+      ],
+      "retrieved_lines": [
+        179,
+        61,
+        1072,
+        34,
+        396
+      ],
+      "contexts": [
+        "• Section 2 explains the basics of the CSF Core: Functions, Categories, and Subcategories.\n• Section 3 defines the concepts of CSF Profiles and Tiers.\n• Section 4 provides an overview of selected components of the CSF’s suite of online\nresources: Informative References, Implementation Examples, and Quick Start Guides.\n• Section 5 discusses how an organization can integrate the CSF with other risk\nmanagement programs.\n• Appendix A is the CSF Core.\n• Appendix B contains a notional illustration of the CSF Tiers.\n• Appendix C is a glossary of CSF terminology.",
+        "Appendix A. CSF Core .......................................................................................................................15\nAppendix B. CSF Tiers .......................................................................................................................24\nAppendix C. Glossary .......................................................................................................................26\nList of Figures\nFig. 1. CSF Core structure ....................................................................................................................3\nFig. 2. CSF Functions ...........................................................................................................................5\nFig. 3. Steps for creating and using a CSF Organizational Profile ...........................................................6\nFig. 4. CSF Tiers for cybersecurity risk governance and management ...................................................8",
+        "CSF Current Profile\nA part of an Organizational Profile that specifies the Core outcomes that an organization is currently achieving (or\nattempting to achieve) and characterizes how or to what extent each outcome is being achieved.\nCSF Function\nThe highest level of organization for cybersecurity outcomes. There are six CSF Functions: Govern, Identify,\nProtect, Detect, Respond, and Recover.\nCSF Implementation Example\nA concise, action-oriented, notional illustration of a way to help achieve a CSF Core outcome.\nCSF Informative Reference\nA mapping that indicates a relationship between a CSF Core outcome and an existing standard, guideline,\nregulation, or other content.\nCSF Organizational Profile\nA mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF\nCore’s outcomes.\nCSF Quick Start Guide\nA supplementary resource that gives brief, actionable guidance on specific CSF-related topics.\nCSF Subcategory",
+        "available on the NIST CSF website. Suggestions for additional resources to reference on the\nNIST CSF website can always be shared with NIST at cyberframework@nist.gov.\nNote to Readers\nUnless otherwise noted, documents cited, referenced, or excerpted in this publication are not\nwholly incorporated into this publication.\nBefore version 2.0, the Cybersecurity Framework was called the “Framework for Improving\nCritical Infrastructure Cybersecurity.” This title is not used for CSF 2.0.",
+        "technology-specific. They may be produced by NIST or another organization. Some Informative\nReferences are narrower in scope than a Subcategory. For example, a particular control from SP\n800-53, Security and Privacy Controls for Information Systems and Organizations, may be one of\nmany references needed to achieve the outcome described in one Subcategory. Other\nInformative References may be higher-level, such as a requirement from a policy that partially\naddresses numerous Subcategories. When using the CSF, an organization can identify the most\nrelevant Informative References.\nImplementation Examples provide notional examples of concise, action-oriented steps to help\nachieve the outcomes of the Subcategories. Verbs used to express Examples include share,\ndocument, develop, perform, monitor, analyze, assess, and exercise. The Examples are not a\ncomprehensive list of all actions that could be taken by an organization to achieve an outcome,"
+      ],
+      "latency_ms": 1763,
+      "cost_usd": 0.000173,
+      "cost_breakdown": null,
+      "attempts": 1
+    }
+  }
+}
