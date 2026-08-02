@@ -366,6 +366,12 @@ def main() -> None:
         console.say(f"WARNING: could not write manifest.json: {exc}")
     console.say(f"\nwrote {run_dir}")
     console.stop()
+    # Everything that matters is on disk. Returning normally makes CPython flush
+    # sys.stdout at shutdown, and a wedged stdout pipe would block that flush —
+    # the run would be complete but the process would never exit. Exit without
+    # the interpreter's final stdout flush; the daemon console thread is simply
+    # abandoned.
+    os._exit(0)
 
 
 if __name__ == "__main__":
