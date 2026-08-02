@@ -31,10 +31,14 @@ pipelines.
 | Latency (ms) | **2 243** | 3 094 | 5 340 | 3 344 |
 | Cost / query | **US$0.000206** | US$0.000218 | US$0.000878 | US$0.002219 |
 
+![Recall@5 and MRR per pipeline](docs/assets/recall_mrr.svg)
+
 The headline is not that reranking wins. It is that **no pipeline is uniformly
 superior** — the LLM reranker wins 4 of 6 quality metrics, Cohere wins answer
 relevancy and context recall (and dominates multi-hop questions), hybrid is the best
 value without reranking, and naive only wins on cost and latency.
+
+![Quality vs cost](docs/assets/quality_vs_cost.svg) ![Latency vs quality](docs/assets/latency_vs_quality.svg)
 
 ## Evaluation & Benchmark
 
@@ -60,6 +64,8 @@ and context completeness at 2.5× the cost; hybrid is the cheapest real improvem
 naive is the cheapest thing that works. Answer relevancy barely moves across a 10×
 cost spread — **better retrieval buys grounding, not correctness**.
 
+![Recall@5 by question category](docs/assets/by_category.svg)
+
 - Full technical report: **[`docs/RAG_BENCHMARK_REPORT.md`](docs/RAG_BENCHMARK_REPORT.md)**
 - Engineering history and how to reproduce: **[`docs/RESULTS.md`](docs/RESULTS.md)**
 - Charts: `docs/assets/*.svg` (dependency-free, regenerable via
@@ -73,7 +79,8 @@ cost spread — **better retrieval buys grounding, not correctness**.
 | `docs-prueba/` | Source PDFs, mounted read-only |
 | `sql/` | Statements to run in Supabase, numbered, in application order |
 | `workflows/` | Exported n8n workflow JSON, so the pipeline is reviewable |
-| `eval/` | Python evaluation harness — its own venv and its own credential |
+| `evaluation/` | Benchmark framework (datasets, runners, metrics, reports) — the active harness |
+| `eval/` | The original 10-question harness, **frozen** — kept so v1 results stay reproducible |
 | `docs/` | `RAG_BENCHMARK_REPORT.md` (full report), `RESULTS.md` (history + reproducible benchmarks), `HANDOFF.md` (state), `assets/` (charts) |
 
 ## Workflows
@@ -93,30 +100,116 @@ cost spread — **better retrieval buys grounding, not correctness**.
 All take `{ "question": "..." }` and return the answer alongside the chunks that produced
 it, their scores, token usage and cost.
 
-## Running it
+## Setup
+
+### Requirements
+
+- **Docker** (Docker Desktop on Windows or equivalent).
+- **A Supabase project** (free tier is enough). The project URL is public; the
+  **service role key** is a secret — it lives only in the n8n credential, never in the
+  repository.
+- **API keys**: one OpenAI key (pipeline + judge) and one Cohere key (trial keys
+  work and are free, rate-limited to 10 calls/minute).
+
+### 1. Environment variables
+
+Copy `.env.example` to `.env` and fill every value:
 
 ```powershell
-docker compose up -d                 # n8n on 127.0.0.1:5681
-# run sql/001, sql/002, sql/003 in the Supabase SQL editor, in order
-# import workflows/*.json, then:
+Copy-Item .env.example .env
+```
+
+| Variable | Used by | Notes |
+| -------- | ------- | ----- |
+| `N8N_ENCRYPTION_KEY` | docker-compose | Encrypts n8n's stored credentials. Generate: `openssl rand -base64 24`. Losing it makes every stored credential unreadable |
+| `SUPABASE_URL` | docker-compose | Your project URL, `https://<project-ref>.supabase.co`, no trailing slash |
+| `SUPABASE_SERVICE_ROLE_KEY` | n8n credential setup | Not read by docker-compose; you paste it into the n8n Supabase credential in step 4 |
+| `COHERE_API_KEY` | docker-compose (workflow 08) | Passed to the Cohere rerank workflow via `$env.COHERE_API_KEY` |
+| `OPENAI_API_KEY` | evaluation harness only | A **separate** key from the one in the n8n credential, so the judge can be revoked without touching the pipelines |
+
+### 2. Start n8n
+
+```powershell
+docker compose up -d        # n8n on http://127.0.0.1:5681
+```
+
+The port is bound to loopback only on purpose — see *Design constraints*.
+
+### 3. Prepare the database
+
+Run `sql/001`, `sql/002` and `sql/003` in the Supabase SQL editor, in order. They
+create the `documents` table and the hybrid search function.
+
+### 4. Configure n8n credentials and import the workflows
+
+In the n8n UI (http://127.0.0.1:5681), create two credentials with exactly these
+names, because the exported workflows reference them:
+
+| Credential name | Type | Values |
+| --------------- | ---- | ------ |
+| `Supabase account` | Supabase | Project URL + **service role key** (from step 1) |
+| `OpenAI account` | OpenAI API | The OpenAI key for the pipelines (can be the same one you gave the harness, or a different one) |
+
+Then import `workflows/*.json` (n8n → Workflows → Import). Re-map any credentials n8n
+marks as missing to the two you created.
+
+### 5. Ingest the corpus
+
+```powershell
+curl -X POST http://127.0.0.1:5681/webhook/ingest-nist-csf `
+     -H "Content-Type: application/json" -d "{}"
+```
+
+Verify with workflow `02` (or `POST /webhook/verify-ingestion`) — the table should
+hold 92 chunks.
+
+### 6. Try a query
+
+```powershell
 curl -X POST http://127.0.0.1:5681/webhook/query-hybrid `
      -H "Content-Type: application/json" `
      -d '{"question":"What are the four CSF Tiers?"}'
 ```
 
-Evaluation: see [`eval/README.md`](eval/README.md).
+### Running the evaluation framework
+
+```powershell
+# Create the harness venv once
+python -m venv eval\.venv
+eval\.venv\Scripts\python -m pip install -r eval\requirements.txt
+
+# Run the 4 pipelines over the 100 questions (or resume an interrupted run)
+eval\.venv\Scripts\python -m evaluation.runners.pipelines `
+    --dataset benchmark_extended_v2 --pipelines all
+
+# Retrieval metrics (deterministic, free)
+eval\.venv\Scripts\python -m evaluation.metrics.retrieval <run_id>
+
+# RAGAS metrics — judge gpt-4o-mini, costs tokens; loads OPENAI_API_KEY from .env
+.\evaluation\score.ps1 <run_id> --concurrency 4
+
+# Reports and charts
+eval\.venv\Scripts\python -m evaluation.exports.report <run_id>
+eval\.venv\Scripts\python -m evaluation.exports.charts <run_id>
+```
+
+Full framework documentation: [`evaluation/README.md`](evaluation/README.md).
 
 ## Design constraints worth knowing
 
 - **Loopback only.** The port is bound `127.0.0.1:5681:5678`. The short form `5681:5678`
   publishes on `0.0.0.0` and exposes an automation runtime to the whole LAN.
-- **Dedicated instance.** Its own container, volume and port; the other n8n instances on
-  the host belong to other projects and are never touched.
+- **Dedicated instance.** Its own container, volume and port; other n8n instances that
+  may exist on the host belong to other projects and are never touched.
 - **Cost-controlled.** A US$5 budget with a hard limit. The whole project so far —
-  ingestion, every query, every evaluation run — has cost well under a tenth of it.
+  ingestion, every query, every evaluation run — has cost about US$2 of it.
 - **The agent never touches Supabase.** Every schema change is a numbered file in `sql/`
   for a human to run.
 - **`N8N_BLOCK_ENV_ACCESS_IN_NODE=false`** is set so nodes can read `SUPABASE_URL`. This
   exposes the whole container environment to any workflow expression. Acceptable on a
   single-user local instance, never on a shared or client one — see the security note in
   `docs/HANDOFF.md`.
+
+## License
+
+[MIT](LICENSE)

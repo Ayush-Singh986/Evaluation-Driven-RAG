@@ -280,15 +280,16 @@ Resultados: `evaluation/reports/<run_id>/`. Para completar un run interrumpido:
 
 ## Nota de seguridad — credencial del harness de evaluación
 
-`eval/` usa una `OPENAI_API_KEY` **distinta** de la que vive en la credencial de n8n, para
-poder revocar el juez sin tocar el pipeline. Vive solo en `.env` (gitignoreado).
+`evaluation/` usa una `OPENAI_API_KEY` **distinta** de la que vive en la credencial de
+n8n, para poder revocar el juez sin tocar el pipeline. Vive solo en `.env`
+(gitignoreado).
 
-**Esta máquina ya tenía una `OPENAI_API_KEY` de usuario, de otro proyecto.** Sin
+**El entorno del desarrollador puede traer una `OPENAI_API_KEY` de otro proyecto.** Sin
 protección, el harness la habría tomado del entorno y facturado esa key en silencio,
 produciendo resultados idénticos y creyendo que la separación de credenciales funcionaba.
-Por eso `run_eval.ps1` **sobrescribe** la variable con el valor de `.env` y marca
-`RAG_ENGINE_EVAL_KEY_SOURCE=dotenv`, y `ragas_eval.py` se niega a correr sin esa marca.
-Invocar el script directamente aborta con un mensaje que explica por qué.
+Por eso `evaluation/score.ps1` **sobrescribe** la variable con el valor de `.env` y marca
+`RAG_ENGINE_EVAL_KEY_SOURCE=dotenv`, y `metrics/ragas_scorer.py` se niega a correr sin
+esa marca. Invocar el scorer directamente aborta con un mensaje que explica por qué.
 
 ## Nota de seguridad — `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`
 

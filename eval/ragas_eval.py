@@ -128,9 +128,9 @@ def require_key() -> str:
     if os.environ.get("RAG_ENGINE_EVAL_KEY_SOURCE") != "dotenv":
         sys.exit(
             "Refusing to run: the OPENAI_API_KEY in this environment was not loaded "
-            "from C:\\rag-engine\\.env.\n"
-            "This machine has an unrelated user-level OPENAI_API_KEY that would be "
-            "used instead, billing the wrong key.\n"
+            "from the repository's .env file.\n"
+            "The ambient environment has an unrelated user-level OPENAI_API_KEY that "
+            "would be used instead, billing the wrong key.\n"
             "Run the harness through:  .\\eval\\run_eval.ps1"
         )
     key = os.environ.get("OPENAI_API_KEY")

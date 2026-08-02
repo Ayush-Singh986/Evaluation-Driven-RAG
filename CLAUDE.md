@@ -11,12 +11,11 @@ not just a working demo.
 
 ## Hard constraints
 
-1. **This repository is standalone.** No relationship to `C:\AI-Job-Hunter`,
-   `Portafolio-Publico`, or any other project on this machine. Never read from or
-   write to anything outside `C:\rag-engine`.
+1. **This repository is standalone.** Never read from or write to anything outside
+   this repository.
 2. **n8n runs on a dedicated instance.** `rag-n8n` on `127.0.0.1:5681`, its own volume
-   `rag-n8n-data`. The other n8n containers on this machine (5678 leads, 5679
-   AI-Automations, 5680) belong to other projects and are never reused or restarted.
+   `rag-n8n-data`. Any other n8n containers on the host belong to other projects and
+   are never reused or restarted.
 3. **The port binding is loopback-only, on purpose.** `127.0.0.1:5681:5678`, never
    `5681:5678` — the short form publishes on `0.0.0.0` and exposes an automation
    runtime to the whole LAN.
@@ -36,7 +35,8 @@ not just a working demo.
 | `docs-prueba/`    | Source PDFs (read-only)                                    |
 | `sql/`            | Statements the user runs in Supabase, in application order |
 | `workflows/`      | Exported n8n workflow JSON, so the pipeline is reviewable  |
-| `eval/`           | Python RAGAS harness — its own venv, never touches n8n     |
+| `evaluation/`     | Benchmark framework (datasets, runners, metrics, reports)   |
+| `eval/`           | Frozen 10-question harness — kept for v1 reproducibility    |
 | `docs/HANDOFF.md` | Current state, last block closed, next step                |
 
 ## Corpus
