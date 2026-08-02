@@ -6,7 +6,41 @@
 
 ## Last block closed
 
-**Bloque 1c — Baseline naive** — 2026-08-02
+**Bloque 2 — Búsqueda híbrida (vector + full-text, RRF)** — 2026-08-02
+
+`match_documents_hybrid` fusiona la lista vectorial y la léxica por Reciprocal Rank
+Fusion. Workflow `04 — Query hybrid` (`KSIgY2wCdJuTNwRb`), webhook
+`POST /webhook/query-hybrid`. Mismo prompt, mismo modelo, misma temperatura y mismo
+top-k que el baseline: lo único que cambia es el retrieval. Cuadro completo en
+`docs/RESULTS.md`.
+
+**El primer intento (`sql/002`) salió peor que el baseline.** `websearch_to_tsquery` une
+los términos con AND; la pregunta 2 quedó como una conjunción de nueve lexemas que
+satisfacía **un solo** chunk de 92. RRF fusionó una lista de 1 contra una de 30, esa fila
+cobró `1/61` por ser primera de su lista y un chunk de glosario se llevó el puesto 1.
+`sql/003` reconstruye el tsquery con OR (`rag_or_tsquery`) y deja la precisión en
+`ts_rank`. Filas léxicas recuperadas: **1 → 90** (Q2) y **86** (Q1), sobre 92.
+
+**Lo que arregló:** la línea del índice de contenidos desapareció del top 5 de la Q2.
+Estaba en posición 2 del vector; el léxico la hundió porque un titular de tres líneas no
+tiene densidad de lexemas, y la fusión la expulsó.
+
+**Lo que no arregló, y hay que decirlo:** la Q1 empeoró. Los dos chunks específicos de
+GOVERN se cayeron y los reemplazó portada genérica que puntúa alto en "NIST Cybersecurity
+Framework" — texto que comparte todo el documento. La respuesta sigue siendo correcta
+pero más pobre. Y en la Q2 el chunk de glosario aguanta en el puesto 3: es legítimamente
+top-1 por `ts_rank` sin ser una respuesta.
+
+**Este es el caso que debe resolver el reranker (Bloque 3).** RRF solo reordena lo que los
+dos recuperadores ya sacaron; no tiene noción de si un pasaje *responde* la pregunta. El
+glosario de la Q2 y la dilución de la Q1 son la vara concreta contra la que se mide el
+Bloque 3.
+
+También quedó `05 — Retrieval diagnostic` (`AvoKxi2Ix2UA8aH1`,
+`POST /webhook/retrieval-diagnostic`): corre solo el retrieval, sin generación, y reporta
+cuántas filas aportó cada recuperador. Cuesta un embedding por consulta.
+
+<details><summary>Bloque 1c — Baseline naive (cerrado)</summary>
 
 Flujo de consulta completo: pregunta → embedding → `match_documents` (similitud coseno
 pura) → `gpt-4o-mini` → respuesta citada. Workflow `03 — Query naive (baseline)`
@@ -20,6 +54,8 @@ estimados: la generación va por HTTP Request crudo para que la respuesta traiga
 El baseline ya expone su propio límite: en la pregunta 2 el rank 2 es una línea del
 índice de contenidos. El coseno no distingue un titular de una definición. Ese es el
 número a batir.
+
+</details>
 
 <details><summary>Bloque 1b — Ingesta (cerrado)</summary>
 
@@ -97,9 +133,10 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ n8n dedicado en `127.0.0.1:5681`, aislado (contenedor, volumen y puerto propios).
 - ✅ Tabla `documents` con 92 filas limpias. Sin duplicados: se hizo reset antes de la
   corrida buena.
-- ✅ Baseline naive medido y documentado en `docs/RESULTS.md`.
-- ✅ Presupuesto OpenAI prácticamente intacto (~US$0,0012 de US$5).
-- ⏳ Sin búsqueda híbrida ni reranking todavía.
+- ✅ Baseline naive e híbrido medidos y comparados en `docs/RESULTS.md`.
+- ✅ `sql/001`, `002` y `003` aplicados en Supabase por el usuario.
+- ✅ Presupuesto OpenAI prácticamente intacto (~US$0,002 de US$5).
+- ⏳ Sin reranking todavía.
 
 ## Nota de seguridad — `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`
 
@@ -119,6 +156,9 @@ una credencial de tipo Header Auth, y dejar la variable bloqueada.
 
 ## Siguiente paso
 
-**Bloque 2 — búsqueda híbrida**: full-text (`tsvector` + `websearch_to_tsquery`) fusionado
-con el vector por Reciprocal Rank Fusion, contra las mismas dos preguntas. Requiere que
-el usuario ejecute `sql/002_hybrid_search.sql` en Supabase — el agente no tiene acceso.
+**PARO 2 — elección del reranker**, antes del Bloque 3. Hay que decidir entre un
+cross-encoder alojado (Cohere Rerank, Jina) y un rerank por LLM con `gpt-4o-mini`, con su
+trade-off de costo, latencia y dependencia externa. El agente se detiene aquí por diseño.
+
+La vara está fijada: el reranker tiene que hundir el chunk de glosario del puesto 3 en la
+Q2 y devolver los dos chunks de GOVERN al top 5 en la Q1.

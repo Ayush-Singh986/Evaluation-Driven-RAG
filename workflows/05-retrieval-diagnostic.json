@@ -1,0 +1,92 @@
+{
+  "name": "05 — Retrieval diagnostic (no generation)",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "retrieval-diagnostic",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a5000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-620, 0],
+      "webhookId": "b5000000-0000-4000-8000-000000000001",
+      "notes": "POST { \"question\": \"...\" }. Retrieval only — no gpt-4o-mini call, so inspecting the candidate lists costs one embedding and nothing else."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/embeddings",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'text-embedding-3-small', input: $json.body.question }) }}",
+        "options": {}
+      },
+      "id": "a5000000-0000-4000-8000-000000000002",
+      "name": "Embed Question",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-380, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/rpc/match_documents_hybrid",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query_text: $('Webhook').first().json.body.question, query_embedding: JSON.stringify($json.data[0].embedding), match_count: 92, candidate_count: 92 }) }}",
+        "options": {}
+      },
+      "id": "a5000000-0000-4000-8000-000000000003",
+      "name": "Retrieve — full candidate set",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-140, 0],
+      "credentials": {
+        "supabaseApi": {
+          "id": "KtfSvpb7VV1O78ym",
+          "name": "Supabase account"
+        }
+      },
+      "notes": "candidate_count 92 = the whole corpus, so each retriever's list is unclipped and the counts below are exact rather than lower bounds."
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().flatMap((i) => (Array.isArray(i.json) ? i.json : [i.json]));\nconst withText = rows.filter((r) => r.text_pos !== null);\nconst withVector = rows.filter((r) => r.vector_pos !== null);\n\nreturn [{ json: {\n  question: $('Webhook').first().json.body.question,\n  fusedRows: rows.length,\n  lexicalHits: withText.length,\n  vectorHits: withVector.length,\n  foundByBoth: rows.filter((r) => r.text_pos !== null && r.vector_pos !== null).length,\n  lexicalOnly: rows.filter((r) => r.text_pos !== null && r.vector_pos === null).length,\n  vectorOnly: rows.filter((r) => r.text_pos === null && r.vector_pos !== null).length,\n  topTextRank: withText.slice(0, 3).map((r) => ({ id: r.id, textRank: r.text_rank, textPos: r.text_pos })),\n} }];"
+      },
+      "id": "a5000000-0000-4000-8000-000000000004",
+      "name": "Count Candidates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [100, 0],
+      "notes": "Answers one question: how many rows each retriever actually contributed. A lexical list of 1 is what made sql/002 fuse badly."
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Embed Question", "type": "main", "index": 0 }]]
+    },
+    "Embed Question": {
+      "main": [[{ "node": "Retrieve — full candidate set", "type": "main", "index": 0 }]]
+    },
+    "Retrieve — full candidate set": {
+      "main": [[{ "node": "Count Candidates", "type": "main", "index": 0 }]]
+    }
+  }
+}
