@@ -1,0 +1,38 @@
+
+# Dedicated n8n instance for the RAG engine.
+#
+# Deliberately separate from the other n8n containers on this machine
+# (n8n-leads on 5678, AI-Automations on 5679, and the container already holding
+# 5680): its own container name, its own named volume, its own port. Nothing here
+# reads or writes another project's state.
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: rag-n8n
+    restart: unless-stopped
+    ports:
+      # Bound to the loopback interface ONLY. With "5681:5678" Docker would publish
+      # on 0.0.0.0 and expose an unauthenticated-by-default automation runtime to
+      # every host on the LAN.
+      - "127.0.0.1:5681:5678"
+    environment:
+      - N8N_PORT=5678
+      - N8N_HOST=localhost
+      - WEBHOOK_URL=http://localhost:5681/
+      - GENERIC_TIMEZONE=America/Chicago
+      - TZ=America/Chicago
+      # Credentials are encrypted at rest with this key. It lives in .env, which is
+      # gitignored; losing it makes every stored credential unreadable.
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      # Silences the startup warning and opts into the current permission model.
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_RUNNERS_ENABLED=true
+      - N8N_DIAGNOSTICS_ENABLED=false
+    volumes:
+      - rag-n8n-data:/home/node/.n8n
+      # The source PDFs, read-only: n8n must never be able to alter the corpus.
+      - ./docs-prueba:/data/docs:ro
+
+volumes:
+  rag-n8n-data:
+    name: rag-n8n-data

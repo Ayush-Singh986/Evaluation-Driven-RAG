@@ -1,0 +1,23 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# n8n runtime state (lives in a Docker volume; nothing here is source)
+n8n-data/
+
+# Python evaluation harness
+.venv/
+__pycache__/
+*.pyc
+.ragas_cache/
+
+# Evaluation artefacts are regenerated, not reviewed
+eval/results/*.json
+eval/results/*.csv
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
