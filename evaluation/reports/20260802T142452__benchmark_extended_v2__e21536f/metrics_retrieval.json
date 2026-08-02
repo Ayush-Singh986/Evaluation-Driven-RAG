@@ -1,0 +1,4193 @@
+{
+  "naive": {
+    "per_question": {
+      "Q1": {
+        "recall_at_5": 0.5714285714285714,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_020",
+          "chunk_021",
+          "chunk_023",
+          "chunk_027"
+        ],
+        "relevant_total": 7,
+        "latency_ms": 4523,
+        "cost_usd": 0.000323
+      },
+      "Q2": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_035",
+          "chunk_081"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3272,
+        "cost_usd": 0.000244
+      },
+      "Q3": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_029",
+          "chunk_089"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2796,
+        "cost_usd": 0.000253
+      },
+      "Q4": {
+        "recall_at_5": 0.16666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2309,
+        "cost_usd": 0.000218
+      },
+      "Q5": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_039",
+          "chunk_089"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2684,
+        "cost_usd": 0.000173
+      },
+      "Q6": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_083",
+          "chunk_085"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 8196,
+        "cost_usd": 0.00028
+      },
+      "Q7": {
+        "recall_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_024",
+          "chunk_057",
+          "chunk_058",
+          "chunk_077"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2601,
+        "cost_usd": 0.000193
+      },
+      "Q8": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_031",
+          "chunk_033"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 5691,
+        "cost_usd": 0.000303
+      },
+      "Q9": {
+        "recall_at_5": 0.125,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_065"
+        ],
+        "relevant_total": 8,
+        "latency_ms": 6123,
+        "cost_usd": 0.000302
+      },
+      "Q10": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_009",
+          "chunk_018"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2981,
+        "cost_usd": 0.000249
+      },
+      "Q11": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_001",
+          "chunk_091"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1589,
+        "cost_usd": 0.000149
+      },
+      "Q12": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_040"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1247,
+        "cost_usd": 0.000158
+      },
+      "Q13": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_004"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1300,
+        "cost_usd": 0.000186
+      },
+      "Q14": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_088"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1759,
+        "cost_usd": 0.000155
+      },
+      "Q15": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.2,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2747,
+        "cost_usd": 0.00018
+      },
+      "Q16": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 1,
+        "latency_ms": 1349,
+        "cost_usd": 0.000175
+      },
+      "Q17": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_071"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1409,
+        "cost_usd": 0.000195
+      },
+      "Q18": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_077"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1707,
+        "cost_usd": 0.00018
+      },
+      "Q19": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1606,
+        "cost_usd": 0.000153
+      },
+      "Q20": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_005"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2888,
+        "cost_usd": 0.00014
+      },
+      "Q21": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_075"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1416,
+        "cost_usd": 0.000175
+      },
+      "Q22": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_069"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2976,
+        "cost_usd": 0.000236
+      },
+      "Q23": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_092"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2141,
+        "cost_usd": 0.000169
+      },
+      "Q24": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2107,
+        "cost_usd": 0.000171
+      },
+      "Q25": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_080"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1106,
+        "cost_usd": 0.000146
+      },
+      "Q26": {
+        "recall_at_5": 0.16666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2719,
+        "cost_usd": 0.000259
+      },
+      "Q27": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_060",
+          "chunk_061"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3037,
+        "cost_usd": 0.000227
+      },
+      "Q28": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_023",
+          "chunk_057",
+          "chunk_069"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 1976,
+        "cost_usd": 0.000241
+      },
+      "Q29": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_070"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1898,
+        "cost_usd": 0.000227
+      },
+      "Q30": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_057",
+          "chunk_075"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2867,
+        "cost_usd": 0.000307
+      },
+      "Q31": {
+        "recall_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_024",
+          "chunk_058",
+          "chunk_077",
+          "chunk_080"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2195,
+        "cost_usd": 0.000165
+      },
+      "Q32": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_067",
+          "chunk_068"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2693,
+        "cost_usd": 0.000281
+      },
+      "Q33": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_066",
+          "chunk_067"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3425,
+        "cost_usd": 0.000252
+      },
+      "Q34": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_042",
+          "chunk_043",
+          "chunk_046"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2330,
+        "cost_usd": 0.000245
+      },
+      "Q35": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_048",
+          "chunk_049"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3029,
+        "cost_usd": 0.000303
+      },
+      "Q36": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_072",
+          "chunk_073"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2338,
+        "cost_usd": 0.000258
+      },
+      "Q37": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3019,
+        "cost_usd": 0.000242
+      },
+      "Q38": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_064",
+          "chunk_065",
+          "chunk_066"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4163,
+        "cost_usd": 0.000373
+      },
+      "Q39": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_030",
+          "chunk_037",
+          "chunk_088"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 3510,
+        "cost_usd": 0.000174
+      },
+      "Q40": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_063"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2382,
+        "cost_usd": 0.000272
+      },
+      "Q41": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_077",
+          "chunk_078",
+          "chunk_079"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2613,
+        "cost_usd": 0.000222
+      },
+      "Q42": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_064"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 1538,
+        "cost_usd": 0.000191
+      },
+      "Q43": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_025",
+          "chunk_057"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 1593,
+        "cost_usd": 0.000186
+      },
+      "Q44": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 5,
+        "latency_ms": 1869,
+        "cost_usd": 0.000193
+      },
+      "Q45": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_069"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2026,
+        "cost_usd": 0.000224
+      },
+      "Q46": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_049"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2333,
+        "cost_usd": 0.000233
+      },
+      "Q47": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1484,
+        "cost_usd": 0.000198
+      },
+      "Q48": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_030",
+          "chunk_033"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2362,
+        "cost_usd": 0.000159
+      },
+      "Q49": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1670,
+        "cost_usd": 0.000203
+      },
+      "Q50": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_043"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1990,
+        "cost_usd": 0.000196
+      },
+      "Q51": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_076"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1776,
+        "cost_usd": 0.000187
+      },
+      "Q52": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_056"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2594,
+        "cost_usd": 0.00022
+      },
+      "Q53": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1695,
+        "cost_usd": 0.000214
+      },
+      "Q54": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1332,
+        "cost_usd": 0.00017
+      },
+      "Q55": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1347,
+        "cost_usd": 0.000195
+      },
+      "Q56": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2727,
+        "cost_usd": 0.000261
+      },
+      "Q57": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1446,
+        "cost_usd": 0.000196
+      },
+      "Q58": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 2737,
+        "cost_usd": 0.000231
+      },
+      "Q59": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_058"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1367,
+        "cost_usd": 0.000156
+      },
+      "Q60": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1199,
+        "cost_usd": 0.00018
+      },
+      "Q61": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 1,
+        "latency_ms": 1676,
+        "cost_usd": 0.000195
+      },
+      "Q62": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_083"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1452,
+        "cost_usd": 0.000181
+      },
+      "Q63": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1074,
+        "cost_usd": 0.000172
+      },
+      "Q64": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 1,
+        "latency_ms": 1641,
+        "cost_usd": 0.000218
+      },
+      "Q65": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_081"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1428,
+        "cost_usd": 0.000159
+      },
+      "Q66": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_014",
+          "chunk_035",
+          "chunk_081"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2865,
+        "cost_usd": 0.00025
+      },
+      "Q67": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_057"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2776,
+        "cost_usd": 0.000276
+      },
+      "Q68": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_030"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 4265,
+        "cost_usd": 0.000285
+      },
+      "Q69": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_019"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4093,
+        "cost_usd": 0.000273
+      },
+      "Q70": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2550,
+        "cost_usd": 0.000226
+      },
+      "Q71": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 5,
+        "latency_ms": 2598,
+        "cost_usd": 0.000218
+      },
+      "Q72": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_037"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2805,
+        "cost_usd": 0.000217
+      },
+      "Q73": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_020",
+          "chunk_056"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2061,
+        "cost_usd": 0.000221
+      },
+      "Q74": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 2222,
+        "cost_usd": 0.000185
+      },
+      "Q75": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_010"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3252,
+        "cost_usd": 0.000273
+      },
+      "Q76": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1216,
+        "cost_usd": 0.00018
+      },
+      "Q77": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1398,
+        "cost_usd": 0.000186
+      },
+      "Q78": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1262,
+        "cost_usd": 0.000193
+      },
+      "Q79": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1154,
+        "cost_usd": 0.000167
+      },
+      "Q80": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1163,
+        "cost_usd": 0.000189
+      },
+      "Q81": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1103,
+        "cost_usd": 0.000175
+      },
+      "Q82": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1185,
+        "cost_usd": 0.000148
+      },
+      "Q83": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1270,
+        "cost_usd": 0.00019
+      },
+      "Q84": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1211,
+        "cost_usd": 0.000147
+      },
+      "Q85": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1631,
+        "cost_usd": 0.000192
+      },
+      "Q86": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1701,
+        "cost_usd": 0.000158
+      },
+      "Q87": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_081"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1504,
+        "cost_usd": 0.000156
+      },
+      "Q88": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1510,
+        "cost_usd": 0.000181
+      },
+      "Q89": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_031"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1257,
+        "cost_usd": 0.000113
+      },
+      "Q90": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 4,
+        "latency_ms": 1281,
+        "cost_usd": 0.000149
+      },
+      "Q91": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 2031,
+        "cost_usd": 0.000159
+      },
+      "Q92": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2024,
+        "cost_usd": 0.000172
+      },
+      "Q93": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 1,
+        "latency_ms": 1351,
+        "cost_usd": 0.00017
+      },
+      "Q94": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_001",
+          "chunk_002",
+          "chunk_091"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1496,
+        "cost_usd": 0.000161
+      },
+      "Q95": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 4,
+        "latency_ms": 1991,
+        "cost_usd": 0.000197
+      },
+      "Q96": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1662,
+        "cost_usd": 0.000191
+      },
+      "Q97": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_072"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1506,
+        "cost_usd": 0.000175
+      },
+      "Q98": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_087"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1649,
+        "cost_usd": 0.00016
+      },
+      "Q99": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_057",
+          "chunk_063"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2274,
+        "cost_usd": 0.000231
+      },
+      "Q100": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_010",
+          "chunk_014"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3928,
+        "cost_usd": 0.000207
+      }
+    },
+    "questions_scored": 100,
+    "recall_scored": 90,
+    "mean_recall_at_5": 0.5897751322751322,
+    "mrr": 0.597,
+    "mean_latency_ms": 2243.18,
+    "mean_cost_usd": 0.00020643000000000001,
+    "total_cost_usd": 0.020643
+  },
+  "hybrid": {
+    "per_question": {
+      "Q1": {
+        "recall_at_5": 0.42857142857142855,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_020",
+          "chunk_023",
+          "chunk_027"
+        ],
+        "relevant_total": 7,
+        "latency_ms": 3480,
+        "cost_usd": 0.000291
+      },
+      "Q2": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_035",
+          "chunk_081",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3323,
+        "cost_usd": 0.000248
+      },
+      "Q3": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_014",
+          "chunk_029",
+          "chunk_089"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2577,
+        "cost_usd": 0.000269
+      },
+      "Q4": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_020",
+          "chunk_090"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2537,
+        "cost_usd": 0.000254
+      },
+      "Q5": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_038",
+          "chunk_039",
+          "chunk_056",
+          "chunk_089"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 3211,
+        "cost_usd": 0.000251
+      },
+      "Q6": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_083",
+          "chunk_085"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2492,
+        "cost_usd": 0.000262
+      },
+      "Q7": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_024",
+          "chunk_057"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3061,
+        "cost_usd": 0.000236
+      },
+      "Q8": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_031",
+          "chunk_033"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4141,
+        "cost_usd": 0.000325
+      },
+      "Q9": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_054",
+          "chunk_065"
+        ],
+        "relevant_total": 8,
+        "latency_ms": 5653,
+        "cost_usd": 0.000298
+      },
+      "Q10": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_009",
+          "chunk_018"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2893,
+        "cost_usd": 0.000263
+      },
+      "Q11": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_091"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1953,
+        "cost_usd": 0.000176
+      },
+      "Q12": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_040"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2430,
+        "cost_usd": 0.000179
+      },
+      "Q13": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_004"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1547,
+        "cost_usd": 0.000187
+      },
+      "Q14": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_088"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1169,
+        "cost_usd": 0.000186
+      },
+      "Q15": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1958,
+        "cost_usd": 0.000198
+      },
+      "Q16": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_059"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1194,
+        "cost_usd": 0.000168
+      },
+      "Q17": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_071"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2906,
+        "cost_usd": 0.000188
+      },
+      "Q18": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_077"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1784,
+        "cost_usd": 0.000172
+      },
+      "Q19": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1212,
+        "cost_usd": 0.000165
+      },
+      "Q20": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_005"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 71444,
+        "cost_usd": 0.000162
+      },
+      "Q21": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_075"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1337,
+        "cost_usd": 0.000185
+      },
+      "Q22": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_069"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2429,
+        "cost_usd": 0.000247
+      },
+      "Q23": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.2,
+        "hits": [
+          "chunk_092"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2914,
+        "cost_usd": 0.00018
+      },
+      "Q24": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1328,
+        "cost_usd": 0.000171
+      },
+      "Q25": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_080"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1172,
+        "cost_usd": 0.000155
+      },
+      "Q26": {
+        "recall_at_5": 0.16666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2955,
+        "cost_usd": 0.000281
+      },
+      "Q27": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_060"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3529,
+        "cost_usd": 0.000234
+      },
+      "Q28": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_023",
+          "chunk_057"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2790,
+        "cost_usd": 0.000269
+      },
+      "Q29": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_070",
+          "chunk_071"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3276,
+        "cost_usd": 0.00028
+      },
+      "Q30": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3055,
+        "cost_usd": 0.000214
+      },
+      "Q31": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_024"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 1685,
+        "cost_usd": 0.000217
+      },
+      "Q32": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_067",
+          "chunk_068"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3510,
+        "cost_usd": 0.000285
+      },
+      "Q33": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_066",
+          "chunk_067"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2924,
+        "cost_usd": 0.000278
+      },
+      "Q34": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_042",
+          "chunk_043",
+          "chunk_044",
+          "chunk_046"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 3175,
+        "cost_usd": 0.00026
+      },
+      "Q35": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_048",
+          "chunk_049"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2802,
+        "cost_usd": 0.000296
+      },
+      "Q36": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_072",
+          "chunk_073"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2894,
+        "cost_usd": 0.000261
+      },
+      "Q37": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_028",
+          "chunk_054"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2964,
+        "cost_usd": 0.000282
+      },
+      "Q38": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_064",
+          "chunk_065",
+          "chunk_066"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4571,
+        "cost_usd": 0.000378
+      },
+      "Q39": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_030",
+          "chunk_037",
+          "chunk_088"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 1904,
+        "cost_usd": 0.000193
+      },
+      "Q40": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_063"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4477,
+        "cost_usd": 0.000313
+      },
+      "Q41": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_077",
+          "chunk_078",
+          "chunk_079"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3091,
+        "cost_usd": 0.000256
+      },
+      "Q42": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_064"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 3217,
+        "cost_usd": 0.000195
+      },
+      "Q43": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_025",
+          "chunk_057"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2229,
+        "cost_usd": 0.000201
+      },
+      "Q44": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_011"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2811,
+        "cost_usd": 0.000245
+      },
+      "Q45": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_023",
+          "chunk_069"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2178,
+        "cost_usd": 0.000229
+      },
+      "Q46": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_049"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2164,
+        "cost_usd": 0.000241
+      },
+      "Q47": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1747,
+        "cost_usd": 0.000193
+      },
+      "Q48": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_030",
+          "chunk_033"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1663,
+        "cost_usd": 0.000179
+      },
+      "Q49": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1622,
+        "cost_usd": 0.000207
+      },
+      "Q50": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_042",
+          "chunk_043",
+          "chunk_044"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2337,
+        "cost_usd": 0.000208
+      },
+      "Q51": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_076"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1953,
+        "cost_usd": 0.000207
+      },
+      "Q52": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_056"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 1492,
+        "cost_usd": 0.000203
+      },
+      "Q53": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3170,
+        "cost_usd": 0.00023
+      },
+      "Q54": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1457,
+        "cost_usd": 0.000187
+      },
+      "Q55": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2842,
+        "cost_usd": 0.000219
+      },
+      "Q56": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3610,
+        "cost_usd": 0.000265
+      },
+      "Q57": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1738,
+        "cost_usd": 0.000195
+      },
+      "Q58": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 1836,
+        "cost_usd": 0.000224
+      },
+      "Q59": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1264,
+        "cost_usd": 0.000196
+      },
+      "Q60": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2850,
+        "cost_usd": 0.000203
+      },
+      "Q61": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 1,
+        "latency_ms": 1508,
+        "cost_usd": 0.000173
+      },
+      "Q62": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_083"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1854,
+        "cost_usd": 0.000201
+      },
+      "Q63": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1626,
+        "cost_usd": 0.000173
+      },
+      "Q64": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 1,
+        "latency_ms": 2214,
+        "cost_usd": 0.000212
+      },
+      "Q65": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_081"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2056,
+        "cost_usd": 0.000167
+      },
+      "Q66": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_014",
+          "chunk_035",
+          "chunk_081",
+          "chunk_090"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 3029,
+        "cost_usd": 0.000261
+      },
+      "Q67": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2173,
+        "cost_usd": 0.00022
+      },
+      "Q68": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_029",
+          "chunk_030"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 4466,
+        "cost_usd": 0.000249
+      },
+      "Q69": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_019",
+          "chunk_020"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2451,
+        "cost_usd": 0.000223
+      },
+      "Q70": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2168,
+        "cost_usd": 0.000198
+      },
+      "Q71": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_041"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2853,
+        "cost_usd": 0.000293
+      },
+      "Q72": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 4,
+        "latency_ms": 2817,
+        "cost_usd": 0.000268
+      },
+      "Q73": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_020",
+          "chunk_056"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2949,
+        "cost_usd": 0.000229
+      },
+      "Q74": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 3117,
+        "cost_usd": 0.000163
+      },
+      "Q75": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_010"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3545,
+        "cost_usd": 0.000287
+      },
+      "Q76": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1502,
+        "cost_usd": 0.000196
+      },
+      "Q77": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1600,
+        "cost_usd": 0.000194
+      },
+      "Q78": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1351,
+        "cost_usd": 0.000194
+      },
+      "Q79": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1563,
+        "cost_usd": 0.000173
+      },
+      "Q80": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1414,
+        "cost_usd": 0.000194
+      },
+      "Q81": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1380,
+        "cost_usd": 0.000172
+      },
+      "Q82": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1658,
+        "cost_usd": 0.000176
+      },
+      "Q83": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1778,
+        "cost_usd": 0.000186
+      },
+      "Q84": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1902,
+        "cost_usd": 0.000185
+      },
+      "Q85": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 2102,
+        "cost_usd": 0.000217
+      },
+      "Q86": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1597,
+        "cost_usd": 0.000176
+      },
+      "Q87": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_081"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2425,
+        "cost_usd": 0.000168
+      },
+      "Q88": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_088",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1722,
+        "cost_usd": 0.000209
+      },
+      "Q89": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_031"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2853,
+        "cost_usd": 0.000134
+      },
+      "Q90": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_031"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2384,
+        "cost_usd": 0.000212
+      },
+      "Q91": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_021",
+          "chunk_066"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2698,
+        "cost_usd": 0.000157
+      },
+      "Q92": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_059"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1887,
+        "cost_usd": 0.000196
+      },
+      "Q93": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_011"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2679,
+        "cost_usd": 0.000217
+      },
+      "Q94": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_001",
+          "chunk_002",
+          "chunk_091"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3370,
+        "cost_usd": 0.000161
+      },
+      "Q95": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_041"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 1394,
+        "cost_usd": 0.000192
+      },
+      "Q96": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039",
+          "chunk_040"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1898,
+        "cost_usd": 0.000189
+      },
+      "Q97": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_072"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1702,
+        "cost_usd": 0.000177
+      },
+      "Q98": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_005",
+          "chunk_087"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1811,
+        "cost_usd": 0.000178
+      },
+      "Q99": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_063"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2308,
+        "cost_usd": 0.000247
+      },
+      "Q100": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_002",
+          "chunk_010",
+          "chunk_014"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 1684,
+        "cost_usd": 0.000202
+      }
+    },
+    "questions_scored": 100,
+    "recall_scored": 90,
+    "mean_recall_at_5": 0.6582804232804232,
+    "mrr": 0.6678333333333333,
+    "mean_latency_ms": 3094.15,
+    "mean_cost_usd": 0.00021759,
+    "total_cost_usd": 0.021759
+  },
+  "rerank_llm": {
+    "per_question": {
+      "Q1": {
+        "recall_at_5": 0.2857142857142857,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_020",
+          "chunk_027"
+        ],
+        "relevant_total": 7,
+        "latency_ms": 5215,
+        "cost_usd": 0.000952
+      },
+      "Q2": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_035",
+          "chunk_081",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4972,
+        "cost_usd": 0.000909
+      },
+      "Q3": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_029",
+          "chunk_030",
+          "chunk_089",
+          "chunk_090"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 6320,
+        "cost_usd": 0.000872
+      },
+      "Q4": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_013",
+          "chunk_020",
+          "chunk_090"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 4511,
+        "cost_usd": 0.000899
+      },
+      "Q5": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_015",
+          "chunk_038",
+          "chunk_039",
+          "chunk_056"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 16809,
+        "cost_usd": 0.000905
+      },
+      "Q6": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_083",
+          "chunk_084",
+          "chunk_085",
+          "chunk_086",
+          "chunk_087"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 11202,
+        "cost_usd": 0.000878
+      },
+      "Q7": {
+        "recall_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_024",
+          "chunk_057",
+          "chunk_058",
+          "chunk_076"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 7362,
+        "cost_usd": 0.000876
+      },
+      "Q8": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_032",
+          "chunk_033",
+          "chunk_034"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 6916,
+        "cost_usd": 0.000987
+      },
+      "Q9": {
+        "recall_at_5": 0.375,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_052",
+          "chunk_054",
+          "chunk_065"
+        ],
+        "relevant_total": 8,
+        "latency_ms": 9540,
+        "cost_usd": 0.001081
+      },
+      "Q10": {
+        "recall_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_003",
+          "chunk_009",
+          "chunk_018",
+          "chunk_050"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 5044,
+        "cost_usd": 0.000885
+      },
+      "Q11": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_091"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5033,
+        "cost_usd": 0.000909
+      },
+      "Q12": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_040"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3796,
+        "cost_usd": 0.000832
+      },
+      "Q13": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_004"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5906,
+        "cost_usd": 0.000905
+      },
+      "Q14": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_088"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5405,
+        "cost_usd": 0.000869
+      },
+      "Q15": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4211,
+        "cost_usd": 0.000872
+      },
+      "Q16": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_059"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3980,
+        "cost_usd": 0.000841
+      },
+      "Q17": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_071"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4708,
+        "cost_usd": 0.000855
+      },
+      "Q18": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_077"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5568,
+        "cost_usd": 0.000782
+      },
+      "Q19": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3826,
+        "cost_usd": 0.000826
+      },
+      "Q20": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_005"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5074,
+        "cost_usd": 0.00084
+      },
+      "Q21": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_075"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 8636,
+        "cost_usd": 0.000874
+      },
+      "Q22": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_069"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5013,
+        "cost_usd": 0.00089
+      },
+      "Q23": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_092"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3131,
+        "cost_usd": 0.00066
+      },
+      "Q24": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3557,
+        "cost_usd": 0.000855
+      },
+      "Q25": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_080"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3826,
+        "cost_usd": 0.000788
+      },
+      "Q26": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_063"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 6568,
+        "cost_usd": 0.000943
+      },
+      "Q27": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_060"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 4535,
+        "cost_usd": 0.000877
+      },
+      "Q28": {
+        "recall_at_5": 0.8333333333333334,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_023",
+          "chunk_057",
+          "chunk_069",
+          "chunk_072",
+          "chunk_073"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 4848,
+        "cost_usd": 0.000916
+      },
+      "Q29": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_070",
+          "chunk_071"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 6122,
+        "cost_usd": 0.000916
+      },
+      "Q30": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_075"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 14263,
+        "cost_usd": 0.001039
+      },
+      "Q31": {
+        "recall_at_5": 0.8,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_024",
+          "chunk_058",
+          "chunk_077",
+          "chunk_079"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 6075,
+        "cost_usd": 0.000859
+      },
+      "Q32": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_067",
+          "chunk_068"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 10216,
+        "cost_usd": 0.000907
+      },
+      "Q33": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_066",
+          "chunk_067"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5806,
+        "cost_usd": 0.000894
+      },
+      "Q34": {
+        "recall_at_5": 0.8333333333333334,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_042",
+          "chunk_043",
+          "chunk_044",
+          "chunk_045",
+          "chunk_046"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 4408,
+        "cost_usd": 0.000836
+      },
+      "Q35": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_048",
+          "chunk_049"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5208,
+        "cost_usd": 0.001015
+      },
+      "Q36": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_072",
+          "chunk_073"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 4457,
+        "cost_usd": 0.000951
+      },
+      "Q37": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_028",
+          "chunk_054"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4793,
+        "cost_usd": 0.000953
+      },
+      "Q38": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_064",
+          "chunk_065",
+          "chunk_066"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 5936,
+        "cost_usd": 0.001074
+      },
+      "Q39": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_003",
+          "chunk_030",
+          "chunk_037",
+          "chunk_088"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4389,
+        "cost_usd": 0.000799
+      },
+      "Q40": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_063",
+          "chunk_064"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4918,
+        "cost_usd": 0.000902
+      },
+      "Q41": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_077",
+          "chunk_078",
+          "chunk_079"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 6313,
+        "cost_usd": 0.000905
+      },
+      "Q42": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_053",
+          "chunk_064"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4469,
+        "cost_usd": 0.000903
+      },
+      "Q43": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_063",
+          "chunk_064"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 3927,
+        "cost_usd": 0.000849
+      },
+      "Q44": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_011"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 4419,
+        "cost_usd": 0.000929
+      },
+      "Q45": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_023",
+          "chunk_069"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 4132,
+        "cost_usd": 0.000905
+      },
+      "Q46": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4459,
+        "cost_usd": 0.000889
+      },
+      "Q47": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_060",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 5398,
+        "cost_usd": 0.000876
+      },
+      "Q48": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_030",
+          "chunk_033"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3630,
+        "cost_usd": 0.000808
+      },
+      "Q49": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3830,
+        "cost_usd": 0.000934
+      },
+      "Q50": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_042",
+          "chunk_043",
+          "chunk_044"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 7039,
+        "cost_usd": 0.000882
+      },
+      "Q51": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_065",
+          "chunk_076"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 6418,
+        "cost_usd": 0.000888
+      },
+      "Q52": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_056"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4243,
+        "cost_usd": 0.000883
+      },
+      "Q53": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 4499,
+        "cost_usd": 0.000883
+      },
+      "Q54": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4726,
+        "cost_usd": 0.000826
+      },
+      "Q55": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4847,
+        "cost_usd": 0.000866
+      },
+      "Q56": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5851,
+        "cost_usd": 0.000911
+      },
+      "Q57": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4766,
+        "cost_usd": 0.000847
+      },
+      "Q58": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 8488,
+        "cost_usd": 0.000891
+      },
+      "Q59": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_058"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5616,
+        "cost_usd": 0.000759
+      },
+      "Q60": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3675,
+        "cost_usd": 0.000857
+      },
+      "Q61": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_086"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4682,
+        "cost_usd": 0.000822
+      },
+      "Q62": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_083"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3962,
+        "cost_usd": 0.000816
+      },
+      "Q63": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3710,
+        "cost_usd": 0.000831
+      },
+      "Q64": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_087"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5007,
+        "cost_usd": 0.000824
+      },
+      "Q65": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_081",
+          "chunk_085"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5354,
+        "cost_usd": 0.000802
+      },
+      "Q66": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_014",
+          "chunk_035",
+          "chunk_081",
+          "chunk_090"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 6979,
+        "cost_usd": 0.000898
+      },
+      "Q67": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_059"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 5726,
+        "cost_usd": 0.000978
+      },
+      "Q68": {
+        "recall_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_029",
+          "chunk_030",
+          "chunk_089"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 5308,
+        "cost_usd": 0.00084
+      },
+      "Q69": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_013",
+          "chunk_014",
+          "chunk_020"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 7885,
+        "cost_usd": 0.000915
+      },
+      "Q70": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_039",
+          "chunk_089"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4741,
+        "cost_usd": 0.000911
+      },
+      "Q71": {
+        "recall_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_002",
+          "chunk_009",
+          "chunk_041"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 5954,
+        "cost_usd": 0.001
+      },
+      "Q72": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_037"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4937,
+        "cost_usd": 0.000838
+      },
+      "Q73": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_013",
+          "chunk_020",
+          "chunk_056"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 6109,
+        "cost_usd": 0.00093
+      },
+      "Q74": {
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 2,
+        "latency_ms": 4439,
+        "cost_usd": 0.000813
+      },
+      "Q75": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_010"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 5678,
+        "cost_usd": 0.000956
+      },
+      "Q76": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 3871,
+        "cost_usd": 0.000882
+      },
+      "Q77": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 5161,
+        "cost_usd": 0.000899
+      },
+      "Q78": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 4038,
+        "cost_usd": 0.000926
+      },
+      "Q79": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 3808,
+        "cost_usd": 0.000885
+      },
+      "Q80": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 4218,
+        "cost_usd": 0.000852
+      },
+      "Q81": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 3246,
+        "cost_usd": 0.000843
+      },
+      "Q82": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 4348,
+        "cost_usd": 0.000834
+      },
+      "Q83": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 3287,
+        "cost_usd": 0.000853
+      },
+      "Q84": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 3725,
+        "cost_usd": 0.000894
+      },
+      "Q85": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 4027,
+        "cost_usd": 0.000898
+      },
+      "Q86": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4668,
+        "cost_usd": 0.000833
+      },
+      "Q87": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_081"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 5133,
+        "cost_usd": 0.000796
+      },
+      "Q88": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_088",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4087,
+        "cost_usd": 0.000874
+      },
+      "Q89": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_031"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5376,
+        "cost_usd": 0.00071
+      },
+      "Q90": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_031",
+          "chunk_034",
+          "chunk_062",
+          "chunk_087"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4541,
+        "cost_usd": 0.000817
+      },
+      "Q91": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_066"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3361,
+        "cost_usd": 0.000766
+      },
+      "Q92": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_059"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4726,
+        "cost_usd": 0.00088
+      },
+      "Q93": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_011"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4650,
+        "cost_usd": 0.000884
+      },
+      "Q94": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_001",
+          "chunk_002",
+          "chunk_091"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3888,
+        "cost_usd": 0.000858
+      },
+      "Q95": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_009",
+          "chunk_041"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 5480,
+        "cost_usd": 0.000883
+      },
+      "Q96": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039",
+          "chunk_040"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 6797,
+        "cost_usd": 0.000888
+      },
+      "Q97": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_072",
+          "chunk_079"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 4157,
+        "cost_usd": 0.000795
+      },
+      "Q98": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_005",
+          "chunk_087"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3992,
+        "cost_usd": 0.000802
+      },
+      "Q99": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_063",
+          "chunk_064"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 5444,
+        "cost_usd": 0.000929
+      },
+      "Q100": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_002",
+          "chunk_010",
+          "chunk_014"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4610,
+        "cost_usd": 0.0009
+      }
+    },
+    "questions_scored": 100,
+    "recall_scored": 90,
+    "mean_recall_at_5": 0.7851190476190477,
+    "mrr": 0.81,
+    "mean_latency_ms": 5339.58,
+    "mean_cost_usd": 0.00087769,
+    "total_cost_usd": 0.087769
+  },
+  "rerank_cohere": {
+    "per_question": {
+      "Q1": {
+        "recall_at_5": 0.42857142857142855,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_020",
+          "chunk_023",
+          "chunk_027"
+        ],
+        "relevant_total": 7,
+        "latency_ms": 4484,
+        "cost_usd": 0.002308
+      },
+      "Q2": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_035",
+          "chunk_081",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3696,
+        "cost_usd": 0.002256
+      },
+      "Q3": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_029",
+          "chunk_030",
+          "chunk_088"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 3297,
+        "cost_usd": 0.002253
+      },
+      "Q4": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_013",
+          "chunk_020",
+          "chunk_028",
+          "chunk_088"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2316,
+        "cost_usd": 0.002193
+      },
+      "Q5": {
+        "recall_at_5": 0.8333333333333334,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_015",
+          "chunk_038",
+          "chunk_039",
+          "chunk_040",
+          "chunk_056"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 2658,
+        "cost_usd": 0.002249
+      },
+      "Q6": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_083",
+          "chunk_085"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3752,
+        "cost_usd": 0.002279
+      },
+      "Q7": {
+        "recall_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_024",
+          "chunk_057",
+          "chunk_076"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 2490,
+        "cost_usd": 0.002247
+      },
+      "Q8": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_031",
+          "chunk_032",
+          "chunk_033"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4125,
+        "cost_usd": 0.002324
+      },
+      "Q9": {
+        "recall_at_5": 0.375,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_011",
+          "chunk_054",
+          "chunk_065"
+        ],
+        "relevant_total": 8,
+        "latency_ms": 6968,
+        "cost_usd": 0.002364
+      },
+      "Q10": {
+        "recall_at_5": 0.6,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_009",
+          "chunk_017",
+          "chunk_018"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 4711,
+        "cost_usd": 0.002266
+      },
+      "Q11": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_091"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2606,
+        "cost_usd": 0.002188
+      },
+      "Q12": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_040"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2082,
+        "cost_usd": 0.002169
+      },
+      "Q13": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_004"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3972,
+        "cost_usd": 0.002188
+      },
+      "Q14": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_088"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2957,
+        "cost_usd": 0.002173
+      },
+      "Q15": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2157,
+        "cost_usd": 0.002176
+      },
+      "Q16": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_059"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4970,
+        "cost_usd": 0.002194
+      },
+      "Q17": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_071"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2060,
+        "cost_usd": 0.002194
+      },
+      "Q18": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_077"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2461,
+        "cost_usd": 0.002176
+      },
+      "Q19": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2247,
+        "cost_usd": 0.00217
+      },
+      "Q20": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_005"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1641,
+        "cost_usd": 0.002162
+      },
+      "Q21": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_075"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2669,
+        "cost_usd": 0.002182
+      },
+      "Q22": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_069"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2535,
+        "cost_usd": 0.002243
+      },
+      "Q23": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_092"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3292,
+        "cost_usd": 0.002206
+      },
+      "Q24": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_089"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1942,
+        "cost_usd": 0.002187
+      },
+      "Q25": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_080"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1718,
+        "cost_usd": 0.002131
+      },
+      "Q26": {
+        "recall_at_5": 0.16666666666666666,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 3704,
+        "cost_usd": 0.002275
+      },
+      "Q27": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_060",
+          "chunk_061"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3306,
+        "cost_usd": 0.00229
+      },
+      "Q28": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_023",
+          "chunk_057",
+          "chunk_069"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 3261,
+        "cost_usd": 0.002287
+      },
+      "Q29": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_070",
+          "chunk_071"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3525,
+        "cost_usd": 0.00228
+      },
+      "Q30": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2558,
+        "cost_usd": 0.00221
+      },
+      "Q31": {
+        "recall_at_5": 0.2,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_024"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 4194,
+        "cost_usd": 0.002217
+      },
+      "Q32": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_067",
+          "chunk_068"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3567,
+        "cost_usd": 0.002274
+      },
+      "Q33": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_066",
+          "chunk_067"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 7079,
+        "cost_usd": 0.002275
+      },
+      "Q34": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_043",
+          "chunk_044",
+          "chunk_046"
+        ],
+        "relevant_total": 6,
+        "latency_ms": 4280,
+        "cost_usd": 0.002285
+      },
+      "Q35": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_048",
+          "chunk_049"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 4171,
+        "cost_usd": 0.002297
+      },
+      "Q36": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_072",
+          "chunk_073"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2941,
+        "cost_usd": 0.002266
+      },
+      "Q37": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_028",
+          "chunk_054"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3454,
+        "cost_usd": 0.002272
+      },
+      "Q38": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_064",
+          "chunk_065",
+          "chunk_066"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4119,
+        "cost_usd": 0.002378
+      },
+      "Q39": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_003",
+          "chunk_030",
+          "chunk_037",
+          "chunk_088"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 3150,
+        "cost_usd": 0.002192
+      },
+      "Q40": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_063"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4535,
+        "cost_usd": 0.00234
+      },
+      "Q41": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_077",
+          "chunk_078",
+          "chunk_079"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3274,
+        "cost_usd": 0.002254
+      },
+      "Q42": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_021",
+          "chunk_053",
+          "chunk_064"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 1918,
+        "cost_usd": 0.002203
+      },
+      "Q43": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_025",
+          "chunk_057",
+          "chunk_063"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2316,
+        "cost_usd": 0.002204
+      },
+      "Q44": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_011",
+          "chunk_057"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3546,
+        "cost_usd": 0.002246
+      },
+      "Q45": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_023",
+          "chunk_069"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2105,
+        "cost_usd": 0.002191
+      },
+      "Q46": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_049"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4120,
+        "cost_usd": 0.002242
+      },
+      "Q47": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_035",
+          "chunk_060",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3206,
+        "cost_usd": 0.002196
+      },
+      "Q48": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_030",
+          "chunk_033"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2388,
+        "cost_usd": 0.002186
+      },
+      "Q49": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_054"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5530,
+        "cost_usd": 0.002223
+      },
+      "Q50": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_042",
+          "chunk_043",
+          "chunk_044"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4488,
+        "cost_usd": 0.002177
+      },
+      "Q51": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_065",
+          "chunk_076"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2862,
+        "cost_usd": 0.002213
+      },
+      "Q52": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_056"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2197,
+        "cost_usd": 0.002206
+      },
+      "Q53": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_039",
+          "chunk_089"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2562,
+        "cost_usd": 0.00222
+      },
+      "Q54": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4221,
+        "cost_usd": 0.002194
+      },
+      "Q55": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1986,
+        "cost_usd": 0.002216
+      },
+      "Q56": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2932,
+        "cost_usd": 0.002246
+      },
+      "Q57": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.2,
+        "hits": [
+          "chunk_082"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2143,
+        "cost_usd": 0.002184
+      },
+      "Q58": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_085"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3126,
+        "cost_usd": 0.002217
+      },
+      "Q59": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1977,
+        "cost_usd": 0.0022
+      },
+      "Q60": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2013,
+        "cost_usd": 0.002215
+      },
+      "Q61": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_086"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2969,
+        "cost_usd": 0.002176
+      },
+      "Q62": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_083"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 2339,
+        "cost_usd": 0.002167
+      },
+      "Q63": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 1746,
+        "cost_usd": 0.002199
+      },
+      "Q64": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hits": [
+          "chunk_087"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3078,
+        "cost_usd": 0.002188
+      },
+      "Q65": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_081"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3461,
+        "cost_usd": 0.002171
+      },
+      "Q66": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_035",
+          "chunk_081",
+          "chunk_090"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4894,
+        "cost_usd": 0.002258
+      },
+      "Q67": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_059"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 8814,
+        "cost_usd": 0.002204
+      },
+      "Q68": {
+        "recall_at_5": 0.6,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_029",
+          "chunk_030",
+          "chunk_089"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3699,
+        "cost_usd": 0.002252
+      },
+      "Q69": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_013",
+          "chunk_020"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 8797,
+        "cost_usd": 0.002319
+      },
+      "Q70": {
+        "recall_at_5": 0.3333333333333333,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2106,
+        "cost_usd": 0.002186
+      },
+      "Q71": {
+        "recall_at_5": 0.6,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_009",
+          "chunk_041",
+          "chunk_048"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 4589,
+        "cost_usd": 0.002247
+      },
+      "Q72": {
+        "recall_at_5": 0.25,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_037"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4187,
+        "cost_usd": 0.002181
+      },
+      "Q73": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_013",
+          "chunk_020",
+          "chunk_088"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 4065,
+        "cost_usd": 0.002222
+      },
+      "Q74": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 0.25,
+        "hits": [
+          "chunk_027"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 4348,
+        "cost_usd": 0.002193
+      },
+      "Q75": {
+        "recall_at_5": 0.4,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_010",
+          "chunk_013"
+        ],
+        "relevant_total": 5,
+        "latency_ms": 3546,
+        "cost_usd": 0.002265
+      },
+      "Q76": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 3666,
+        "cost_usd": 0.002169
+      },
+      "Q77": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 2747,
+        "cost_usd": 0.002199
+      },
+      "Q78": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1947,
+        "cost_usd": 0.002188
+      },
+      "Q79": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1749,
+        "cost_usd": 0.002177
+      },
+      "Q80": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1961,
+        "cost_usd": 0.002176
+      },
+      "Q81": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1935,
+        "cost_usd": 0.002164
+      },
+      "Q82": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 1605,
+        "cost_usd": 0.002173
+      },
+      "Q83": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 2200,
+        "cost_usd": 0.002187
+      },
+      "Q84": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 3070,
+        "cost_usd": 0.002195
+      },
+      "Q85": {
+        "recall_at_5": null,
+        "reciprocal_rank": 0.0,
+        "hits": [],
+        "relevant_total": 0,
+        "latency_ms": 2293,
+        "cost_usd": 0.002216
+      },
+      "Q86": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_028",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2146,
+        "cost_usd": 0.002166
+      },
+      "Q87": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_081"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 3457,
+        "cost_usd": 0.002193
+      },
+      "Q88": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_088",
+          "chunk_090"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 4195,
+        "cost_usd": 0.0022
+      },
+      "Q89": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_031"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2803,
+        "cost_usd": 0.002146
+      },
+      "Q90": {
+        "recall_at_5": 0.75,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_031",
+          "chunk_034",
+          "chunk_062"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 2595,
+        "cost_usd": 0.002215
+      },
+      "Q91": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_021",
+          "chunk_066"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 1934,
+        "cost_usd": 0.002159
+      },
+      "Q92": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 0.5,
+        "hits": [
+          "chunk_057",
+          "chunk_059"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 5233,
+        "cost_usd": 0.002202
+      },
+      "Q93": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_011"
+        ],
+        "relevant_total": 1,
+        "latency_ms": 4074,
+        "cost_usd": 0.002229
+      },
+      "Q94": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_001",
+          "chunk_091"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2241,
+        "cost_usd": 0.002175
+      },
+      "Q95": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_009",
+          "chunk_041"
+        ],
+        "relevant_total": 4,
+        "latency_ms": 7899,
+        "cost_usd": 0.002239
+      },
+      "Q96": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_039",
+          "chunk_040"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 5045,
+        "cost_usd": 0.002178
+      },
+      "Q97": {
+        "recall_at_5": 0.5,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_072"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 2373,
+        "cost_usd": 0.002187
+      },
+      "Q98": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_005",
+          "chunk_087"
+        ],
+        "relevant_total": 2,
+        "latency_ms": 3711,
+        "cost_usd": 0.002188
+      },
+      "Q99": {
+        "recall_at_5": 0.6666666666666666,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_057",
+          "chunk_063"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 2798,
+        "cost_usd": 0.00224
+      },
+      "Q100": {
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "hits": [
+          "chunk_002",
+          "chunk_010",
+          "chunk_014"
+        ],
+        "relevant_total": 3,
+        "latency_ms": 3556,
+        "cost_usd": 0.002232
+      }
+    },
+    "questions_scored": 100,
+    "recall_scored": 90,
+    "mean_recall_at_5": 0.7641137566137567,
+    "mrr": 0.7436666666666666,
+    "mean_latency_ms": 3344.31,
+    "mean_cost_usd": 0.0022187,
+    "total_cost_usd": 0.22187
+  }
+}

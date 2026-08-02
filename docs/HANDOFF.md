@@ -6,7 +6,25 @@
 
 ## Last block closed
 
-**Bloque 3 (parte 2) — Cohere Rerank y comparación de los cuatro pipelines** — 2026-08-02
+**Bloque 4 — Benchmark de 100 preguntas, evaluación completa y reporte de portafolio** — 2026-08-02
+
+`benchmark_extended_v2` corrido **100/100 en los cuatro pipelines** (run
+`20260802T142452__benchmark_extended_v2__e21536f`, retomado con `--resume`), puntuado con
+retrieval determinista (Recall@5/MRR contra `relevance_labels_v2.json`) y RAGAS (juez
+`gpt-4o-mini`, 7 437 llamadas, US$1,5647 en 2 sesiones), y exportado a
+`summary.json/csv/md` + 4 gráficos SVG en `docs/assets/`.
+
+**Conclusión del benchmark:** `rerank_llm` gana 4/6 métricas de calidad (Recall@5 0,785,
+MRR 0,810, faithfulness 0,890, context precision 0,850); Cohere gana answer relevancy y
+context recall y domina `multi_hop`; hybrid es la mejor relación coste/beneficio sin
+rerank; naive solo gana coste y latencia. **Ningún pipeline es universalmente superior.**
+Documentación: `docs/RAG_BENCHMARK_REPORT.md` (informe completo), `docs/RESULTS.md`
+(historia de ingeniería + benchmarks reproducibles v1/v2), `README.md` (sección
+Evaluation & Benchmark).
+
+**Presupuesto: ~US$2,10 de US$5** (US$0,352 pipelines + US$1,56 juez + ~US$0,19 previos).
+
+<details><summary>Bloque 3 (parte 2) — Cohere Rerank y comparación de los cuatro pipelines (cerrado)</summary>
 
 Workflow `08 — Query hybrid + Cohere rerank` (`nXGgOvTwYD0hdvn0`,
 `POST /webhook/query-rerank-cohere`). Modelo **`rerank-v3.5`**, verificado con una única
@@ -232,17 +250,33 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ n8n dedicado en `127.0.0.1:5681`, aislado (contenedor, volumen y puerto propios).
 - ✅ Tabla `documents` con 92 filas limpias. Sin duplicados: se hizo reset antes de la
   corrida buena.
-- ✅ **Los cuatro pipelines medidos con 8 métricas** en `docs/RESULTS.md`. Comparación
-  cerrada.
+- ✅ **Benchmark de 100 preguntas completo y puntuado** (run
+  `20260802T142452__benchmark_extended_v2__e21536f`): 4 pipelines × 100 preguntas, 0
+  fallidas; retrieval (Recall@5/MRR) y RAGAS (4 métricas, n≥94) en
+  `metrics_retrieval.json` y `metrics_ragas.json`.
+- ✅ **Reportes generados**: `summary.json`/`summary.csv`/`summary.md` en el run dir;
+  gráficos SVG sin dependencias en `docs/assets/` (generador:
+  `evaluation/exports/charts.py`).
+- ✅ **Documentación de portafolio**: `docs/RAG_BENCHMARK_REPORT.md` (informe técnico),
+  `docs/RESULTS.md` (historia + benchmarks reproducibles v1/v2), `README.md`
+  (Evaluation & Benchmark).
 - ✅ `sql/001`, `002` y `003` aplicados en Supabase por el usuario.
 - ✅ Harness de evaluación en `eval/`, con venv y credencial propias.
-- ✅ **`benchmark_extended_v2`: 100 preguntas construido y validado** (`build_v2.py` +
-  `validate_dataset.py`). Q1-Q10 idénticas a v1 por construcción; Q11-Q100 nuevas.
-  **Corrida interrumpida** el 2026-08-02 (ver fix del harness abajo): naive 100/100,
-  hybrid 100/100, rerank_llm 100/100, rerank_cohere 74/100 — falta Q75-Q100 del
-  pipeline cohere. Retomable con `--resume`.
-- ✅ Presupuesto OpenAI: **~US$0,21 gastados de US$5** (incluye las corridas de prueba
-  del fix, ~US$0,02).
+- ✅ Presupuesto OpenAI: **~US$2,10 gastados de US$5** (US$0,352 del benchmark + US$1,56
+  del juez RAGAS + ~US$0,19 previos + ~US$0,02 de pruebas).
+
+### Repetir el benchmark
+
+```powershell
+python -m evaluation.runners.pipelines --dataset benchmark_extended_v2 --pipelines all
+python -m evaluation.metrics.retrieval <run_id>
+.\evaluation\score.ps1 <run_id> --concurrency 4
+python -m evaluation.exports.report <run_id>
+python -m evaluation.exports.charts <run_id>
+```
+
+Resultados: `evaluation/reports/<run_id>/`. Para completar un run interrumpido:
+`python -m evaluation.runners.pipelines --resume <run_id> --dataset benchmark_extended_v2`.
 
 ## Nota de seguridad — credencial del harness de evaluación
 
@@ -274,17 +308,19 @@ una credencial de tipo Header Auth, y dejar la variable bloqueada.
 
 ## Siguiente paso
 
-**Retomar la corrida del benchmark extendido donde quedó.** La ejecución del
-2026-08-02 murió en rerank_cohere Q75 (ver fix abajo). Los resultados ya persisten en
-`evaluation/reports/20260802T142452__benchmark_extended_v2__e21536f/`; el comando para
-completarla es:
+**El proyecto está cerrado en su alcance actual.** El benchmark de 100 preguntas está
+corrido, puntuado, documentado y reproducible. Opcionales, en orden de valor si se
+retoma:
 
-```
-python -m evaluation.runners.pipelines --resume 20260802T142452__benchmark_extended_v2__e21536f --dataset benchmark_extended_v2
-```
-
-Solo se ejecutan los pares faltantes (rerank_cohere Q75-Q100): ~6 min y ~US$0,06, contra
-~28 min de una corrida completa. Después: scoring y `docs/RESULTS.md`.
+1. **Un juez más fuerte** (otra familia que no sea `gpt-4o-mini`) para la RAGAS: es la
+   mayor debilidad del harness — el juez genera en tres de los cuatro pipelines.
+2. **Los otros dos PDFs del corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`):
+   el 10-K pondría a prueba el chunking contra tablas financieras. Requiere re-ingesta
+   y regenerar el chunk registry (invalida las labels).
+3. **Escalar el benchmark a otro corpus** para testear la generalización del resultado
+   "GPT mejor retrieval, Cohere mejor contexto" fuera de un solo documento de 92 chunks.
+4. **Pipeline productivo** sobre la elección del benchmark (rerank_llm): servir con
+   cache de consultas y guardar el mejor candidato como endpoint de referencia.
 
 ## Fix del harness — runner congelado en rerank_cohere Q75 (2026-08-02)
 
@@ -318,12 +354,17 @@ dataset):**
    lugar de morir con traceback.
 5. **Timeout 180 s → 90 s** y mensaje por intento de reintento (un webhook muerto se
    declara en ~5 min y con ruido visible, no en silencio).
+6. **`os._exit(0)` al final de `main()`**: CPython hace flush de `sys.stdout` en el
+   shutdown, y un stdout atascado bloquearía ese flush — el run terminaría pero el
+   proceso nunca saldría. Con el exit directo, un pipe lleno solo pierde la última
+   línea de consola, nunca datos.
 
-**Validación:** corrida de 5 preguntas × 4 pipelines completada con manifest (Q4 cohere
-tardó 72 s por lentitud real de n8n y sobrevivió); resume sin `manifest.json` probado
-(Q6 preservado sin re-llamada, Q7 agregado, manifest reconstruido con provenance);
-guard de dataset probado. Los directorios de prueba se eliminaron; `e21536f` quedó
-intacto (mtime 14:56:43, 2,07 MB). Costo de las pruebas: ~US$0,02.
+**Validación:** prueba unitaria del `Console` con pipe lleno (800 KB encolados sin
+bloquear el hilo principal), camino de salida con stdout atascado (exit 0), y corrida
+real de 5 preguntas × 4 pipelines con stdout sin lector (exit 0 en 112 s, 5×4 ok con
+manifest). El run histórico `e21536f` se **retomó** con `--resume` y quedó completo
+100/100 en los cuatro pipelines (Q95 cohere necesitó un reintento por timeout de 90 s;
+0 preguntas fallidas). Costo de las pruebas del fix: ~US$0,02.
 
 Candidatos posteriores, por si se retoma, en orden de valor:
 

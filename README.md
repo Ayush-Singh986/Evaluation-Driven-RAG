@@ -1,8 +1,8 @@
 # rag-engine
 
 A RAG pipeline built to be **measured**, not demoed. Four retrieval strategies over the
-same corpus, the same embeddings and the same generator, scored on the same ten
-questions — so the only variable is retrieval.
+same corpus, the same embeddings and the same generator, scored on a 100-question
+benchmark — so the only variable is retrieval.
 
 n8n orchestrates. Supabase (Postgres + pgvector) stores. OpenAI embeds and generates.
 
@@ -22,21 +22,48 @@ pipelines.
 
 | Metric | Naive | Hybrid | + GPT-4o-mini | + Cohere |
 | ------ | ----- | ------ | ------------- | -------- |
-| Recall@5 | 0.430 | 0.488 | **0.704** | 0.615 |
-| MRR | 0.817 | 0.800 | **1.000** | 0.950 |
-| Faithfulness | 0.806 | 0.886 | **0.946** | 0.919 |
-| Answer relevancy | 0.823 | 0.814 | 0.821 | **0.825** |
-| Context precision | 0.884 | 0.968 | 0.936 | **0.989** |
-| Context recall | 0.870 | 0.980 | 0.935 | **1.000** |
-| Latency | 3 676 ms | **3 324 ms** | 6 496 ms | 5 286 ms |
-| Cost / query | **US$0.000250** | US$0.000269 | US$0.000930 | US$0.002272 |
+| Recall@5 | 0.590 | 0.658 | **0.785** | 0.764 |
+| MRR | 0.597 | 0.668 | **0.810** | 0.744 |
+| Faithfulness | 0.833 | 0.872 | **0.890** | 0.875 |
+| Answer relevancy | 0.645 | 0.677 | 0.693 | **0.713** |
+| Context precision | 0.730 | 0.760 | **0.850** | 0.846 |
+| Context recall | 0.848 | 0.912 | 0.936 | **0.944** |
+| Latency (ms) | **2 243** | 3 094 | 5 340 | 3 344 |
+| Cost / query | **US$0.000206** | US$0.000218 | US$0.000878 | US$0.002219 |
 
-The headline is not that reranking wins. It is that **answer relevancy never moved** —
-0.823 to 0.825 across a 4× spread in retrieval quality and a 9× spread in cost. Better
-retrieval bought grounding, not correctness.
+The headline is not that reranking wins. It is that **no pipeline is uniformly
+superior** — the LLM reranker wins 4 of 6 quality metrics, Cohere wins answer
+relevancy and context recall (and dominates multi-hop questions), hybrid is the best
+value without reranking, and naive only wins on cost and latency.
 
-Results, method and the failures found along the way: **[`docs/RESULTS.md`](docs/RESULTS.md)**.
-Current state and next step: **[`docs/HANDOFF.md`](docs/HANDOFF.md)**.
+## Evaluation & Benchmark
+
+The project is built to be **measured, not demoed**. Two versioned benchmarks, fully
+reproducible from the repository:
+
+- **v1 — 10 questions**: first measurement of the four pipelines, hand-marked ground
+  truth. Runs `20260802T133911__benchmark_v1__0fe0aed` and
+  `20260802T134357__benchmark_v1__b2f8321`.
+- **v2 — 100 questions** (`benchmark_extended_v2`): 7 question categories
+  (single-chunk, multi-chunk, multi-hop, table lookup, adversarial, ambiguous,
+  negative), 3 difficulty levels. Run
+  `20260802T142452__benchmark_extended_v2__e21536f`.
+
+**Pipelines evaluated**: the four in the table above — naive vector search, hybrid
+vector + full-text (RRF), hybrid + LLM rerank (`gpt-4o-mini`), hybrid + Cohere rerank
+(`rerank-v3.5`). Same embeddings, same generator, same prompt: retrieval is the only
+variable.
+
+**Main results (100 questions)**: `rerank_llm` is the best default (best human-scored
+retrieval and grounding, middle cost); Cohere is a specialist in multi-hop composition
+and context completeness at 2.5× the cost; hybrid is the cheapest real improvement;
+naive is the cheapest thing that works. Answer relevancy barely moves across a 10×
+cost spread — **better retrieval buys grounding, not correctness**.
+
+- Full technical report: **[`docs/RAG_BENCHMARK_REPORT.md`](docs/RAG_BENCHMARK_REPORT.md)**
+- Engineering history and how to reproduce: **[`docs/RESULTS.md`](docs/RESULTS.md)**
+- Charts: `docs/assets/*.svg` (dependency-free, regenerable via
+  `python -m evaluation.exports.charts <run_id>`)
 
 ## Layout
 
@@ -47,7 +74,7 @@ Current state and next step: **[`docs/HANDOFF.md`](docs/HANDOFF.md)**.
 | `sql/` | Statements to run in Supabase, numbered, in application order |
 | `workflows/` | Exported n8n workflow JSON, so the pipeline is reviewable |
 | `eval/` | Python evaluation harness — its own venv and its own credential |
-| `docs/` | `RESULTS.md` (the measurements) and `HANDOFF.md` (state) |
+| `docs/` | `RAG_BENCHMARK_REPORT.md` (full report), `RESULTS.md` (history + reproducible benchmarks), `HANDOFF.md` (state), `assets/` (charts) |
 
 ## Workflows
 
