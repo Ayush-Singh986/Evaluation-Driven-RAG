@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "dataset": "benchmark_v1",
+  "chunk_registry_sha256": "9d21a170d9fd5b95e8f8f13f816211b7e5621da7dc67564fada32ee369f2591b",
+  "provenance": "Built by reading the 92 indexed chunks themselves (workflow 07 — Dump chunks), not the PDF and not outside knowledge. Reference answers paraphrase or quote only text present in the corpus. Relevant chunk ids were marked by hand: a chunk is relevant if it contains text a correct answer must draw on. Where a question is answerable from several places — a body section, an appendix, and the glossary — every such chunk is marked, so recall is not penalised for finding a different correct source. This is a hand-built evaluation set for a portfolio project, not an authoritative benchmark, and the judgement of relevance is the author's.",
+  "labels": {
+    "Q1": {
+      "relevant_chunks": [
+        "chunk_020",
+        "chunk_021",
+        "chunk_023",
+        "chunk_024",
+        "chunk_025",
+        "chunk_027",
+        "chunk_089"
+      ]
+    },
+    "Q2": {
+      "relevant_chunks": [
+        "chunk_035",
+        "chunk_081",
+        "chunk_090"
+      ]
+    },
+    "Q3": {
+      "relevant_chunks": [
+        "chunk_014",
+        "chunk_029",
+        "chunk_030",
+        "chunk_088",
+        "chunk_089",
+        "chunk_090"
+      ]
+    },
+    "Q4": {
+      "relevant_chunks": [
+        "chunk_013",
+        "chunk_020",
+        "chunk_027",
+        "chunk_028",
+        "chunk_088",
+        "chunk_090"
+      ]
+    },
+    "Q5": {
+      "relevant_chunks": [
+        "chunk_015",
+        "chunk_038",
+        "chunk_039",
+        "chunk_040",
+        "chunk_056",
+        "chunk_089"
+      ]
+    },
+    "Q6": {
+      "relevant_chunks": [
+        "chunk_083",
+        "chunk_084",
+        "chunk_085",
+        "chunk_086",
+        "chunk_087"
+      ]
+    },
+    "Q7": {
+      "relevant_chunks": [
+        "chunk_024",
+        "chunk_057",
+        "chunk_058",
+        "chunk_076",
+        "chunk_077"
+      ]
+    },
+    "Q8": {
+      "relevant_chunks": [
+        "chunk_031",
+        "chunk_032",
+        "chunk_033",
+        "chunk_034"
+      ]
+    },
+    "Q9": {
+      "relevant_chunks": [
+        "chunk_011",
+        "chunk_021",
+        "chunk_052",
+        "chunk_053",
+        "chunk_054",
+        "chunk_064",
+        "chunk_065",
+        "chunk_066"
+      ]
+    },
+    "Q10": {
+      "relevant_chunks": [
+        "chunk_003",
+        "chunk_009",
+        "chunk_017",
+        "chunk_018",
+        "chunk_050"
+      ]
+    }
+  }
+}

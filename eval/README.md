@@ -1,4 +1,9 @@
-# Evaluation harness
+# Evaluation harness — FROZEN
+
+> Superseded by [`evaluation/`](../evaluation/README.md). This directory produced every
+> number in `docs/RESULTS.md` and is kept unchanged so those results stay reproducible by
+> the code that made them. Do not modify it; add new work to `evaluation/`.
+
 
 Measures the retrieval strategies against each other on a fixed question set. Its own
 virtualenv, its own credential, no contact with the n8n container beyond calling the

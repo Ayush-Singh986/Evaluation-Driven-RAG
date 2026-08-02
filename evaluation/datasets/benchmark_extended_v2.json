@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "benchmark_extended_v2",
+  "description": "Target set of 100 questions over the same corpus. Skeleton only — not authored, not run. benchmark_v1's ten questions carry over unchanged as Q1-Q10; new questions start at Q11.",
+  "corpus": "NIST.CSWP.29.pdf — NIST Cybersecurity Framework 2.0",
+  "status": "empty",
+  "question_count": 0,
+  "authoring_targets": {
+    "note": "Gaps in benchmark_v1 that v2 exists to close. These are targets, not quotas — a question that has to be contorted to fill a cell is worse than an uneven distribution.",
+    "difficulty": {
+      "easy": "~30 — v1 has ZERO easy questions, so nothing published so far says anything about how these pipelines behave on single-chunk lookups. This is the largest gap.",
+      "medium": "~45",
+      "hard": "~25"
+    },
+    "categories": {
+      "factual": "single-fact lookup",
+      "structural": "how the framework is organised",
+      "table": "answer lives in Appendix A or B tables",
+      "multi-section": "answer spans distant sections",
+      "multi-hop": "requires chaining one retrieved fact into another",
+      "scope": "audience, applicability, relationship to other frameworks",
+      "negative": "NOT in v1 — questions the corpus cannot answer. Without these, nothing measures whether a pipeline hallucinates rather than declining."
+    }
+  },
+  "questions": []
+}

@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "corpus": "NIST.CSWP.29.pdf",
+  "chunk_count": 92,
+  "content_sha256": "9d21a170d9fd5b95e8f8f13f816211b7e5621da7dc67564fada32ee369f2591b",
+  "note": "Generated from the vector store by evaluation/runners/registry.py. chunk_id is assigned by ascending row id. Regenerating after a re-ingestion invalidates every relevance label that refers to a chunk_id.",
+  "chunks": [
+    {
+      "chunk_id": "chunk_001",
+      "row_id": 375,
+      "line_from": 1,
+      "line_to": 5,
+      "chars": 195
+    },
+    {
+      "chunk_id": "chunk_002",
+      "row_id": 376,
+      "line_from": 7,
+      "line_to": 23,
+      "chars": 932
+    },
+    {
+      "chunk_id": "chunk_003",
+      "row_id": 377,
+      "line_from": 22,
+      "line_to": 34,
+      "chars": 989
+    },
+    {
+      "chunk_id": "chunk_004",
+      "row_id": 378,
+      "line_from": 34,
+      "line_to": 40,
+      "chars": 484
+    },
+    {
+      "chunk_id": "chunk_005",
+      "row_id": 379,
+      "line_from": 42,
+      "line_to": 50,
+      "chars": 501
+    },
+    {
+      "chunk_id": "chunk_006",
+      "row_id": 380,
+      "line_from": 52,
+      "line_to": 61,
+      "chars": 888
+    },
+    {
+      "chunk_id": "chunk_007",
+      "row_id": 381,
+      "line_from": 61,
+      "line_to": 68,
+      "chars": 984
+    },
+    {
+      "chunk_id": "chunk_008",
+      "row_id": 382,
+      "line_from": 68,
+      "line_to": 70,
+      "chars": 368
+    },
+    {
+      "chunk_id": "chunk_009",
+      "row_id": 383,
+      "line_from": 72,
+      "line_to": 85,
+      "chars": 920
+    },
+    {
+      "chunk_id": "chunk_010",
+      "row_id": 384,
+      "line_from": 84,
+      "line_to": 94,
+      "chars": 912
+    },
+    {
+      "chunk_id": "chunk_011",
+      "row_id": 385,
+      "line_from": 94,
+      "line_to": 104,
+      "chars": 968
+    },
+    {
+      "chunk_id": "chunk_012",
+      "row_id": 386,
+      "line_from": 104,
+      "line_to": 113,
+      "chars": 870
+    },
+    {
+      "chunk_id": "chunk_013",
+      "row_id": 387,
+      "line_from": 115,
+      "line_to": 129,
+      "chars": 938
+    },
+    {
+      "chunk_id": "chunk_014",
+      "row_id": 388,
+      "line_from": 128,
+      "line_to": 140,
+      "chars": 932
+    },
+    {
+      "chunk_id": "chunk_015",
+      "row_id": 389,
+      "line_from": 139,
+      "line_to": 150,
+      "chars": 924
+    },
+    {
+      "chunk_id": "chunk_016",
+      "row_id": 390,
+      "line_from": 150,
+      "line_to": 153,
+      "chars": 247
+    },
+    {
+      "chunk_id": "chunk_017",
+      "row_id": 391,
+      "line_from": 155,
+      "line_to": 168,
+      "chars": 999
+    },
+    {
+      "chunk_id": "chunk_018",
+      "row_id": 392,
+      "line_from": 168,
+      "line_to": 180,
+      "chars": 990
+    },
+    {
+      "chunk_id": "chunk_019",
+      "row_id": 393,
+      "line_from": 179,
+      "line_to": 187,
+      "chars": 561
+    },
+    {
+      "chunk_id": "chunk_020",
+      "row_id": 394,
+      "line_from": 189,
+      "line_to": 203,
+      "chars": 984
+    },
+    {
+      "chunk_id": "chunk_021",
+      "row_id": 395,
+      "line_from": 202,
+      "line_to": 215,
+      "chars": 950
+    },
+    {
+      "chunk_id": "chunk_022",
+      "row_id": 396,
+      "line_from": 215,
+      "line_to": 218,
+      "chars": 347
+    },
+    {
+      "chunk_id": "chunk_023",
+      "row_id": 397,
+      "line_from": 220,
+      "line_to": 234,
+      "chars": 922
+    },
+    {
+      "chunk_id": "chunk_024",
+      "row_id": 398,
+      "line_from": 233,
+      "line_to": 248,
+      "chars": 968
+    },
+    {
+      "chunk_id": "chunk_025",
+      "row_id": 399,
+      "line_from": 248,
+      "line_to": 261,
+      "chars": 965
+    },
+    {
+      "chunk_id": "chunk_026",
+      "row_id": 400,
+      "line_from": 261,
+      "line_to": 265,
+      "chars": 370
+    },
+    {
+      "chunk_id": "chunk_027",
+      "row_id": 401,
+      "line_from": 267,
+      "line_to": 281,
+      "chars": 967
+    },
+    {
+      "chunk_id": "chunk_028",
+      "row_id": 402,
+      "line_from": 281,
+      "line_to": 287,
+      "chars": 538
+    },
+    {
+      "chunk_id": "chunk_029",
+      "row_id": 403,
+      "line_from": 289,
+      "line_to": 305,
+      "chars": 945
+    },
+    {
+      "chunk_id": "chunk_030",
+      "row_id": 404,
+      "line_from": 304,
+      "line_to": 316,
+      "chars": 956
+    },
+    {
+      "chunk_id": "chunk_031",
+      "row_id": 405,
+      "line_from": 315,
+      "line_to": 318,
+      "chars": 249
+    },
+    {
+      "chunk_id": "chunk_032",
+      "row_id": 406,
+      "line_from": 320,
+      "line_to": 334,
+      "chars": 1000
+    },
+    {
+      "chunk_id": "chunk_033",
+      "row_id": 407,
+      "line_from": 333,
+      "line_to": 345,
+      "chars": 956
+    },
+    {
+      "chunk_id": "chunk_034",
+      "row_id": 408,
+      "line_from": 344,
+      "line_to": 356,
+      "chars": 940
+    },
+    {
+      "chunk_id": "chunk_035",
+      "row_id": 409,
+      "line_from": 356,
+      "line_to": 361,
+      "chars": 567
+    },
+    {
+      "chunk_id": "chunk_036",
+      "row_id": 410,
+      "line_from": 363,
+      "line_to": 378,
+      "chars": 929
+    },
+    {
+      "chunk_id": "chunk_037",
+      "row_id": 411,
+      "line_from": 378,
+      "line_to": 380,
+      "chars": 248
+    },
+    {
+      "chunk_id": "chunk_038",
+      "row_id": 412,
+      "line_from": 382,
+      "line_to": 396,
+      "chars": 998
+    },
+    {
+      "chunk_id": "chunk_039",
+      "row_id": 413,
+      "line_from": 396,
+      "line_to": 406,
+      "chars": 951
+    },
+    {
+      "chunk_id": "chunk_040",
+      "row_id": 414,
+      "line_from": 406,
+      "line_to": 415,
+      "chars": 893
+    },
+    {
+      "chunk_id": "chunk_041",
+      "row_id": 415,
+      "line_from": 417,
+      "line_to": 430,
+      "chars": 966
+    },
+    {
+      "chunk_id": "chunk_042",
+      "row_id": 416,
+      "line_from": 430,
+      "line_to": 440,
+      "chars": 951
+    },
+    {
+      "chunk_id": "chunk_043",
+      "row_id": 417,
+      "line_from": 440,
+      "line_to": 444,
+      "chars": 401
+    },
+    {
+      "chunk_id": "chunk_044",
+      "row_id": 418,
+      "line_from": 446,
+      "line_to": 460,
+      "chars": 993
+    },
+    {
+      "chunk_id": "chunk_045",
+      "row_id": 419,
+      "line_from": 458,
+      "line_to": 470,
+      "chars": 935
+    },
+    {
+      "chunk_id": "chunk_046",
+      "row_id": 420,
+      "line_from": 469,
+      "line_to": 479,
+      "chars": 918
+    },
+    {
+      "chunk_id": "chunk_047",
+      "row_id": 421,
+      "line_from": 479,
+      "line_to": 489,
+      "chars": 987
+    },
+    {
+      "chunk_id": "chunk_048",
+      "row_id": 422,
+      "line_from": 491,
+      "line_to": 504,
+      "chars": 928
+    },
+    {
+      "chunk_id": "chunk_049",
+      "row_id": 423,
+      "line_from": 503,
+      "line_to": 516,
+      "chars": 953
+    },
+    {
+      "chunk_id": "chunk_050",
+      "row_id": 424,
+      "line_from": 516,
+      "line_to": 528,
+      "chars": 891
+    },
+    {
+      "chunk_id": "chunk_051",
+      "row_id": 425,
+      "line_from": 530,
+      "line_to": 543,
+      "chars": 946
+    },
+    {
+      "chunk_id": "chunk_052",
+      "row_id": 426,
+      "line_from": 543,
+      "line_to": 555,
+      "chars": 962
+    },
+    {
+      "chunk_id": "chunk_053",
+      "row_id": 427,
+      "line_from": 555,
+      "line_to": 563,
+      "chars": 737
+    },
+    {
+      "chunk_id": "chunk_054",
+      "row_id": 428,
+      "line_from": 565,
+      "line_to": 579,
+      "chars": 995
+    },
+    {
+      "chunk_id": "chunk_055",
+      "row_id": 429,
+      "line_from": 579,
+      "line_to": 581,
+      "chars": 169
+    },
+    {
+      "chunk_id": "chunk_056",
+      "row_id": 430,
+      "line_from": 583,
+      "line_to": 596,
+      "chars": 948
+    },
+    {
+      "chunk_id": "chunk_057",
+      "row_id": 431,
+      "line_from": 596,
+      "line_to": 620,
+      "chars": 989
+    },
+    {
+      "chunk_id": "chunk_058",
+      "row_id": 432,
+      "line_from": 617,
+      "line_to": 621,
+      "chars": 191
+    },
+    {
+      "chunk_id": "chunk_059",
+      "row_id": 433,
+      "line_from": 623,
+      "line_to": 637,
+      "chars": 974
+    },
+    {
+      "chunk_id": "chunk_060",
+      "row_id": 434,
+      "line_from": 637,
+      "line_to": 651,
+      "chars": 922
+    },
+    {
+      "chunk_id": "chunk_061",
+      "row_id": 435,
+      "line_from": 649,
+      "line_to": 657,
+      "chars": 594
+    },
+    {
+      "chunk_id": "chunk_062",
+      "row_id": 436,
+      "line_from": 659,
+      "line_to": 673,
+      "chars": 910
+    },
+    {
+      "chunk_id": "chunk_063",
+      "row_id": 437,
+      "line_from": 672,
+      "line_to": 685,
+      "chars": 972
+    },
+    {
+      "chunk_id": "chunk_064",
+      "row_id": 438,
+      "line_from": 684,
+      "line_to": 696,
+      "chars": 930
+    },
+    {
+      "chunk_id": "chunk_065",
+      "row_id": 439,
+      "line_from": 698,
+      "line_to": 713,
+      "chars": 972
+    },
+    {
+      "chunk_id": "chunk_066",
+      "row_id": 440,
+      "line_from": 712,
+      "line_to": 725,
+      "chars": 994
+    },
+    {
+      "chunk_id": "chunk_067",
+      "row_id": 441,
+      "line_from": 724,
+      "line_to": 736,
+      "chars": 734
+    },
+    {
+      "chunk_id": "chunk_068",
+      "row_id": 442,
+      "line_from": 738,
+      "line_to": 755,
+      "chars": 978
+    },
+    {
+      "chunk_id": "chunk_069",
+      "row_id": 443,
+      "line_from": 754,
+      "line_to": 768,
+      "chars": 965
+    },
+    {
+      "chunk_id": "chunk_070",
+      "row_id": 444,
+      "line_from": 768,
+      "line_to": 775,
+      "chars": 483
+    },
+    {
+      "chunk_id": "chunk_071",
+      "row_id": 445,
+      "line_from": 777,
+      "line_to": 793,
+      "chars": 931
+    },
+    {
+      "chunk_id": "chunk_072",
+      "row_id": 446,
+      "line_from": 791,
+      "line_to": 805,
+      "chars": 968
+    },
+    {
+      "chunk_id": "chunk_073",
+      "row_id": 447,
+      "line_from": 804,
+      "line_to": 818,
+      "chars": 857
+    },
+    {
+      "chunk_id": "chunk_074",
+      "row_id": 448,
+      "line_from": 820,
+      "line_to": 837,
+      "chars": 956
+    },
+    {
+      "chunk_id": "chunk_075",
+      "row_id": 449,
+      "line_from": 835,
+      "line_to": 853,
+      "chars": 950
+    },
+    {
+      "chunk_id": "chunk_076",
+      "row_id": 450,
+      "line_from": 855,
+      "line_to": 874,
+      "chars": 983
+    },
+    {
+      "chunk_id": "chunk_077",
+      "row_id": 451,
+      "line_from": 873,
+      "line_to": 891,
+      "chars": 993
+    },
+    {
+      "chunk_id": "chunk_078",
+      "row_id": 452,
+      "line_from": 891,
+      "line_to": 894,
+      "chars": 300
+    },
+    {
+      "chunk_id": "chunk_079",
+      "row_id": 453,
+      "line_from": 896,
+      "line_to": 912,
+      "chars": 921
+    },
+    {
+      "chunk_id": "chunk_080",
+      "row_id": 454,
+      "line_from": 910,
+      "line_to": 914,
+      "chars": 245
+    },
+    {
+      "chunk_id": "chunk_081",
+      "row_id": 455,
+      "line_from": 916,
+      "line_to": 940,
+      "chars": 979
+    },
+    {
+      "chunk_id": "chunk_082",
+      "row_id": 456,
+      "line_from": 938,
+      "line_to": 964,
+      "chars": 988
+    },
+    {
+      "chunk_id": "chunk_083",
+      "row_id": 457,
+      "line_from": 962,
+      "line_to": 987,
+      "chars": 990
+    },
+    {
+      "chunk_id": "chunk_084",
+      "row_id": 458,
+      "line_from": 985,
+      "line_to": 997,
+      "chars": 618
+    },
+    {
+      "chunk_id": "chunk_085",
+      "row_id": 459,
+      "line_from": 999,
+      "line_to": 1023,
+      "chars": 980
+    },
+    {
+      "chunk_id": "chunk_086",
+      "row_id": 460,
+      "line_from": 1020,
+      "line_to": 1046,
+      "chars": 997
+    },
+    {
+      "chunk_id": "chunk_087",
+      "row_id": 461,
+      "line_from": 1045,
+      "line_to": 1057,
+      "chars": 636
+    },
+    {
+      "chunk_id": "chunk_088",
+      "row_id": 462,
+      "line_from": 1059,
+      "line_to": 1073,
+      "chars": 911
+    },
+    {
+      "chunk_id": "chunk_089",
+      "row_id": 463,
+      "line_from": 1072,
+      "line_to": 1088,
+      "chars": 960
+    },
+    {
+      "chunk_id": "chunk_090",
+      "row_id": 464,
+      "line_from": 1085,
+      "line_to": 1096,
+      "chars": 698
+    },
+    {
+      "chunk_id": "chunk_091",
+      "row_id": 465,
+      "line_from": 1098,
+      "line_to": 1114,
+      "chars": 996
+    },
+    {
+      "chunk_id": "chunk_092",
+      "row_id": 466,
+      "line_from": 1111,
+      "line_to": 1117,
+      "chars": 342
+    }
+  ]
+}
