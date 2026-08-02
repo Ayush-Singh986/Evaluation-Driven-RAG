@@ -1,0 +1,159 @@
+{
+  "name": "08 — Query hybrid + Cohere rerank (rerank-v3.5)",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "query-rerank-cohere",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a8000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-880, 0],
+      "webhookId": "b8000000-0000-4000-8000-000000000001",
+      "notes": "POST { \"question\": \"...\" }. Same contract as 03, 04 and 06."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/embeddings",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'text-embedding-3-small', input: $json.body.question }) }}",
+        "options": {}
+      },
+      "id": "a8000000-0000-4000-8000-000000000002",
+      "name": "Embed Question",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-660, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/rpc/match_documents_hybrid",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query_text: $('Webhook').first().json.body.question, query_embedding: JSON.stringify($json.data[0].embedding), match_count: 20, candidate_count: 30 }) }}",
+        "options": {}
+      },
+      "id": "a8000000-0000-4000-8000-000000000003",
+      "name": "Retrieve — hybrid RRF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-440, 0],
+      "credentials": {
+        "supabaseApi": {
+          "id": "KtfSvpb7VV1O78ym",
+          "name": "Supabase account"
+        }
+      },
+      "notes": "Byte-identical parameters to workflow 06 — match_count 20, candidate_count 30. The candidate set Cohere scores has to be the same one gpt-4o-mini scored, or the comparison measures two things at once."
+    },
+    {
+      "parameters": {
+        "jsCode": "const question = $('Webhook').first().json.body.question;\nconst rows = $input.all().flatMap((i) => (Array.isArray(i.json) ? i.json : [i.json]));\n\n// Identical shape to workflow 06's candidate list, so the two rerankers see the same\n// passages in the same order. Cohere addresses documents by array index rather than by\n// a printed ordinal, so no listing string is built here.\nconst candidates = rows.map((r, i) => ({\n  ord: i + 1,\n  id: r.id,\n  similarity: r.similarity,\n  textRank: r.text_rank,\n  vectorPos: r.vector_pos,\n  textPos: r.text_pos,\n  rrfScore: r.rrf_score,\n  source: r.metadata?.source ?? null,\n  lines: r.metadata?.loc?.lines ?? null,\n  content: r.content ?? '',\n}));\n\nreturn [{ json: { question, candidates, documents: candidates.map((c) => c.content) } }];"
+      },
+      "id": "a8000000-0000-4000-8000-000000000004",
+      "name": "Build Candidates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.com/v2/rerank",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.COHERE_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'rerank-v3.5', query: $json.question, documents: $json.documents, top_n: 5 }) }}",
+        "options": {}
+      },
+      "id": "a8000000-0000-4000-8000-000000000005",
+      "name": "Rerank — Cohere rerank-v3.5",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [0, 0],
+      "notes": "Direct HTTP, not n8n's native Cohere Reranker node. That node is an ai_reranker sub-node bound to a Vector Store node; using it would mean retrieving through the vector store and abandoning the hybrid RRF this pipeline is built on. A cross-encoder scores each (query, passage) pair jointly, so unlike the LLM reranker there is no candidate ordering to bias — top_n is applied server-side."
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst prep = $('Build Candidates').first().json;\nconst candidates = prep.candidates;\n\n// Cohere returns results already sorted by relevance, addressing candidates by their\n// position in the documents array. Guard the index anyway: an out-of-range value would\n// otherwise put `undefined` into the context.\nconst ranked = (res.results ?? [])\n  .filter((r) => candidates[r.index] !== undefined)\n  .map((r) => ({ ...candidates[r.index], rerankScore: r.relevance_score }));\n\nconst fallback = ranked.length === 0;\nconst chosen = fallback ? candidates : ranked;\nconst top = chosen.slice(0, 5).map((c, i) => ({ ...c, rank: i + 1 }));\n\nconst context = top\n  .map((h) => `[${h.rank}] (${h.source}${h.lines ? `, lines ${h.lines.from}-${h.lines.to}` : ''})\\n${h.content}`)\n  .join('\\n\\n');\n\n// Byte-identical to workflows 03, 04 and 06.\nconst system = 'You answer strictly from the provided excerpts of the NIST Cybersecurity Framework 2.0. Cite the excerpt you used as [n] after each claim. If the excerpts do not contain the answer, say so plainly instead of guessing.';\nconst user = `Question: ${prep.question}\\n\\nExcerpts:\\n${context}`;\n\nreturn [{ json: {\n  question: prep.question,\n  top,\n  system,\n  user,\n  rerankFallback: fallback,\n  searchUnits: res.meta?.billed_units?.search_units ?? null,\n} }];"
+      },
+      "id": "a8000000-0000-4000-8000-000000000006",
+      "name": "Apply Ranking",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', temperature: 0, messages: [ { role: 'system', content: $json.system }, { role: 'user', content: $json.user } ] }) }}",
+        "options": {}
+      },
+      "id": "a8000000-0000-4000-8000-000000000007",
+      "name": "Generate — gpt-4o-mini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0],
+      "credentials": {
+        "openAiApi": {
+          "id": "pQjgo9EZwa4lCG3E",
+          "name": "OpenAI account"
+        }
+      },
+      "notes": "Unchanged from workflows 04 and 06. Only the reranker differs."
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst prep = $('Apply Ranking').first().json;\nconst genUsage = res.usage ?? {};\nconst embedUsage = $('Embed Question').first().json.usage ?? {};\n// USD per 1M tokens: gpt-4o-mini in/out, text-embedding-3-small.\nconst IN = 0.15, OUT = 0.60, EMBED = 0.02;\n// Cohere Rerank list price: USD 2.00 per 1000 search units. Billed at zero on a trial\n// key, so it is reported separately — a comparison that shows the rerank as free would\n// be misleading about what this pipeline costs in production.\nconst COHERE_PER_UNIT = 2.0 / 1000;\nconst genCost = ((genUsage.prompt_tokens ?? 0) / 1e6) * IN + ((genUsage.completion_tokens ?? 0) / 1e6) * OUT;\nconst embedCost = ((embedUsage.total_tokens ?? 0) / 1e6) * EMBED;\nconst rerankCost = (prep.searchUnits ?? 0) * COHERE_PER_UNIT;\n\nreturn [{ json: {\n  strategy: 'hybrid-rerank-cohere',\n  rerankModel: 'rerank-v3.5',\n  question: prep.question,\n  answer: res.choices?.[0]?.message?.content ?? null,\n  rerankFallback: prep.rerankFallback,\n  retrieved: prep.top.map((h) => ({\n    rank: h.rank,\n    rerankScore: h.rerankScore,\n    rrfPos: h.ord,\n    vectorPos: h.vectorPos,\n    textPos: h.textPos,\n    similarity: h.similarity,\n    source: h.source,\n    lines: h.lines,\n    preview: h.content.slice(0, 220),\n  })),\n  usage: { embedding: embedUsage, generation: genUsage, cohereSearchUnits: prep.searchUnits },\n  costUsd: {\n    embedding: Number(embedCost.toFixed(6)),\n    rerank: Number(rerankCost.toFixed(6)),\n    generation: Number(genCost.toFixed(6)),\n    total: Number((embedCost + rerankCost + genCost).toFixed(6)),\n  },\n} }];"
+      },
+      "id": "a8000000-0000-4000-8000-000000000008",
+      "name": "Format Answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0],
+      "notes": "Same output shape as workflow 06 so eval/run_pipelines.py needs no special case."
+    }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Embed Question", "type": "main", "index": 0 }]] },
+    "Embed Question": { "main": [[{ "node": "Retrieve — hybrid RRF", "type": "main", "index": 0 }]] },
+    "Retrieve — hybrid RRF": { "main": [[{ "node": "Build Candidates", "type": "main", "index": 0 }]] },
+    "Build Candidates": { "main": [[{ "node": "Rerank — Cohere rerank-v3.5", "type": "main", "index": 0 }]] },
+    "Rerank — Cohere rerank-v3.5": { "main": [[{ "node": "Apply Ranking", "type": "main", "index": 0 }]] },
+    "Apply Ranking": { "main": [[{ "node": "Generate — gpt-4o-mini", "type": "main", "index": 0 }]] },
+    "Generate — gpt-4o-mini": { "main": [[{ "node": "Format Answer", "type": "main", "index": 0 }]] }
+  }
+}

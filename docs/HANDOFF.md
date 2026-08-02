@@ -6,7 +6,58 @@
 
 ## Last block closed
 
-**Bloque 3 (parte 1) — Rerank con gpt-4o-mini + evaluación medida** — 2026-08-02
+**Bloque 3 (parte 2) — Cohere Rerank y comparación de los cuatro pipelines** — 2026-08-02
+
+Workflow `08 — Query hybrid + Cohere rerank` (`nXGgOvTwYD0hdvn0`,
+`POST /webhook/query-rerank-cohere`). Modelo **`rerank-v3.5`**, verificado con una única
+llamada antes de construir nada. **HTTP directo a `api.cohere.com/v2/rerank`**, no el nodo
+nativo de n8n: ese nodo es un sub-nodo `ai_reranker` que se ata al Vector Store node, y
+usarlo implicaba volver al retrieval vectorial puro y abandonar el híbrido. Los 20
+candidatos que ve Cohere son byte a byte los mismos que vio `gpt-4o-mini`.
+
+| Métrica | Naive | Hybrid | + GPT-4o-mini | + Cohere |
+| --- | --- | --- | --- | --- |
+| Recall@5 | 0,430 | 0,488 | **0,704** | 0,615 |
+| MRR | 0,817 | 0,800 | **1,000** | 0,950 |
+| Faithfulness (n=8 común) | 0,806 | 0,886 | **0,946** | 0,919 |
+| Answer relevancy | 0,823 | 0,814 | 0,821 | **0,825** |
+| Context precision | 0,884 | 0,968 | 0,936 | **0,989** |
+| Context recall | 0,870 | 0,980 | 0,935 | **1,000** |
+| Latencia | 3.676 ms | **3.324 ms** | 6.496 ms | 5.286 ms |
+| Costo/consulta | **US$0,000250** | US$0,000269 | US$0,000930 | US$0,002272 |
+
+**Los tres casos abiertos, resueltos:**
+
+1. **El glosario de la Q2: Cohere lo empeoró.** Del puesto 3 al **2** (0,934 contra 0,939
+   del chunk correcto). Ese chunk *sí* define "CSF Tier" y nombra los cuatro, así que un
+   cross-encoder de relevancia no se equivoca del todo — pero no hay forma de decirle
+   "castigá entradas de glosario". Perder la instrucción es el costo de un reranker API.
+2. **El chunk de GOVERN de la Q1: lo mantiene**, en el puesto 5 (GPT lo puso en el 3).
+   Aun así el Recall@5 de la Q1 es mejor con Cohere (0,43 vs 0,29).
+3. **Recall@5/MRR y RAGAS ahora apuntan en direcciones opuestas.** GPT gana las dos
+   métricas de retrieval medidas contra juicios humanos; Cohere gana las dos de contexto
+   juzgadas por LLM, con context recall **1,000**. No se contradicen: Recall@5 cuenta
+   chunks marcados a mano, context recall pregunta si la respuesta de referencia está
+   sustentada. Cohere devuelve menos chunks marcados pero más densos. En la Q6 saca 0,40
+   de Recall@5 contra 1,00 de GPT y aun así 1,00 de context recall.
+
+**Ninguno es uniformemente mejor.** GPT encuentra los chunks que un humano señalaría;
+Cohere arma el contexto que sustenta la respuesta. Y Cohere es **más rápido** (5.286 vs
+6.496 ms) pese al salto de red: un pase de cross-encoder cuesta menos que generar una
+lista puntuada.
+
+**Rate limit encontrado:** el trial key de Cohere permite 10 llamadas/minuto. La primera
+corrida murió en la Q9 y Q10 con HTTP 500. `eval/run_pipelines.py` ahora throttlea este
+pipeline a una pregunta cada 8 s, **entre** llamadas y nunca dentro de la ventana medida.
+
+**Costo total de la evaluación: US$0,1834** (juez US$0,1281 en 520 llamadas; corridas de
+pipeline US$0,0553, incluidas las 8 preguntas de la corrida descartada). Cohere: 13 search
+units, facturadas a cero por ser trial; el costo/consulta las contabiliza a precio de
+lista (US$2,00 / 1000 unidades) para no mentir sobre lo que cuesta en producción.
+
+**Presupuesto: ~US$0,19 de US$5.**
+
+<details><summary>Bloque 3 parte 1 — Rerank con gpt-4o-mini (cerrado)</summary>
 
 Workflow `06 — Query hybrid + LLM rerank` (`TyNhLESJYL884v9x`,
 `POST /webhook/query-rerank-llm`): 20 candidatos del híbrido, puntuados en una sola
@@ -49,6 +100,8 @@ cambió lo que el generador dijo, solo cuán fundamentado estaba.
 faithfulness falló por `IncompleteOutputException` en 4 de 30 pares (Q8 en los tres, Q10
 en el reranker), por lo que la media se reporta sobre las 8 preguntas comunes; 10
 preguntas es poco; el chunk de glosario de la Q2 **sigue** en el puesto 3 tras el rerank.
+
+</details>
 
 <details><summary>Bloque 2 — Búsqueda híbrida (cerrado)</summary>
 
@@ -179,11 +232,11 @@ conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
 - ✅ n8n dedicado en `127.0.0.1:5681`, aislado (contenedor, volumen y puerto propios).
 - ✅ Tabla `documents` con 92 filas limpias. Sin duplicados: se hizo reset antes de la
   corrida buena.
-- ✅ Tres pipelines medidos con 8 métricas en `docs/RESULTS.md`.
+- ✅ **Los cuatro pipelines medidos con 8 métricas** en `docs/RESULTS.md`. Comparación
+  cerrada.
 - ✅ `sql/001`, `002` y `003` aplicados en Supabase por el usuario.
 - ✅ Harness de evaluación en `eval/`, con venv y credencial propias.
-- ✅ Presupuesto OpenAI: **~US$0,12 gastados de US$5**.
-- ⏳ Sin el cross-encoder de Cohere todavía.
+- ✅ Presupuesto OpenAI: **~US$0,19 gastados de US$5**.
 
 ## Nota de seguridad — credencial del harness de evaluación
 
@@ -215,22 +268,23 @@ una credencial de tipo Header Auth, y dejar la variable bloqueada.
 
 ## Siguiente paso
 
-**Bloque 3 (parte 2) — Cohere Rerank.** Falta el cuarto pipeline: mismos 20 candidatos
-del híbrido, puntuados por el cross-encoder alojado en vez de por `gpt-4o-mini`.
+**La comparación de los cuatro pipelines está cerrada.** No hay un bloque siguiente
+definido; el entregable que motivaba el proyecto — una comparación medida, no un demo —
+existe y está documentado.
 
-**Bloqueado a propósito: espera la API key de Cohere**, que crea el usuario. El agente no
-construye esta parte hasta tenerla. Free tier de 1000 llamadas/mes — 10 llamadas para la
-evaluación completa, sin polling.
+Candidatos, por si se retoma, en orden de valor:
 
-Cuando llegue: workflow `08 — Query hybrid + Cohere rerank` en
-`POST /webhook/query-rerank-cohere` (el nombre ya está registrado en
-`eval/run_pipelines.py` como `rerank_cohere`), correr
-`python eval\run_pipelines.py rerank_cohere` y `.\eval\run_eval.ps1 rerank_cohere`, y
-añadir la columna a la tabla de `docs/RESULTS.md`.
-
-**La vara que sigue abierta:** hundir el chunk de glosario (líneas 1085-1096) del puesto 3
-en la Q2, que el rerank con `gpt-4o-mini` no logró — le da 6/10 pese a la instrucción
-explícita de castigar entradas de glosario.
+1. **Un juez más fuerte.** Es la mayor debilidad del harness: `gpt-4o-mini` califica su
+   propia salida. Repetir la evaluación con un juez de otra familia cambiaría la confianza
+   en faithfulness más que cualquier mejora al retrieval.
+2. **Un caso de prueba mejor que el glosario de la Q2.** Ningún reranker lo hundió, y
+   probablemente porque el chunk *sí* es parcialmente relevante. Hace falta un pasaje
+   léxicamente cercano y factualmente inútil para que la prueba discrimine.
+3. **Más preguntas.** Diez es poco: las diferencias chicas de la tabla no son
+   interpretables.
+4. **Los otros dos PDFs del corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`), que
+   siguen sin procesar. El 10-K en particular pondría a prueba el chunking contra tablas
+   financieras, muy distinto de prosa normativa.
 
 La vara está fijada: el reranker tiene que hundir el chunk de glosario del puesto 3 en la
 Q2 y devolver los dos chunks de GOVERN al top 5 en la Q1.

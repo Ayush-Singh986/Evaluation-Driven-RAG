@@ -23,6 +23,12 @@ PIPELINES = {
     "rerank_cohere": f"{BASE}/query-rerank-cohere",
 }
 
+# Seconds to wait between questions, per pipeline. A Cohere trial key allows 10 API
+# calls per minute; ten questions back to back exhausts it and the last few come back
+# as HTTP 500 from n8n. The pause happens between calls, never inside the measured
+# window, so latency stays comparable with the unthrottled pipelines.
+THROTTLE_S = {"rerank_cohere": 8.0}
+
 
 def call(url: str, payload: dict, timeout: int = 180):
     body = json.dumps(payload).encode("utf-8")
@@ -68,8 +74,11 @@ def main(names):
 
     for name in names:
         url = PIPELINES[name]
+        throttle = THROTTLE_S.get(name, 0.0)
         runs.setdefault(name, {})
-        for q in gt["questions"]:
+        for i, q in enumerate(gt["questions"]):
+            if throttle and i:
+                time.sleep(throttle)
             try:
                 data, ms = call(url, {"question": q["question"]})
             except Exception as exc:  # noqa: BLE001 — one bad question must not lose the rest

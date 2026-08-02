@@ -43,6 +43,11 @@ services:
       # Supabase project URL, e.g. https://abcdefghijkl.supabase.co (no trailing slash).
       # Public identifier, not a secret — the service key stays in the n8n credential.
       - SUPABASE_URL=${SUPABASE_URL}
+      # Cohere Rerank. Passed as an environment variable rather than an n8n credential
+      # because the call goes through HTTP Request: n8n's Cohere credential only binds
+      # to the native Cohere nodes, and the native reranker is a vector-store sub-node
+      # that cannot see this pipeline's hybrid RRF candidates.
+      - COHERE_API_KEY=${COHERE_API_KEY}
     volumes:
       - rag-n8n-data:/home/node/.n8n
       # The source PDFs, read-only: n8n must never be able to alter the corpus.
