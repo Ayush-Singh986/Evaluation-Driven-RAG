@@ -246,6 +246,4 @@ Full framework documentation: [`evaluation/README.md`](evaluation/README.md).
   single-user local instance, never on a shared or client one — see the security note in
   `docs/HANDOFF.md`.
 
-## License
 
-[MIT](LICENSE)
