@@ -1,116 +1,115 @@
-# Informe técnico — Benchmark RAG de 100 preguntas
+# Technical Report — 100-Question RAG Benchmark
 
-> Cuatro estrategias de retrieval sobre el mismo corpus, los mismos embeddings y el
-> mismo generador, medidas con 100 preguntas. El objetivo no fue demostrar que un
-> pipeline gana: fue **medir dónde gana cada uno y a qué precio**.
+> Four retrieval strategies on the same corpus, using the same embeddings and
+> generator, measured with 100 questions. The goal was not to prove that one
+> pipeline wins, but to **measure where each one wins and at what cost**.
 
 Run: `20260802T142452__benchmark_extended_v2__e21536f` · Dataset:
 `benchmark_extended_v2` · Corpus: `NIST.CSWP.29.pdf` (NIST Cybersecurity Framework 2.0)
 
 ---
 
-## 1. Resumen ejecutivo
+## 1. Executive summary
 
-- **`rerank_llm` (gpt-4o-mini como reranker) es el pipeline globalmente superior**:
-  gana 4 de 6 métricas de calidad (Recall@5 0.785, MRR 0.810, Faithfulness 0.890,
+- **`rerank_llm` (`gpt-4o-mini` as the reranker) is the best overall pipeline**:
+  it wins 4 of 6 quality metrics (Recall@5 0.785, MRR 0.810, Faithfulness 0.890,
   Context precision 0.850).
-- **Cohere gana 2 métricas** — Answer relevancy (0.713) y Context recall (0.944) — y
-  domina la categoría `multi_hop`, donde supera a GPT en retrieval y en todo el bloque
-  de contexto. Es 2.5× más caro por consulta que el reranker LLM.
-- **Hybrid tiene la mejor relación coste/beneficio sin reranking**: Recall@5 0.658 a
-  solo +6 % de coste sobre el baseline.
-- **Naive solo gana en coste (US$0.000206/consulta) y latencia (2 243 ms)** — el
-  pipeline más barato y rápido, y el peor en calidad.
-- **Ningún pipeline es universalmente superior.** El resultado central del benchmark
-  es que retrieval de mayor calidad compra fundamentación, no corrección: Answer
-  relevancy apenas se mueve (0.645 → 0.713) contra una diferencia de 10× en coste
-  entre el pipeline más barato y el más caro.
-- Coste total del benchmark: **US$0.352 en pipelines** + **US$1.565 del juez RAGAS**
-  (7 437 llamadas). Presupuesto consumido del proyecto: ~US$2.10 de US$5.
+- **Cohere wins 2 metrics** — Answer relevancy (0.713) and Context recall (0.944) —
+  and dominates the `multi_hop` category, outperforming GPT in retrieval and across
+  the entire context block. It costs 2.5× more per query than the LLM reranker.
+- **Hybrid offers the best cost/benefit ratio without reranking**: Recall@5 0.658 at
+  only +6% cost over the baseline.
+- **Naive only wins on cost (US$0.000206/query) and latency (2 243 ms)** — it is the
+  cheapest and fastest pipeline, and the weakest in quality.
+- **No pipeline is universally superior.** The benchmark's central finding is that
+  higher-quality retrieval buys grounding, not correctness: Answer relevancy barely
+  changes (0.645 → 0.713), despite a 10× cost difference between the cheapest and
+  most expensive pipeline.
+- Total benchmark cost: **US$0.352 for the pipelines** + **US$1.565 for the RAGAS
+  judge** (7 437 calls). Project budget used: ~US$2.10 of US$5.
 
-## 2. Arquitectura evaluada
+## 2. Evaluated architecture
 
-| Pipeline | Retrieval | Coste/query | Latencia media |
+| Pipeline | Retrieval | Cost/query | Average latency |
 | --- | --- | --- | --- |
-| **Naive** | Similitud coseno pura (`match_documents`) | US$0.000206 | 2 243 ms |
-| **Hybrid** | Vectorial + full-text de Postgres, fusionados por Reciprocal Rank Fusion | US$0.000218 | 3 094 ms |
-| **+ GPT-4o-mini rerank** | 20 candidatos híbridos puntuados listwise por `gpt-4o-mini`, top-5 | US$0.000878 | 5 340 ms |
-| **+ Cohere rerank** | Los mismos 20 candidatos, puntuados por `rerank-v3.5` | US$0.002219 | 3 344 ms |
+| **Naive** | Pure cosine similarity (`match_documents`) | US$0.000206 | 2 243 ms |
+| **Hybrid** | Vector + Postgres full-text, fused using Reciprocal Rank Fusion | US$0.000218 | 3 094 ms |
+| **+ GPT-4o-mini rerank** | 20 hybrid candidates scored listwise by `gpt-4o-mini`, top-5 | US$0.000878 | 5 340 ms |
+| **+ Cohere rerank** | The same 20 candidates, scored by `rerank-v3.5` | US$0.002219 | 3 344 ms |
 
-Constantes en los cuatro pipelines: embeddings `text-embedding-3-small` (1536
-dimensiones), generador `gpt-4o-mini` (temperatura 0), top-5 de contexto, prompt
-**byte-idéntico**. La única variable es el retrieval.
+Constants across all four pipelines: `text-embedding-3-small` embeddings (1536
+dimensions), `gpt-4o-mini` generator (temperature 0), top-5 context, and a
+**byte-identical** prompt. Retrieval is the only variable.
 
-Orquestación: n8n (instancia dedicada en `127.0.0.1:5681`). Almacenamiento: Supabase
-(Postgres + pgvector, 92 chunks de ~1000 caracteres con solape de 150). Workflows
-exportados en `workflows/` (03–08).
+Orchestration: n8n (dedicated instance at `127.0.0.1:5681`). Storage: Supabase
+(Postgres + pgvector, 92 chunks of ~1000 characters with 150-character overlap).
+Workflows exported to `workflows/` (03–08).
 
-## 3. Metodología del benchmark
+## 3. Benchmark methodology
 
-- **Corridas versionadas**: cada ejecución genera su propio `run_id` y directorio bajo
-  `evaluation/reports/`, con `manifest.json` que fija dataset, labels, huella del
-  corpus, commit de git y costos. Nada se sobrescribe.
-- **Retrieval determinista y gratuito**: Recall@5 y MRR se computan contra juicios
-  humanos de relevancia (`relevance_labels_v2.json`, 100 preguntas etiquetadas a mano),
-  sin LLM.
-- **RAGAS con `gpt-4o-mini` como juez** (el mismo modelo que genera): faithfulness,
-  answer relevancy, context precision y context recall, con contabilidad exacta de
-  tokens y coste del juez por sesión.
-- **Robustez**: los pipelines son resumibles (`--resume` rellena solo pares faltantes);
-  el juez se re-ejecuta en modo *refill* (solo pares incompletos) para sobrevivir
-  límites de tasa; cada resultado se persiste atómicamente antes de imprimir.
-- Coste controlado: presupuesto US$5 con límite duro; solo se procesó
-  `NIST.CSWP.29.pdf`.
+- **Versioned runs**: each run creates its own `run_id` and directory under
+  `evaluation/reports/`, with a `manifest.json` that records the dataset, labels,
+  corpus fingerprint, Git commit, and costs. Nothing is overwritten.
+- **Deterministic, free retrieval metrics**: Recall@5 and MRR are computed against
+  human relevance judgments (`relevance_labels_v2.json`, 100 manually labeled
+  questions), with no LLM.
+- **RAGAS with `gpt-4o-mini` as the judge** (the same model used for generation):
+  faithfulness, answer relevancy, context precision, and context recall, with exact
+  token accounting and per-session judge costs.
+- **Robustness**: pipelines can be resumed (`--resume` fills only missing pairs);
+  the judge is rerun in *refill* mode (incomplete pairs only) to handle rate limits;
+  each result is persisted atomically before it is printed.
+- Controlled cost: US$5 budget with a hard limit; only
+  `NIST.CSWP.29.pdf` was processed.
 
-Reproducción completa en la sección 13.
+See section 13 for full reproduction instructions.
 
-## 4. Dataset de 100 preguntas
+## 4. 100-question dataset
 
-`benchmark_extended_v2` (Q1–Q100). Las 10 primeras son idénticas al benchmark v1 por
-construcción (comparabilidad directa); las 90 restantes son nuevas, generadas por
-`evaluation/build_v2.py` y validadas por `evaluation/validate_dataset.py`.
+`benchmark_extended_v2` (Q1–Q100). The first 10 are identical to benchmark v1 by
+design (for direct comparison); the remaining 90 are new, generated by
+`evaluation/build_v2.py` and validated by `evaluation/validate_dataset.py`.
 
-Distribución de dificultad: **24 fáciles, 47 medias, 29 difíciles**.
+Difficulty distribution: **24 easy, 47 medium, 29 hard**.
 
-## 5. Categorías evaluadas
+## 5. Evaluated categories
 
-| Categoría | n | Qué mide |
+| Category | n | What it measures |
 | --- | --- | --- |
-| `factual_single_chunk` | 15 | La respuesta está en un único chunk |
-| `multi_chunk` | 20 | La respuesta exige combinar varios chunks del mismo bloque |
-| `multi_hop` | 15 | La respuesta exige encadenar información de secciones distintas |
-| `table_lookup` | 15 | La respuesta está en tablas (Apéndice B del CSF) |
-| `adversarial_retrieval` | 15 | Pasajes léxicamente cercanos pero factualmente irrelevantes |
-| `ambiguous` | 10 | Preguntas con interpretaciones múltiples |
-| `negative` | 10 | Ningún chunk del corpus responde la pregunta (debe devolverse "no hay") |
+| `factual_single_chunk` | 15 | The answer is in a single chunk |
+| `multi_chunk` | 20 | The answer requires combining multiple chunks from the same section |
+| `multi_hop` | 15 | The answer requires linking information from different sections |
+| `table_lookup` | 15 | The answer is in tables (CSF Appendix B) |
+| `adversarial_retrieval` | 15 | Passages that are lexically similar but factually irrelevant |
+| `ambiguous` | 10 | Questions with multiple interpretations |
+| `negative` | 10 | No chunk in the corpus answers the question (the system should respond "no information") |
 
-## 6. Métricas utilizadas
+## 6. Metrics used
 
-**Deterministas (retrieval, contra juicios humanos):**
-- **Recall@5** — fracción de chunks relevantes en el top-5. Sin tope artificial: con
-  más de 5 relevantes el techo es menor a 1 por construcción; compara pipelines, no
-  preguntas. Indefinido en `negative` (conjunto relevante vacío) y excluido del
-  promedio.
-- **MRR** — inversa del rango del primer chunk relevante; 0 si ninguno se recuperó.
+**Deterministic (retrieval, against human judgments):**
+- **Recall@5** — fraction of relevant chunks in the top 5. No artificial cap: when
+  there are more than 5 relevant chunks, the maximum is below 1 by definition; it
+  compares pipelines, not questions. Undefined for `negative` (empty relevant set)
+  and excluded from the average.
+- **MRR** — reciprocal rank of the first relevant chunk; 0 if none was retrieved.
 
-**Juzgadas por LLM (RAGAS, `gpt-4o-mini`):**
-- **Faithfulness** — cuánto de la respuesta se sustenta en el contexto recuperado.
-- **Answer relevancy** — cuánto responde la pregunta la respuesta (ignora el contexto).
-- **Context precision** — si el contexto recuperado es el que la respuesta de referencia
-  necesitaba.
-- **Context recall** — si la respuesta de referencia está cubierta por el contexto.
+**LLM-judged (RAGAS, `gpt-4o-mini`):**
+- **Faithfulness** — how much of the answer is supported by the retrieved context.
+- **Answer relevancy** — how well the answer addresses the question (ignores context).
+- **Context precision** — whether the retrieved context is what the reference answer
+  needed.
+- **Context recall** — whether the context covers the reference answer.
 
-**Operativas:**
-- **Latencia** — tiempo total de la consulta, medido en el cliente. En Cohere incluye
-  el salto de red al cross-encoder; la pausa anti-rate-limit (8 s) se aplica *entre*
-  llamadas, nunca dentro de la ventana medida.
-- **Coste por consulta** — tokens de OpenAI + unidades de búsqueda de Cohere a precio
-  de lista (el trial de Cohere factura cero; reportarlo como gratis mentiría sobre el
-  coste de producción).
+**Operational:**
+- **Latency** — total query time, measured on the client. For Cohere, this includes
+  the network round trip to the cross-encoder; the anti-rate-limit pause (8 s) is
+  applied *between* calls, never within the measured window.
+- **Cost per query** — OpenAI tokens + Cohere search units at list price (the Cohere
+  trial is billed at zero; reporting it as free would misrepresent production cost).
 
-## 7. Comparación de los cuatro pipelines — tabla completa
+## 7. Comparison of the four pipelines — complete table
 
-| Métrica | Naive | Hybrid | + GPT-4o-mini | + Cohere |
+| Metric | Naive | Hybrid | + GPT-4o-mini | + Cohere |
 | --- | --- | --- | --- | --- |
 | **Recall@5** | 0.590 | 0.658 | **0.785** | 0.764 |
 | **MRR** | 0.597 | 0.668 | **0.810** | 0.744 |
@@ -118,37 +117,37 @@ Distribución de dificultad: **24 fáciles, 47 medias, 29 difíciles**.
 | **Answer relevancy** | 0.645 | 0.677 | 0.693 | **0.713** |
 | **Context precision** | 0.730 | 0.760 | **0.850** | 0.846 |
 | **Context recall** | 0.848 | 0.912 | 0.936 | **0.944** |
-| **Latencia (ms)** | **2 243** | 3 094 | 5 340 | 3 344 |
-| **Coste / consulta** | **US$0.000206** | US$0.000218 | US$0.000878 | US$0.002219 |
-| Coste total (100 preguntas) | US$0.0206 | US$0.0218 | US$0.0878 | US$0.2219 |
+| **Latency (ms)** | **2 243** | 3 094 | 5 340 | 3 344 |
+| **Cost / query** | **US$0.000206** | US$0.000218 | US$0.000878 | US$0.002219 |
+| Total cost (100 questions) | US$0.0206 | US$0.0218 | US$0.0878 | US$0.2219 |
 
-RAGAS se promedia sobre las preguntas puntuadas en los cuatro pipelines
-(faithfulness n=94; las demás n=100). El juez falló 10 evaluaciones
-(`IncompleteOutputException`), todas en faithfulness, concentradas en respuestas de
-referencia largas (Q8, Q71, Q75, Q67, Q10, Q30).
+RAGAS is averaged over the questions scored across all four pipelines
+(faithfulness n=94; all others n=100). The judge failed 10 evaluations
+(`IncompleteOutputException`), all for faithfulness, concentrated in long reference
+answers (Q8, Q71, Q75, Q67, Q10, Q30).
 
 ![Recall@5 y MRR por pipeline](assets/recall_mrr.svg)
 
-## 8. Análisis de ganadores
+## 8. Analysis of winners
 
-| Métrica | Ganador | Segundo | Lectura |
+| Metric | Winner | Runner-up | Interpretation |
 | --- | --- | --- | --- |
-| Recall@5 | LLM rerank (0.785) | Cohere (0.764) | GPT encuentra mejor los chunks que un humano señalaría |
-| MRR | LLM rerank (0.810) | Hybrid (0.668) | El chunk relevante llega antes con GPT; la ventaja sobre Cohere es +0.066 |
-| Faithfulness | LLM rerank (0.890) | Cohere (0.875) | El contexto de GPT fundamenta respuestas más fieles |
-| Answer relevancy | Cohere (0.713) | LLM (0.693) | Respuestas más pertinentes; la métrica más plana del cuadro |
-| Context precision | LLM rerank (0.850) | Cohere (0.846) | Empate técnico: 0.004 de diferencia |
-| Context recall | Cohere (0.944) | LLM (0.936) | El contexto de Cohere cubre más de la respuesta de referencia |
-| Latencia | Naive (2 243 ms) | Hybrid (3 094 ms) | Cohere es 1.6× más rápido que GPT pese al salto de red |
-| Coste | Naive (US$0.000206) | Hybrid (US$0.000218) | Rerank LLM 4.3×, Cohere 10.8× el baseline |
+| Recall@5 | LLM rerank (0.785) | Cohere (0.764) | GPT finds more of the chunks a human would identify |
+| MRR | LLM rerank (0.810) | Hybrid (0.668) | GPT ranks the relevant chunk higher; its advantage over Cohere is +0.066 |
+| Faithfulness | LLM rerank (0.890) | Cohere (0.875) | GPT's context grounds answers more faithfully |
+| Answer relevancy | Cohere (0.713) | LLM (0.693) | More relevant answers; the flattest metric in the table |
+| Context precision | LLM rerank (0.850) | Cohere (0.846) | Statistical tie: a 0.004 difference |
+| Context recall | Cohere (0.944) | LLM (0.936) | Cohere's context covers more of the reference answer |
+| Latency | Naive (2 243 ms) | Hybrid (3 094 ms) | Cohere is 1.6× faster than GPT despite the network round trip |
+| Cost | Naive (US$0.000206) | Hybrid (US$0.000218) | LLM rerank costs 4.3× and Cohere 10.8× the baseline |
 
-**El reranker LLM es el pipeline a elegir por defecto**: gana las dos métricas de
-retrieval humano con margen sólido y las dos métricas de fundamentación clave, al
-tercio del coste de Cohere.
+**The LLM reranker is the default pipeline to choose**: it wins both human-judged
+retrieval metrics by a solid margin and both key grounding metrics, at one-third of
+Cohere's cost.
 
-## 9. Casos donde GPT gana
+## 9. Cases where GPT wins
 
-| Categoría | Métrica | GPT | Cohere |
+| Category | Metric | GPT | Cohere |
 | --- | --- | --- | --- |
 | `adversarial_retrieval` | Recall@5 | **0.844** | 0.772 |
 | `adversarial_retrieval` | Faithfulness | **0.946** | 0.918 |
@@ -163,14 +162,15 @@ tercio del coste de Cohere.
 | `table_lookup` | MRR | **0.800** | 0.680 |
 | `table_lookup` | Context recall | **0.950** | 0.883 |
 
-Patrón: **GPT es superior donde el reto es discriminar** (adversarial), **ordenar**
-(multi_chunk, donde Cohere cae a MRR 0.696) y **extraer de tablas**. La categoría
-`factual_single_chunk` es empate técnico en casi todo: los cuatro pipelines recuperan
-el chunk correcto casi siempre (Recall@5 0.933–0.967).
+Pattern: **GPT performs better when the challenge is distinguishing relevant content**
+(adversarial), **ranking** (`multi_chunk`, where Cohere drops to MRR 0.696), and
+**extracting information from tables**. The `factual_single_chunk` category is a
+near-tie in almost every metric: all four pipelines retrieve the correct chunk
+almost every time (Recall@5 0.933–0.967).
 
-## 10. Casos donde Cohere gana
+## 10. Cases where Cohere wins
 
-| Categoría | Métrica | Cohere | GPT |
+| Category | Metric | Cohere | GPT |
 | --- | --- | --- | --- |
 | `multi_hop` | Recall@5 | **0.719** | 0.603 |
 | `multi_hop` | MRR | **0.867** | 0.822 |
@@ -183,48 +183,48 @@ el chunk correcto casi siempre (Recall@5 0.933–0.967).
 | Global | Answer relevancy | **0.713** | 0.693 |
 | Global | Context recall | **0.944** | 0.936 |
 
-Patrón: **Cohere gana donde la relevancia es de composición** — `multi_hop`, que exige
-encadenar pasajes de secciones distintas. El cross-encoder (relevancia puntual entre
-pregunta y pasaje) capta mejor la utilidad de un pasaje *para la respuesta* que la
-puntuación listwise de `gpt-4o-mini`. Cohere además produce el contexto más denso
-(context recall global 0.944, y 1.000 en `factual_single_chunk` y en `negative` por
-trivialidad del juicio — ver limitaciones).
+Pattern: **Cohere wins when relevance depends on composition** — `multi_hop`, which
+requires linking passages from different sections. The cross-encoder (pointwise
+relevance between question and passage) captures a passage's usefulness *for the
+answer* better than `gpt-4o-mini`'s listwise scoring. Cohere also produces the densest
+context (global context recall 0.944, and 1.000 for `factual_single_chunk` and
+`negative` because the judgment is trivial — see limitations).
 
-![Recall@5 por categoría](assets/by_category.svg)
+![Recall@5 by category](assets/by_category.svg)
 
-## 11. Análisis coste/calidad
+## 11. Cost/quality analysis
 
-![Calidad vs coste](assets/quality_vs_cost.svg) ![Latencia vs calidad](assets/latency_vs_quality.svg)
+![Quality vs cost](assets/quality_vs_cost.svg) ![Latency vs quality](assets/latency_vs_quality.svg)
 
-- **Naive** es 10.8× más barato que Cohere y 4.3× que el reranker LLM. Su calidad es
-  la peor, pero sus respuestas aquí rara vez fueron incorrectas — solo menos
-  fundamentadas.
-- **Hybrid** es la compra más racional sin reranking: +0.068 de Recall@5 sobre naive
-  por +6 % de coste y +38 % de latencia. Mejora casi gratis.
-- **El reranker LLM es el mejor punto calidad/coste**: 4× el coste de hybrid para
-  +0.127 de Recall@5, +0.142 de MRR, +0.118 de context precision. La primera fila
-  garantizada del MRR es lo que se paga.
-- **Cohere es la opción cara y especializada**: 10× el coste de hybrid para ganar
-  solo answer relevancy (+0.020) y context recall (+0.008) sobre GPT, pero con
-  ventaja real en `multi_hop` y 1.6× menos latencia que el reranker LLM.
-- **La relación calidad/coste no es lineal y el "mejor" depende del caso de uso**:
-  citas auditables → reranker LLM; respuestas completas con latencia acotada →
-  Cohere; presupuesto ajustado → hybrid.
+- **Naive** is 10.8× cheaper than Cohere and 4.3× cheaper than the LLM reranker. Its
+  quality is the lowest, but its answers here were rarely incorrect — just less
+  grounded.
+- **Hybrid** is the most rational choice without reranking: +0.068 Recall@5 over
+  Naive for +6% cost and +38% latency. Almost-free improvement.
+- **The LLM reranker offers the best quality/cost trade-off**: 4× Hybrid's cost for
+  +0.127 Recall@5, +0.142 MRR, and +0.118 context precision. A reliably top-ranked
+  result is what you pay for.
+- **Cohere is the expensive, specialized option**: 10× Hybrid's cost to improve only
+  Answer relevancy (+0.020) and Context recall (+0.008) over GPT, but with a real
+  advantage in `multi_hop` and 1.6× lower latency than the LLM reranker.
+- **The quality/cost relationship is not linear, and the "best" choice depends on the
+  use case**: auditable citations → LLM reranker; complete answers with bounded
+  latency → Cohere; tight budget → Hybrid.
 
-### Dificultad
+### Difficulty
 
-| Dificultad | Naive | Hybrid | + GPT-4o-mini | + Cohere |
+| Difficulty | Naive | Hybrid | + GPT-4o-mini | + Cohere |
 | --- | --- | --- | --- | --- |
-| Fácil (n=24) | 0.925 | 0.925 | **0.975** | 0.925 |
-| Media (n=47) | 0.508 | 0.564 | **0.720** | 0.721 |
-| Difícil (n=29) | 0.474 | 0.607 | **0.746** | 0.714 |
+| Easy (n=24) | 0.925 | 0.925 | **0.975** | 0.925 |
+| Medium (n=47) | 0.508 | 0.564 | **0.720** | 0.721 |
+| Hard (n=29) | 0.474 | 0.607 | **0.746** | 0.714 |
 
-Todos los pipelines degradan con la dificultad; la ventaja de los rerankers crece con
-ella (fácil +0.05, difícil +0.27 sobre naive).
+All pipelines degrade as difficulty increases; the rerankers' advantage grows with
+difficulty (easy +0.05, hard +0.27 over Naive).
 
-### Cambio respecto al benchmark v1 (10 preguntas)
+### Change from benchmark v1 (10 questions)
 
-| Métrica | Naive (v1→v2) | Hybrid (v1→v2) | LLM (v1→v2) | Cohere (v1→v2) |
+| Metric | Naive (v1→v2) | Hybrid (v1→v2) | LLM (v1→v2) | Cohere (v1→v2) |
 | --- | --- | --- | --- | --- |
 | Recall@5 | .430→.590 | .488→.658 | .704→.785 | .615→.764 |
 | MRR | .817→.597 | .800→.668 | 1.000→.810 | .950→.744 |
@@ -233,71 +233,70 @@ ella (fácil +0.05, difícil +0.27 sobre naive).
 | Context precision | .884→.730 | .968→.760 | .936→.850 | .989→.846 |
 | Context recall | .870→.848 | .980→.912 | .935→.936 | 1.000→.944 |
 
-Lectura: los valores absolutos bajan porque 100 preguntas son más duras que 10 (el
-MRR de v1 era en parte suerte de set pequeño). El **orden de ganadores se mantiene en
-retrieval** (GPT > Cohere > hybrid > naive). Pero el patrón de v1 "GPT mejor
-retrieval, Cohere mejor contexto" **se diluye**: Cohere conserva context recall y
-answer relevancy, y **pierde context precision** (0.989 → 0.846), que ahora gana GPT.
-La brecha de Recall@5 entre rerankers se acorta (v1: +0.089; v2: +0.021).
+Interpretation: absolute values are lower because 100 questions are harder than 10
+(v1's MRR was partly due to the luck of a small set). The **retrieval winner ranking
+remains the same** (GPT > Cohere > Hybrid > Naive). But v1's pattern of "GPT has
+better retrieval, Cohere has better context" **has weakened**: Cohere retains Context
+recall and Answer relevancy, but **loses Context precision** (0.989 → 0.846), which
+GPT now wins. The Recall@5 gap between rerankers narrows (v1: +0.089; v2: +0.021).
 
-## 12. Limitaciones
+## 12. Limitations
 
-- **Juez LLM**. `gpt-4o-mini` califica respuestas que el mismo modelo generó en tres
-  de los cuatro pipelines: un juez indulgente. Faithfulness es un piso contra el
-  desvarío evidente, no un veredicto independiente. Un juez de otra familia cambiaría
-  la confianza en las métricas RAGAS más que cualquier mejora al retrieval.
-- **Preguntas `negative` (10)**. Ningún pipeline sabe devolver "no hay": todos
-  devuelven 5 chunks (MRR 0.000 en los cuatro) y el context precision se hunde
-  (~0.09–0.14), que es lo correcto. El context recall alto (~0.9–1.0) en esta
-  categoría es un **artefacto del juez**: la respuesta de referencia ("no existe
-  información") se considera cubierta trivialmente. Recall@5 es indefinido aquí y se
-  excluye del promedio (n=90).
-- **Tamaño del benchmark**. 100 preguntas sobre **un solo documento de 92 chunks**.
-  Las brechas grandes (Recall@5, MRR, coste) son confiables; diferencias de ~0.01–0.02
-  (context precision GPT vs Cohere) no lo son. El resultado no debe generalizarse a
-  otros corpus ni dominios.
-- **Variabilidad RAGAS**. El juez falló 10 evaluaciones de faithfulness (salida
-  truncada, respuestas de referencia largas) → n=94 en lugar de 100. La media de
-  "todas las preguntas" de cada pipeline difiere hasta 0.006 de la común, y el reporte
-  usa la común para comparar honestamente.
-- **Juicios de relevancia subjetivos**. Las etiquetas de chunks relevantes son de una
-  sola persona; la categoría `ambiguous` tiene la varianza más alta entre pipelines.
-- **Cohere bajo trial key** (10 llamadas/minuto): throttled a 1 consulta cada 8 s. La
-  latencia medida no incluye la pausa, pero una clave de producción puede comportarse
-  distinto bajo carga.
-- **El reranker LLM no es determinista** entre ejecuciones (temperatura del rerank):
-  los valores de v1 y v2 no son exactamente comparables entre sí por esta razón.
+- **LLM judge**. `gpt-4o-mini` scores answers generated by the same model in three
+  of the four pipelines: a lenient judge. Faithfulness is a floor against obvious
+  hallucination, not an independent verdict. A judge from another model family would
+  change confidence in the RAGAS metrics more than any retrieval improvement.
+- **`negative` questions (10)**. No pipeline knows how to respond "no information":
+  all return 5 chunks (MRR 0.000 for all four), and context precision drops sharply
+  (~0.09–0.14), as it should. The high context recall (~0.9–1.0) in this category is
+  a **judge artifact**: the reference answer ("no information exists") is considered
+  trivially covered. Recall@5 is undefined here and excluded from the average (n=90).
+- **Benchmark size**. 100 questions about **a single document with 92 chunks**.
+  Large gaps (Recall@5, MRR, cost) are reliable; differences of ~0.01–0.02
+  (GPT vs Cohere context precision) are not. The result should not be generalized to
+  other corpora or domains.
+- **RAGAS variability**. The judge failed 10 faithfulness evaluations (truncated
+  output, long reference answers) → n=94 instead of 100. Each pipeline's mean over
+  "all questions" differs by up to 0.006 from the common mean, and the report uses
+  the common mean for an honest comparison.
+- **Subjective relevance judgments**. Relevant-chunk labels came from one person;
+  the `ambiguous` category has the highest variance across pipelines.
+- **Cohere under a trial key** (10 calls/minute): throttled to 1 query every 8 s. The
+  measured latency excludes the pause, but a production key may behave differently
+  under load.
+- **The LLM reranker is not deterministic** across runs (reranking temperature):
+  v1 and v2 values are not exactly comparable for this reason.
 
-## 13. Reproducción
+## 13. Reproduction
 
 ```powershell
-# 1) Correr los 4 pipelines sobre las 100 preguntas (o reanudar un run existente)
+# 1) Run the 4 pipelines on the 100 questions (or resume an existing run)
 python -m evaluation.runners.pipelines --dataset benchmark_extended_v2 --pipelines all
-#    o, para completar un run interrumpido:
+#    or, to complete an interrupted run:
 #    python -m evaluation.runners.pipelines --resume <run_id> --dataset benchmark_extended_v2
 
-# 2) Métricas deterministas de retrieval (Recall@5, MRR)
+# 2) Deterministic retrieval metrics (Recall@5, MRR)
 python -m evaluation.metrics.retrieval <run_id>
 
-# 3) Métricas RAGAS (juez gpt-4o-mini; refill de pares incompletos)
+# 3) RAGAS metrics (gpt-4o-mini judge; refill incomplete pairs)
 .\evaluation\score.ps1 <run_id> --concurrency 4
 
-# 4) Reportes (summary.json / summary.csv / summary.md)
+# 4) Reports (summary.json / summary.csv / summary.md)
 python -m evaluation.exports.report <run_id>
 
-# 5) Gráficos (SVG sin dependencias)
+# 5) Charts (dependency-free SVG)
 python -m evaluation.exports.charts <run_id>
 ```
 
-Resultados del run de este informe: `evaluation/reports/20260802T142452__benchmark_extended_v2__e21536f/`.
+Results for this report's run: `evaluation/reports/20260802T142452__benchmark_extended_v2__e21536f/`.
 
-## 14. Conclusión
+## 14. Conclusion
 
-No hay pipeline universalmente superior, y el benchmark lo demuestra con números, no
-con anécdotas. El reranker LLM es la mejor elección por defecto (mejor retrieval
-humano, mejor fundamentación, coste medio); Cohere es una herramienta especializada
-en composición multi-paso y completitud de contexto a un precio 2.5× mayor; hybrid es
-la mejora casi gratis; naive es lo más barato que funciona. **La lección más honesta
-del benchmark es que una mejor recuperación compra respuestas mejor fundamentadas,
-no respuestas más correctas** — y que decidir un pipeline es decidir qué se está
-comprando.
+No pipeline is universally superior, and the benchmark demonstrates this with
+numbers, not anecdotes. The LLM reranker is the best default choice (better
+human-judged retrieval, better grounding, moderate cost); Cohere is a specialized
+tool for multi-step composition and context completeness at 2.5× the price; Hybrid
+is the nearly free improvement; Naive is the cheapest option that works. **The most
+honest lesson from the benchmark is that better retrieval buys better-grounded
+answers, not more correct answers** — and choosing a pipeline means choosing what
+you are buying.
