@@ -4,189 +4,196 @@
 
 ---
 
-## Last block closed
+## Last block completed
 
-**Bloque 4 — Benchmark de 100 preguntas, evaluación completa y reporte de portafolio** — 2026-08-02
+**Block 4 — 100-question benchmark, full evaluation, and portfolio report** — 2026-08-02
 
-`benchmark_extended_v2` corrido **100/100 en los cuatro pipelines** (run
-`20260802T142452__benchmark_extended_v2__e21536f`, retomado con `--resume`), puntuado con
-retrieval determinista (Recall@5/MRR contra `relevance_labels_v2.json`) y RAGAS (juez
-`gpt-4o-mini`, 7 437 llamadas, US$1,5647 en 2 sesiones), y exportado a
-`summary.json/csv/md` + 4 gráficos SVG en `docs/assets/`.
+`benchmark_extended_v2` run **100/100 across all four pipelines** (run
+`20260802T142452__benchmark_extended_v2__e21536f`, resumed with `--resume`), scored using
+deterministic retrieval (Recall@5/MRR against `relevance_labels_v2.json`) and RAGAS
+(`gpt-4o-mini` judge, 7 437 calls, US$1,5647 across 2 sessions), and exported to
+`summary.json/csv/md` + 4 SVG charts in `docs/assets/`.
 
-**Conclusión del benchmark:** `rerank_llm` gana 4/6 métricas de calidad (Recall@5 0,785,
-MRR 0,810, faithfulness 0,890, context precision 0,850); Cohere gana answer relevancy y
-context recall y domina `multi_hop`; hybrid es la mejor relación coste/beneficio sin
-rerank; naive solo gana coste y latencia. **Ningún pipeline es universalmente superior.**
-Documentación: `docs/RAG_BENCHMARK_REPORT.md` (informe completo), `docs/RESULTS.md`
-(historia de ingeniería + benchmarks reproducibles v1/v2), `README.md` (sección
-Evaluation & Benchmark).
+**Benchmark conclusion:** `rerank_llm` wins 4/6 quality metrics (Recall@5 0,785,
+MRR 0,810, faithfulness 0,890, context precision 0,850); Cohere wins answer relevancy
+and context recall and dominates `multi_hop`; Hybrid offers the best cost/benefit ratio
+without reranking; Naive only wins on cost and latency. **No pipeline is universally
+superior.** Documentation: `docs/RAG_BENCHMARK_REPORT.md` (full report),
+`docs/RESULTS.md` (engineering history + reproducible v1/v2 benchmarks), `README.md`
+(Evaluation & Benchmark section).
 
-**Presupuesto: ~US$2,10 de US$5** (US$0,352 pipelines + US$1,56 juez + ~US$0,19 previos).
+**Budget: ~US$2,10 of US$5** (US$0,352 for pipelines + US$1,56 for the judge + ~US$0,19 prior costs).
 
-<details><summary>Bloque 3 (parte 2) — Cohere Rerank y comparación de los cuatro pipelines (cerrado)</summary>
+<details><summary>Block 3 (part 2) — Cohere Rerank and comparison of the four pipelines (closed)</summary>
 
 Workflow `08 — Query hybrid + Cohere rerank` (`nXGgOvTwYD0hdvn0`,
-`POST /webhook/query-rerank-cohere`). Modelo **`rerank-v3.5`**, verificado con una única
-llamada antes de construir nada. **HTTP directo a `api.cohere.com/v2/rerank`**, no el nodo
-nativo de n8n: ese nodo es un sub-nodo `ai_reranker` que se ata al Vector Store node, y
-usarlo implicaba volver al retrieval vectorial puro y abandonar el híbrido. Los 20
-candidatos que ve Cohere son byte a byte los mismos que vio `gpt-4o-mini`.
+`POST /webhook/query-rerank-cohere`). **`rerank-v3.5`** model, verified with a single
+call before building anything. **Direct HTTP to `api.cohere.com/v2/rerank`**, not the
+native n8n node: that node is an `ai_reranker` sub-node tied to the Vector Store node,
+and using it would mean reverting to pure vector retrieval and abandoning the hybrid
+approach. The 20 candidates Cohere sees are byte-for-byte identical to those seen by
+`gpt-4o-mini`.
 
-| Métrica | Naive | Hybrid | + GPT-4o-mini | + Cohere |
+| Metric | Naive | Hybrid | + GPT-4o-mini | + Cohere |
 | --- | --- | --- | --- | --- |
 | Recall@5 | 0,430 | 0,488 | **0,704** | 0,615 |
 | MRR | 0,817 | 0,800 | **1,000** | 0,950 |
-| Faithfulness (n=8 común) | 0,806 | 0,886 | **0,946** | 0,919 |
+| Faithfulness (n=8 common) | 0,806 | 0,886 | **0,946** | 0,919 |
 | Answer relevancy | 0,823 | 0,814 | 0,821 | **0,825** |
 | Context precision | 0,884 | 0,968 | 0,936 | **0,989** |
 | Context recall | 0,870 | 0,980 | 0,935 | **1,000** |
-| Latencia | 3.676 ms | **3.324 ms** | 6.496 ms | 5.286 ms |
-| Costo/consulta | **US$0,000250** | US$0,000269 | US$0,000930 | US$0,002272 |
+| Latency | 3.676 ms | **3.324 ms** | 6.496 ms | 5.286 ms |
+| Cost/query | **US$0,000250** | US$0,000269 | US$0,000930 | US$0,002272 |
 
-**Los tres casos abiertos, resueltos:**
+**The three open issues, resolved:**
 
-1. **El glosario de la Q2: Cohere lo empeoró.** Del puesto 3 al **2** (0,934 contra 0,939
-   del chunk correcto). Ese chunk *sí* define "CSF Tier" y nombra los cuatro, así que un
-   cross-encoder de relevancia no se equivoca del todo — pero no hay forma de decirle
-   "castigá entradas de glosario". Perder la instrucción es el costo de un reranker API.
-2. **El chunk de GOVERN de la Q1: lo mantiene**, en el puesto 5 (GPT lo puso en el 3).
-   Aun así el Recall@5 de la Q1 es mejor con Cohere (0,43 vs 0,29).
-3. **Recall@5/MRR y RAGAS ahora apuntan en direcciones opuestas.** GPT gana las dos
-   métricas de retrieval medidas contra juicios humanos; Cohere gana las dos de contexto
-   juzgadas por LLM, con context recall **1,000**. No se contradicen: Recall@5 cuenta
-   chunks marcados a mano, context recall pregunta si la respuesta de referencia está
-   sustentada. Cohere devuelve menos chunks marcados pero más densos. En la Q6 saca 0,40
-   de Recall@5 contra 1,00 de GPT y aun así 1,00 de context recall.
+1. **The Q2 glossary: Cohere made it worse.** It moved from rank 3 to **2** (0,934
+   versus 0,939 for the correct chunk). That chunk *does* define "CSF Tier" and names
+   all four, so the relevance cross-encoder is not entirely wrong — but there is no way
+   to tell it to "penalize glossary entries." Losing that instruction is the cost of an
+   API reranker.
+2. **The Q1 GOVERN chunk: Cohere keeps it**, at rank 5 (GPT placed it at rank 3).
+   Even so, Q1 Recall@5 is better with Cohere (0,43 vs 0,29).
+3. **Recall@5/MRR and RAGAS now point in opposite directions.** GPT wins both
+   retrieval metrics measured against human judgments; Cohere wins both LLM-judged
+   context metrics, with context recall **1,000**. They do not contradict each other:
+   Recall@5 counts manually labeled chunks, while context recall asks whether the
+   reference answer is supported. Cohere returns fewer labeled chunks, but denser
+   context. For Q6, it scores 0,40 on Recall@5 versus GPT's 1,00, yet still gets 1,00
+   on context recall.
 
-**Ninguno es uniformemente mejor.** GPT encuentra los chunks que un humano señalaría;
-Cohere arma el contexto que sustenta la respuesta. Y Cohere es **más rápido** (5.286 vs
-6.496 ms) pese al salto de red: un pase de cross-encoder cuesta menos que generar una
-lista puntuada.
+**Neither is uniformly better.** GPT finds the chunks a human would identify; Cohere
+assembles the context that supports the answer. Cohere is also **faster** (5.286 vs
+6.496 ms) despite the network round trip: a cross-encoder pass costs less than
+generating a scored list.
 
-**Rate limit encontrado:** el trial key de Cohere permite 10 llamadas/minuto. La primera
-corrida murió en la Q9 y Q10 con HTTP 500. `eval/run_pipelines.py` ahora throttlea este
-pipeline a una pregunta cada 8 s, **entre** llamadas y nunca dentro de la ventana medida.
+**Rate limit found:** Cohere's trial key allows 10 calls/minute. The first run failed
+on Q9 and Q10 with HTTP 500. `eval/run_pipelines.py` now throttles this pipeline to one
+question every 8 s, **between** calls and never within the measured window.
 
-**Costo total de la evaluación: US$0,1834** (juez US$0,1281 en 520 llamadas; corridas de
-pipeline US$0,0553, incluidas las 8 preguntas de la corrida descartada). Cohere: 13 search
-units, facturadas a cero por ser trial; el costo/consulta las contabiliza a precio de
-lista (US$2,00 / 1000 unidades) para no mentir sobre lo que cuesta en producción.
+**Total evaluation cost: US$0,1834** (US$0,1281 for the judge across 520 calls; pipeline
+runs US$0,0553, including the 8 questions from the discarded run). Cohere: 13 search
+units, billed at zero because this is a trial; cost/query counts them at list price
+(US$2,00 / 1000 units) to reflect their production cost accurately.
 
-**Presupuesto: ~US$0,19 de US$5.**
+**Budget: ~US$0,19 of US$5.**
 
-<details><summary>Bloque 3 parte 1 — Rerank con gpt-4o-mini (cerrado)</summary>
+<details><summary>Block 3 part 1 — Rerank with gpt-4o-mini (closed)</summary>
 
 Workflow `06 — Query hybrid + LLM rerank` (`TyNhLESJYL884v9x`,
-`POST /webhook/query-rerank-llm`): 20 candidatos del híbrido, puntuados en una sola
-llamada listwise, top 5 al generador. Retrieval idéntico al del workflow 04.
+`POST /webhook/query-rerank-llm`): 20 hybrid candidates, scored in a single listwise
+call, top 5 sent to the generator. Retrieval is identical to
+workflow 04.
 
-Harness completo en `eval/`: 10 preguntas, ground truth construido a mano desde los 92
-chunks indexados, Recall@5 y MRR deterministas, y RAGAS con `gpt-4o-mini` de juez.
-**Tabla comparativa completa y análisis en `docs/RESULTS.md`.**
+Complete harness in `eval/`: 10 questions, ground truth manually built from the 92
+indexed chunks, deterministic Recall@5 and MRR, and RAGAS with `gpt-4o-mini` as judge.
+**Full comparison table and analysis in `docs/RESULTS.md`.**
 
-| Métrica | Naive | Hybrid | + rerank LLM |
+| Metric | Naive | Hybrid | + LLM rerank |
 | --- | --- | --- | --- |
 | Recall@5 | 0,430 | 0,488 | **0,704** |
 | MRR | 0,817 | 0,800 | **1,000** |
-| Faithfulness (n=8 común) | 0,806 | 0,886 | **0,946** |
+| Faithfulness (n=8 common) | 0,806 | 0,886 | **0,946** |
 | Answer relevancy | 0,823 | 0,814 | 0,821 |
 | Context precision | 0,884 | **0,968** | 0,936 |
 | Context recall | 0,870 | **0,980** | 0,935 |
-| Latencia | 3.676 ms | **3.324 ms** | 6.496 ms |
-| Costo/consulta | **US$0,000250** | US$0,000269 | US$0,000930 |
+| Latency | 3.676 ms | **3.324 ms** | 6.496 ms |
+| Cost/query | **US$0,000250** | US$0,000269 | US$0,000930 |
 
-**El reranker no rankeaba en su primera versión.** Pidiendo la lista "ordenada por score
-descendente", el modelo copiaba el orden de entrada (10-9-8-7-6 recto hacia abajo,
-también con la lista invertida). Se arregló pidiendo scores en orden de entrada y
-ordenando localmente. El knob `candidateOrder` quedó como test de regresión.
+**The reranker did not rank in its first version.** When asked for the list "sorted by
+descending score," the model copied the input order (10-9-8-7-6 straight down, even
+with the list reversed). This was fixed by requesting scores in input order and sorting
+locally. The `candidateOrder` knob remains as a regression test.
 
-**Lo que mejoró:** Recall@5 +64 % sobre el baseline, MRR 1,000 (el chunk del puesto 1
-siempre fue relevante en las 10 preguntas), faithfulness monótona creciente.
+**What improved:** Recall@5 +64 % over the baseline, MRR 1,000 (the rank-1 chunk was
+always relevant across all 10 questions), and steadily increasing faithfulness.
 
-**Lo que empeoró:** el híbrido daña levemente el MRR (0,800 vs 0,817). Y el reranker
-**pierde contra el híbrido** en las dos métricas de contexto de RAGAS (precision 0,936 vs
-0,968; recall 0,935 vs 0,980): optimiza para el chunk que responde y a veces sacrifica
-amplitud. **Answer relevancy es plana** (0,823 / 0,814 / 0,821) — mejor retrieval no
-cambió lo que el generador dijo, solo cuán fundamentado estaba.
+**What got worse:** the hybrid approach slightly reduces MRR (0,800 vs 0,817). The
+reranker also **loses to Hybrid** on both RAGAS context metrics (precision 0,936 vs
+0,968; recall 0,935 vs 0,980): it optimizes for the answer-bearing chunk and sometimes
+sacrifices breadth. **Answer relevancy is flat** (0,823 / 0,814 / 0,821) — better
+retrieval did not change what the generator said, only how well-grounded it was.
 
-**Costo real de la evaluación: US$0,1105** (juez US$0,0960 con 448.809 tokens de prompt,
-47.665 de completion y 390 llamadas; corridas de pipeline US$0,0145). Estimado previo:
-~US$0,16.
+**Actual evaluation cost: US$0,1105** (US$0,0960 for the judge, with 448.809 prompt
+tokens, 47.665 completion tokens, and 390 calls; pipeline runs US$0,0145). Previous
+estimate: ~US$0,16.
 
-**Limitaciones abiertas:** el juez es el mismo modelo que genera (juez indulgente);
-faithfulness falló por `IncompleteOutputException` en 4 de 30 pares (Q8 en los tres, Q10
-en el reranker), por lo que la media se reporta sobre las 8 preguntas comunes; 10
-preguntas es poco; el chunk de glosario de la Q2 **sigue** en el puesto 3 tras el rerank.
+**Open limitations:** the judge is the same model used for generation (a lenient
+judge); faithfulness failed with `IncompleteOutputException` for 4 of 30 pairs (Q8 in
+all three, Q10 in the reranker), so the average is reported over the 8 questions common
+to all; 10 questions is a small sample; the Q2 glossary chunk **remains** at rank 3
+after reranking.
 
 </details>
 
-<details><summary>Bloque 2 — Búsqueda híbrida (cerrado)</summary>
+<details><summary>Block 2 — Hybrid search (closed)</summary>
 
-`match_documents_hybrid` fusiona la lista vectorial y la léxica por Reciprocal Rank
+`match_documents_hybrid` merges the vector and lexical lists using Reciprocal Rank
 Fusion. Workflow `04 — Query hybrid` (`KSIgY2wCdJuTNwRb`), webhook
-`POST /webhook/query-hybrid`. Mismo prompt, mismo modelo, misma temperatura y mismo
-top-k que el baseline: lo único que cambia es el retrieval. Cuadro completo en
+`POST /webhook/query-hybrid`. Same prompt, model, temperature, and top-k as the
+baseline: retrieval is the only change. Full table in
 `docs/RESULTS.md`.
 
-**El primer intento (`sql/002`) salió peor que el baseline.** `websearch_to_tsquery` une
-los términos con AND; la pregunta 2 quedó como una conjunción de nueve lexemas que
-satisfacía **un solo** chunk de 92. RRF fusionó una lista de 1 contra una de 30, esa fila
-cobró `1/61` por ser primera de su lista y un chunk de glosario se llevó el puesto 1.
-`sql/003` reconstruye el tsquery con OR (`rag_or_tsquery`) y deja la precisión en
-`ts_rank`. Filas léxicas recuperadas: **1 → 90** (Q2) y **86** (Q1), sobre 92.
+**The first attempt (`sql/002`) performed worse than the baseline.**
+`websearch_to_tsquery` joins terms with AND; question 2 became a conjunction of nine
+lexemes that matched **only one** of the 92 chunks. RRF merged a list of 1 with a list
+of 30; that row received `1/61` for being first in its list, and a glossary chunk took
+rank 1. `sql/003` rebuilds the tsquery using OR (`rag_or_tsquery`) and leaves precision
+to `ts_rank`. Lexical rows retrieved: **1 → 90** (Q2) and **86** (Q1), out of 92.
 
-**Lo que arregló:** la línea del índice de contenidos desapareció del top 5 de la Q2.
-Estaba en posición 2 del vector; el léxico la hundió porque un titular de tres líneas no
-tiene densidad de lexemas, y la fusión la expulsó.
+**What it fixed:** the table-of-contents line disappeared from Q2's top 5. It ranked
+second in the vector results; lexical search pushed it down because a three-line
+heading has low lexeme density, and fusion dropped it from the top results.
 
-**Lo que no arregló, y hay que decirlo:** la Q1 empeoró. Los dos chunks específicos de
-GOVERN se cayeron y los reemplazó portada genérica que puntúa alto en "NIST Cybersecurity
-Framework" — texto que comparte todo el documento. La respuesta sigue siendo correcta
-pero más pobre. Y en la Q2 el chunk de glosario aguanta en el puesto 3: es legítimamente
-top-1 por `ts_rank` sin ser una respuesta.
+**What it did not fix, and this needs to be said:** Q1 got worse. The two GOVERN-specific
+chunks dropped out and were replaced by generic cover-page text that scores highly for
+"NIST Cybersecurity Framework" — words shared throughout the document. The answer is
+still correct, but poorer. And in Q2, the glossary chunk holds at rank 3: it legitimately
+ranks first by `ts_rank` without being an answer.
 
-**Este es el caso que debe resolver el reranker (Bloque 3).** RRF solo reordena lo que los
-dos recuperadores ya sacaron; no tiene noción de si un pasaje *responde* la pregunta. El
-glosario de la Q2 y la dilución de la Q1 son la vara concreta contra la que se mide el
-Bloque 3.
+**This is the case the reranker must solve (Block 3).** RRF only reorders what the two
+retrievers have already returned; it has no notion of whether a passage *answers* the
+question. The Q2 glossary and Q1 dilution are the concrete benchmarks against which
+Block 3 is measured.
 
-También quedó `05 — Retrieval diagnostic` (`AvoKxi2Ix2UA8aH1`,
-`POST /webhook/retrieval-diagnostic`): corre solo el retrieval, sin generación, y reporta
-cuántas filas aportó cada recuperador. Cuesta un embedding por consulta.
-
-</details>
-
-<details><summary>Bloque 1c — Baseline naive (cerrado)</summary>
-
-Flujo de consulta completo: pregunta → embedding → `match_documents` (similitud coseno
-pura) → `gpt-4o-mini` → respuesta citada. Workflow `03 — Query naive (baseline)`
-(`QVR7yfhAQ2ib7Le9`), webhook `POST /webhook/query-naive`, activo.
-
-Dos preguntas reales sobre el CSF, ambas respondidas correctamente y con citas al
-documento. Evidencia completa —chunks recuperados con su similitud, respuestas y
-tokens— en **`docs/RESULTS.md`**. Costo del bloque: **US$0,00057** (tokens reales, no
-estimados: la generación va por HTTP Request crudo para que la respuesta traiga `usage`).
-
-El baseline ya expone su propio límite: en la pregunta 2 el rank 2 es una línea del
-índice de contenidos. El coseno no distingue un titular de una definición. Ese es el
-número a batir.
+`05 — Retrieval diagnostic` (`AvoKxi2Ix2UA8aH1`,
+`POST /webhook/retrieval-diagnostic`) was also added: it runs retrieval only, without
+generation, and reports how many rows each retriever contributed. It costs one
+embedding per query.
 
 </details>
 
-<details><summary>Bloque 1b — Ingesta (cerrado)</summary>
+<details><summary>Block 1c — Naive baseline (closed)</summary>
 
-Corpus en Supabase: **92 chunks** de `NIST.CSWP.29.pdf`, embeddings de 1536 dimensiones.
+Full query flow: question → embedding → `match_documents` (pure cosine similarity) →
+`gpt-4o-mini` → cited answer. Workflow `03 — Query naive (baseline)`
+(`QVR7yfhAQ2ib7Le9`), webhook `POST /webhook/query-naive`, active.
 
-| Métrica                       | Valor                    |
+Two real questions about the CSF, both answered correctly with citations to the
+document. Full evidence — retrieved chunks with their similarity scores, answers, and
+tokens — is in **`docs/RESULTS.md`**. Block cost: **US$0,00057** (actual, not estimated,
+tokens: generation uses a raw HTTP Request so the response includes `usage`).
+
+The baseline already exposes its own limitation: for question 2, rank 2 is a
+table-of-contents line. Cosine similarity cannot distinguish a heading from a
+definition. That is the score to beat.
+
+</details>
+
+<details><summary>Block 1b — Ingestion (closed)</summary>
+
+Corpus in Supabase: **92 chunks** from `NIST.CSWP.29.pdf`, with 1536-dimensional
+embeddings.
+
+| Metric                        | Value                    |
 | ----------------------------- | ------------------------ |
-| Texto extraído del PDF        | 68.370 caracteres        |
-| Chunks insertados             | **92**                   |
-| Caracteres por chunk          | min 169 · media 812 · max 1000 |
-| Total almacenado              | 74.732 caracteres (incluye el solape de 150) |
-| Dimensiones del embedding     | 1536                     |
+| Text extracted from PDF       | 68.370 characters        |
+| Chunks inserted               | **92**                   |
+| Characters per chunk          | min 169 · mean 812 · max 1000 |
+| Total stored                  | 74.732 characters (includes 150-character overlap) |
+| Embedding dimensions          | 1536                     |
 
-Chunk de ejemplo (fila 2), con su metadata:
+Example chunk (row 2), with its metadata:
 
 ```
 "The NIST Cybersecurity Framework (CSF) 2.0 / NIST CSWP 29 / February 26, 2024 /
@@ -199,81 +206,84 @@ metadata: { source: "NIST.CSWP.29.pdf",
             blobType: "text/plain" }
 ```
 
-### Costo
+### Cost
 
-Embeddings `text-embedding-3-small`, US$0,020 por 1M tokens.
+Embeddings `text-embedding-3-small`, US$0,020 per 1M tokens.
 
-| Concepto                              | Caracteres | Tokens (est.) | Costo (est.) |
+| Item                                 | Characters | Tokens (est.) | Cost (est.) |
 | ------------------------------------- | ---------- | ------------- | ------------ |
-| Ingesta buena (92 chunks)             | 74.732     | ~18.700       | ~US$0,00037  |
-| Dos intentos fallidos (374 fragmentos)| ~37.000    | ~9.300        | ~US$0,00019  |
-| **Total del bloque**                  |            | **~28.000**   | **~US$0,0006** |
+| Successful ingestion (92 chunks)     | 74.732     | ~18.700       | ~US$0,00037  |
+| Two failed attempts (374 fragments)  | ~37.000    | ~9.300        | ~US$0,00019  |
+| **Block total**                       |            | **~28.000**   | **~US$0,0006** |
 
-Tokens estimados a 4 caracteres/token: la API de embeddings no devuelve `usage` a
-través del nodo de n8n. El costo real es inferior a un milésimo del presupuesto.
+Tokens estimated at 4 characters/token: the embeddings API does not return `usage`
+through the n8n node. The actual cost is less than one-thousandth of the budget.
 
-### Workflows (todos activos, `workflows/` en el repo)
+### Workflows (all active, in `workflows/` in the repo)
 
-| Id n8n             | Nombre                    | Webhook                     |
+| n8n ID             | Name                      | Webhook                     |
 | ------------------ | ------------------------- | --------------------------- |
 | `Vb7fosuahw69zcvD` | 01 — Ingest NIST CSF 2.0  | `POST /webhook/ingest-nist-csf` |
 | `W0mkQCsamYoyEy7x` | 02 — Verify ingestion     | `POST /webhook/verify-ingestion` |
 | (reset)            | 00 — Reset documents table| `POST /webhook/reset-documents` |
 
-`00` vacía la tabla; existe para poder repetir una ingesta sin duplicar chunks.
+`00` empties the table; it exists so ingestion can be repeated without duplicating
+chunks.
 
-### Cuatro fallos resueltos en el camino
+### Four issues resolved along the way
 
-1. **`Read PDF` bloqueado.** n8n restringe el acceso a disco por allowlist. La variable
-   es `N8N_RESTRICT_FILE_ACCESS_TO` (probé antes `N8N_ALLOWED_FILESYSTEM_PATHS`, que no
-   existe). Fijada a `/data/docs` — allowlist estrecha, no se desactiva la protección.
-2. **`dataType: "text"` no existe** en el Default Data Loader: solo acepta `json` o
-   `binary`. Con el valor inválido caía al modo por defecto (`allInputData`) y partía el
-   item por líneas → 187 fragmentos de 99 caracteres de media. La configuración correcta
-   es `dataType: json` + `jsonMode: expressionData` + `jsonData: {{ $json.text }}`.
-3. **Task runner agotado a los 300 s.** El nodo de lectura corría una vez **por chunk**
-   (187 veces), cada una leyendo la tabla entera con 1536 floats por fila. Se arregla con
-   `executeOnce: true` en ese nodo.
-4. **`executeOnce` en el nodo Code** lo limita al primer item, y reportaba
-   `rowCount: 1` con 92 filas en la tabla. Va solo en el nodo de lectura, nunca en el
-   que agrega.
+1. **`Read PDF` was blocked.** n8n restricts disk access with an allowlist. The variable
+   is `N8N_RESTRICT_FILE_ACCESS_TO` (I first tried `N8N_ALLOWED_FILESYSTEM_PATHS`, which
+   does not exist). It is set to `/data/docs` — a narrow allowlist that keeps the
+   protection enabled.
+2. **`dataType: "text"` is not supported** by the Default Data Loader: it only accepts
+   `json` or `binary`. With the invalid value, it fell back to the default mode
+   (`allInputData`) and split the item by lines → 187 fragments averaging 99 characters.
+   The correct configuration is `dataType: json` + `jsonMode: expressionData` +
+   `jsonData: {{ $json.text }}`.
+3. **The task runner timed out after 300 s.** The read node ran once **per chunk**
+   (187 times), reading the entire table each time, with 1536 floats per row. This is
+   fixed by setting `executeOnce: true` on that node.
+4. **`executeOnce` on the Code node** limits it to the first item, so it reported
+   `rowCount: 1` with 92 rows in the table. Use it only on the read node, never on the
+   aggregation node.
 
-También: **`DELETE` no reinicia el `bigserial`**, así que `max(id)` dejó de servir como
-conteo tras el primer reset. El conteo se hace con `returnAll` + `rows.length`.
+Also: **`DELETE` does not reset the `bigserial`**, so `max(id)` stopped working as a
+count after the first reset. Count rows using `returnAll` + `rows.length`.
 
 </details>
 
 ---
 
-## Estado actual
+## Current state
 
-- ✅ n8n dedicado en `127.0.0.1:5681`, aislado (contenedor, volumen y puerto propios).
-- ✅ Tabla `documents` con 92 filas limpias. Sin duplicados: se hizo reset antes de la
-  corrida buena.
-- ✅ **Benchmark de 100 preguntas completo y puntuado** (run
-  `20260802T142452__benchmark_extended_v2__e21536f`): 4 pipelines × 100 preguntas, 0
-  fallidas; retrieval (Recall@5/MRR) y RAGAS (4 métricas, n≥94) en
-  `metrics_retrieval.json` y `metrics_ragas.json`.
-- ✅ **Reportes generados**: `summary.json`/`summary.csv`/`summary.md` en el run dir;
-  gráficos SVG sin dependencias en `docs/assets/` (generador:
+- ✅ Dedicated n8n instance at `127.0.0.1:5681`, isolated (its own container, volume,
+  and port).
+- ✅ `documents` table has 92 clean rows. No duplicates: it was reset before the
+  successful run.
+- ✅ **100-question benchmark completed and scored** (run
+  `20260802T142452__benchmark_extended_v2__e21536f`): 4 pipelines × 100 questions, 0
+  failures; retrieval (Recall@5/MRR) and RAGAS (4 metrics, n≥94) are in
+  `metrics_retrieval.json` and `metrics_ragas.json`.
+- ✅ **Reports generated**: `summary.json`/`summary.csv`/`summary.md` in the run
+  directory; dependency-free SVG charts in `docs/assets/` (generator:
   `evaluation/exports/charts.py`).
-- ✅ **Documentación de portafolio**: `docs/RAG_BENCHMARK_REPORT.md` (informe técnico),
-  `docs/RESULTS.md` (historia + benchmarks reproducibles v1/v2), `README.md`
+- ✅ **Portfolio documentation**: `docs/RAG_BENCHMARK_REPORT.md` (technical report),
+  `docs/RESULTS.md` (history + reproducible v1/v2 benchmarks), `README.md`
   (Evaluation & Benchmark).
-- ✅ `sql/001`, `002` y `003` aplicados en Supabase por el usuario.
-- ✅ Harness de evaluación en `eval/`, con venv y credencial propias.
-- ✅ Presupuesto OpenAI: **~US$2,10 gastados de US$5** (US$0,352 del benchmark + US$1,56
-  del juez RAGAS + ~US$0,19 previos + ~US$0,02 de pruebas).
-- ✅ **Auditoría de seguridad previa a difusión (2026-08-02)**: barrido de los 24 commits
-  del historial completo — `.env` nunca estuvo trackeado, y cero coincidencias de
-  `sk-`, JWT `eyJ...` o project-ref real de Supabase. Los workflows resuelven
-  `SUPABASE_URL` por `$env` y no llevan keys embebidas. Dos correcciones aplicadas:
-  faithfulness marcada `(n=94)` en la tabla del `README.md` (ya lo estaba en
-  `RESULTS.md` y en el informe), y el regex de detección de secretos del CI y de
-  `PREPUBLISH_CHECKLIST.md` ampliado a los formatos reales del proyecto
-  (`sk-proj-...` y JWT), que el patrón anterior no capturaba.
+- ✅ `sql/001`, `002`, and `003` applied in Supabase by the user.
+- ✅ Evaluation harness in `eval/`, with its own venv and credentials.
+- ✅ OpenAI budget: **~US$2,10 of US$5 spent** (US$0,352 for the benchmark + US$1,56
+  for the RAGAS judge + ~US$0,19 prior costs + ~US$0,02 for tests).
+- ✅ **Pre-publication security audit (2026-08-02)**: scanned all 24 commits in the
+  full history — `.env` was never tracked, and there were no matches for `sk-`, JWT
+  `eyJ...`, or the actual Supabase project ref. Workflows resolve `SUPABASE_URL` via
+  `$env` and contain no embedded keys. Two fixes applied: faithfulness marked `(n=94)`
+  in the `README.md` table (it was already marked in `RESULTS.md` and the report), and
+  the secret-detection regex in CI and `PREPUBLISH_CHECKLIST.md` expanded to cover the
+  project's actual formats (`sk-proj-...` and JWT), which the previous pattern missed.
 
-### Repetir el benchmark
+### Rerun the benchmark
 
 ```powershell
 python -m evaluation.runners.pipelines --dataset benchmark_extended_v2 --pipelines all
@@ -283,110 +293,114 @@ python -m evaluation.exports.report <run_id>
 python -m evaluation.exports.charts <run_id>
 ```
 
-Resultados: `evaluation/reports/<run_id>/`. Para completar un run interrumpido:
+Results: `evaluation/reports/<run_id>/`. To complete an interrupted run:
 `python -m evaluation.runners.pipelines --resume <run_id> --dataset benchmark_extended_v2`.
 
-## Nota de seguridad — credencial del harness de evaluación
+## Security note — evaluation harness credential
 
-`evaluation/` usa una `OPENAI_API_KEY` **distinta** de la que vive en la credencial de
-n8n, para poder revocar el juez sin tocar el pipeline. Vive solo en `.env`
-(gitignoreado).
+`evaluation/` uses an `OPENAI_API_KEY` **separate** from the one in the n8n credential,
+so the judge can be revoked without affecting the pipeline. It exists only in
+`.env` (gitignored).
 
-**El entorno del desarrollador puede traer una `OPENAI_API_KEY` de otro proyecto.** Sin
-protección, el harness la habría tomado del entorno y facturado esa key en silencio,
-produciendo resultados idénticos y creyendo que la separación de credenciales funcionaba.
-Por eso `evaluation/score.ps1` **sobrescribe** la variable con el valor de `.env` y marca
-`RAG_ENGINE_EVAL_KEY_SOURCE=dotenv`, y `metrics/ragas_scorer.py` se niega a correr sin
-esa marca. Invocar el scorer directamente aborta con un mensaje que explica por qué.
+**The developer's environment may contain an `OPENAI_API_KEY` from another project.**
+Without protection, the harness would have silently used that environment key and
+charged it, producing identical results while giving the false impression that
+credential separation worked. Therefore, `evaluation/score.ps1` **overwrites** the
+variable with the value from `.env` and sets `RAG_ENGINE_EVAL_KEY_SOURCE=dotenv`, while
+`metrics/ragas_scorer.py` refuses to run without that marker. Calling the scorer
+directly aborts with a message explaining why.
 
-## Nota de seguridad — `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`
+## Security note — `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`
 
-Esta instancia permite que los nodos lean `$env`. Se activó porque el nodo Supabase de
-n8n no expone RPC: la búsqueda híbrida va por HTTP Request y la URL del proyecto tiene
-que llegar de algún lado, así que llega como `SUPABASE_URL` en el entorno del contenedor.
+This instance allows nodes to read `$env`. It was enabled because n8n's Supabase node
+does not expose RPC: hybrid search uses an HTTP Request, and the project URL needs to
+come from somewhere, so it is provided as `SUPABASE_URL` in the container environment.
 
-**El costo:** cualquier expresión de cualquier workflow puede leer **todo** el bloque
-`environment` del contenedor, `N8N_ENCRYPTION_KEY` incluida. Con esa clave y una copia
-del volumen se descifra cada credencial guardada.
+**The cost:** any expression in any workflow can read the container's **entire**
+`environment` block, including `N8N_ENCRYPTION_KEY`. With that key and a copy of the
+volume, every stored credential can be decrypted.
 
-Es aceptable **aquí y solo aquí**: instancia local, dedicada, de un solo usuario, sin
-acceso de terceros y en loopback. **No es patrón para una instancia de cliente**, ni para
-ninguna instancia donde otra persona pueda crear o editar workflows. Si esto llegara a
-un entorno compartido, la alternativa es escribir la URL literal en el nodo o ponerla en
-una credencial de tipo Header Auth, y dejar la variable bloqueada.
+This is acceptable **here and only here**: a local, dedicated, single-user instance
+with no third-party access, bound to loopback. **This is not a pattern for a client
+instance** or any instance where someone else can create or edit workflows. In a
+shared environment, the alternative is to enter the literal URL in the node or put it
+in a Header Auth credential, and keep the environment variable blocked.
 
-## Siguiente paso
+## Next steps
 
-**El proyecto está cerrado en su alcance actual.** El benchmark de 100 preguntas está
-corrido, puntuado, documentado y reproducible. Opcionales, en orden de valor si se
-retoma:
+**The project is complete within its current scope.** The 100-question benchmark has
+been run, scored, documented, and made reproducible. Optional next steps, in order of
+value if work resumes:
 
-1. **Un juez más fuerte** (otra familia que no sea `gpt-4o-mini`) para la RAGAS: es la
-   mayor debilidad del harness — el juez genera en tres de los cuatro pipelines.
-2. **Los otros dos PDFs del corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`):
-   el 10-K pondría a prueba el chunking contra tablas financieras. Requiere re-ingesta
-   y regenerar el chunk registry (invalida las labels).
-3. **Escalar el benchmark a otro corpus** para testear la generalización del resultado
-   "GPT mejor retrieval, Cohere mejor contexto" fuera de un solo documento de 92 chunks.
-4. **Pipeline productivo** sobre la elección del benchmark (rerank_llm): servir con
-   cache de consultas y guardar el mejor candidato como endpoint de referencia.
+1. **A stronger judge** (from a different model family than `gpt-4o-mini`) for RAGAS:
+   this is the harness's biggest weakness — the judge is also the generator in three
+   of the four pipelines.
+2. **The other two PDFs in the corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`):
+   the 10-K would test chunking against financial tables. This requires re-ingestion
+   and regenerating the chunk registry (which invalidates the labels).
+3. **Scale the benchmark to another corpus** to test whether the result
+   "GPT has better retrieval, Cohere has better context" generalizes beyond a single
+   92-chunk document.
+4. **Production pipeline** based on the benchmark winner (`rerank_llm`): serve with
+   query caching and store the best candidate as a reference endpoint.
 
-## Fix del harness — runner congelado en rerank_cohere Q75 (2026-08-02)
+## Harness fix — runner stalled on rerank_cohere Q75 (2026-08-02)
 
-**Síntoma:** la corrida de `benchmark_extended_v2` avanzó hasta rerank_cohere Q74 y
-quedó >20 min sin escribir nada. El run quedó sin `manifest.json` y `--resume` no podía
-retomarlo.
+**Symptom:** the `benchmark_extended_v2` run advanced through rerank_cohere Q74, then
+stopped writing anything for >20 min. The run had no `manifest.json`, and `--resume`
+could not continue it.
 
-**Diagnóstico (evidencia, no suposición):** n8n registró la ejecución de Q75 como
-**exitosa** 11 s después del último write de `runs.json`, y **nunca existió una
-segunda ejecución** — es decir, el runner no estaba esperando la red (un timeout de 180 s
-habría reintentado y n8n habría creado otra ejecución). El único punto bloqueante entre
-la respuesta recibida y la persistencia era el `print()` síncrono: con stdout en un pipe
-sin lector activo (consola/IDE), el buffer de 64 KB se llena y `print()` bloquea el hilo
-principal para siempre. La consola se había congelado hacia rerank_llm Q77 (~100 KB de
-salida acumulada) mientras el proceso siguió vivo y ejecutó cohere Q1-Q75 en silencio.
+**Diagnosis (evidence, not assumption):** n8n recorded the Q75 execution as
+**successful** 11 s after the last write to `runs.json`, and **there was never a
+second execution** — meaning the runner was not waiting on the network (a 180 s timeout
+would have retried, and n8n would have created another execution). The only blocking
+point between receiving the response and persisting it was synchronous `print()`: when
+stdout is a pipe with no active reader (console/IDE), the 64 KB buffer fills and
+`print()` blocks the main thread indefinitely. The console had frozen around rerank_llm
+Q77 (~100 KB of accumulated output), while the process remained alive and silently ran
+cohere Q1–Q75.
 
-**Cambio (solo `evaluation/runners/pipelines.py`; nada de pipelines, prompts ni
+**Change (only `evaluation/runners/pipelines.py`; no changes to pipelines, prompts, or
 dataset):**
 
-1. **Consola en un worker thread** (cola + daemon): el stdout ya no puede congelar el
-   run. Persistir escribe **antes** de imprimir, así un terminal atascado nunca pierde
-   un resultado pagado.
-2. **Persistencia atómica**: `runs.json` se escribe vía `.tmp` + `os.replace`; un fallo
-   de escritura avisa y no mata la corrida.
-3. **`--resume` robusto**: reconstruye el `manifest.json` faltante desde el nombre del
-   directorio y `runs.json` (marca `resumed: true`), valida que `--dataset` coincida
-   con el del run, conserva los pares ya completos (no re-ejecuta) y respeta el throttle
-   al retomar.
-4. **Excepciones más anchas**: `OSError`/`TimeoutError`/`HTTPError`/`JSONDecodeError`
-   reintentan; cualquier otra falla se registra como `FAILED` y la corrida continúa en
-   lugar de morir con traceback.
-5. **Timeout 180 s → 90 s** y mensaje por intento de reintento (un webhook muerto se
-   declara en ~5 min y con ruido visible, no en silencio).
-6. **`os._exit(0)` al final de `main()`**: CPython hace flush de `sys.stdout` en el
-   shutdown, y un stdout atascado bloquearía ese flush — el run terminaría pero el
-   proceso nunca saldría. Con el exit directo, un pipe lleno solo pierde la última
-   línea de consola, nunca datos.
+1. **Console output in a worker thread** (queue + daemon): stdout can no longer freeze
+   the run. Persistence writes **before** printing, so a stuck terminal never loses a
+   paid result.
+2. **Atomic persistence**: `runs.json` is written via `.tmp` + `os.replace`; a write
+   failure is reported but does not kill the run.
+3. **Robust `--resume`**: rebuilds the missing `manifest.json` from the directory name
+   and `runs.json` (sets `resumed: true`), validates that `--dataset` matches the run,
+   preserves completed pairs (does not rerun them), and respects the throttle when
+   resuming.
+4. **Broader exception handling**: `OSError`/`TimeoutError`/`HTTPError`/`JSONDecodeError`
+   are retried; any other failure is recorded as `FAILED` and the run continues instead
+   of exiting with a traceback.
+5. **Timeout reduced from 180 s to 90 s** and a message is printed for each retry
+   attempt (a dead webhook is reported in ~5 min, visibly rather than silently).
+6. **`os._exit(0)` at the end of `main()`**: CPython flushes `sys.stdout` during
+   shutdown, and a stuck stdout would block that flush — the run would finish but the
+   process would never exit. With a direct exit, a full pipe only loses the final
+   console line, never data.
 
-**Validación:** prueba unitaria del `Console` con pipe lleno (800 KB encolados sin
-bloquear el hilo principal), camino de salida con stdout atascado (exit 0), y corrida
-real de 5 preguntas × 4 pipelines con stdout sin lector (exit 0 en 112 s, 5×4 ok con
-manifest). El run histórico `e21536f` se **retomó** con `--resume` y quedó completo
-100/100 en los cuatro pipelines (Q95 cohere necesitó un reintento por timeout de 90 s;
-0 preguntas fallidas). Costo de las pruebas del fix: ~US$0,02.
+**Validation:** unit test of `Console` with a full pipe (800 KB queued without blocking
+the main thread), exit path with stuck stdout (exit 0), and a real run of 5 questions
+× 4 pipelines with no stdout reader (exit 0 in 112 s, 5×4 succeeded with a manifest).
+The historical `e21536f` run was **resumed** with `--resume` and completed 100/100
+across all four pipelines (Q95 Cohere needed one retry after a 90 s timeout; 0 failed
+questions). Cost of fix testing: ~US$0,02.
 
-Candidatos posteriores, por si se retoma, en orden de valor:
+Possible follow-up work, if resumed, in order of value:
 
-1. **Un juez más fuerte.** Es la mayor debilidad del harness: `gpt-4o-mini` califica su
-   propia salida. Repetir la evaluación con un juez de otra familia cambiaría la confianza
-   en faithfulness más que cualquier mejora al retrieval.
-2. **Un caso de prueba mejor que el glosario de la Q2.** Ningún reranker lo hundió, y
-   probablemente porque el chunk *sí* es parcialmente relevante. Hace falta un pasaje
-   léxicamente cercano y factualmente inútil para que la prueba discrimine. (El v2 ya
-   aporta casos afines: `adversarial_retrieval` con 15 preguntas y `negative` con 10.)
-3. **Los otros dos PDFs del corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`), que
-   siguen sin procesar. El 10-K en particular pondría a prueba el chunking contra tablas
-   financieras, muy distinto de prosa normativa.
+1. **A stronger judge.** This is the harness's biggest weakness: `gpt-4o-mini` scores
+   its own output. Repeating the evaluation with a judge from another model family
+   would change confidence in faithfulness more than any retrieval improvement.
+2. **A better test case than the Q2 glossary.** No reranker pushed it down, probably
+   because the chunk *is* partially relevant. A lexically similar but factually useless
+   passage is needed for the test to discriminate. (v2 already includes related cases:
+   `adversarial_retrieval` with 15 questions and `negative` with 10.)
+3. **The other two PDFs in the corpus** (`NIST.SP.1299.pdf`, `_10-K-2025-As-Filed.pdf`),
+   which have not yet been processed. The 10-K in particular would test chunking
+   against financial tables, which are very different from normative prose.
 
-La vara está fijada: el reranker tiene que hundir el chunk de glosario del puesto 3 en la
-Q2 y devolver los dos chunks de GOVERN al top 5 en la Q1.
+The benchmark is set: the reranker must push the Q2 glossary chunk down from rank 3
+and return both GOVERN chunks to the top 5 for Q1.
